@@ -2,19 +2,50 @@
 
 import { z } from "zod";
 
-const isDev = process.env.NODE_ENV === 'development';
+/**
+ * Acción de servidor del formulario de contacto.
+ *
+ * Cadena: formulario → validación Zod → POST a Formspree → respuesta visible.
+ * Reglas de este archivo:
+ * - Nunca registrar datos personales (nombre, email, teléfono o mensaje) en los
+ *   logs del servidor. Solo el evento y el código de estado.
+ * - Cualquier falla (configuración, red o rechazo de Formspree) devuelve un
+ *   mensaje con el que la persona puede continuar por WhatsApp o correo.
+ * - `FORMSPREE_BASE_URL` existe solo para pruebas locales contra un Formspree
+ *   simulado; en producción se omite y se usa https://formspree.io.
+ */
 
-function devLog(...args: unknown[]) {
-  if (isDev) {
-    console.error(...args);
-  }
+const FORMSPREE_BASE_URL = process.env.FORMSPREE_BASE_URL || "https://formspree.io";
+const SEND_TIMEOUT_MS = 10_000;
+/** Origen público del sitio, para las cabeceras Referer/Origin del envío. */
+const SITE_URL = "https://www.bossasesorias.cl";
+const FORM_PAGE_URL = `${SITE_URL}/contacto`;
+
+function logServer(evento: string, detalle?: string | number) {
+  console.error(`[contacto] ${evento}${detalle !== undefined ? `: ${detalle}` : ""}`);
 }
 
 const contactSchema = z.object({
-  name: z.string().min(2, "El nombre debe tener al menos 2 caracteres."),
-  email: z.string().email("Por favor, introduce un email válido."),
-  phone: z.string().optional(),
-  message: z.string().min(10, "El mensaje debe tener al menos 10 caracteres."),
+  name: z
+    .string()
+    .trim()
+    .min(2, "El nombre debe tener al menos 2 caracteres.")
+    .max(120, "El nombre no puede superar los 120 caracteres."),
+  email: z
+    .string()
+    .trim()
+    .email("Por favor, introduce un email válido.")
+    .max(200, "El email no puede superar los 200 caracteres."),
+  phone: z
+    .string()
+    .trim()
+    .max(40, "El teléfono no puede superar los 40 caracteres.")
+    .optional(),
+  message: z
+    .string()
+    .trim()
+    .min(10, "El mensaje debe tener al menos 10 caracteres.")
+    .max(5000, "El mensaje no puede superar los 5000 caracteres."),
 });
 
 type FormState = {
@@ -28,13 +59,27 @@ type FormState = {
   success: boolean;
 };
 
+const FALLBACK_MESSAGE =
+  "No pudimos enviar tu mensaje en este momento.";
+
+const SUCCESS_MESSAGE =
+  "¡Gracias por tu mensaje! Lo recibimos correctamente y nos contactaremos pronto.";
+
 export async function submitContactForm(prevState: FormState, formData: FormData): Promise<FormState> {
-  const formspreeId = process.env.FORMSPREE_ID; // Obtener de https://formspree.io
+  // Campo señuelo: una persona no lo ve ni lo completa; los bots sí. Se
+  // responde como si se hubiera enviado para no darles pistas.
+  const honeypot = String(formData.get("company_website") ?? "").trim();
+  if (honeypot) {
+    logServer("envío descartado por el campo señuelo");
+    return { message: SUCCESS_MESSAGE, success: true, errors: {} };
+  }
+
+  const formspreeId = process.env.FORMSPREE_ID?.trim();
 
   if (!formspreeId) {
-    devLog("Falta la configuración de FORMSPREE_ID en el archivo .env.");
+    logServer("Falta FORMSPREE_ID en el entorno; el formulario no puede enviar consultas");
     return {
-      message: "Error del servidor: La configuración de contacto no está completa.",
+      message: FALLBACK_MESSAGE,
       success: false,
     };
   }
@@ -42,7 +87,7 @@ export async function submitContactForm(prevState: FormState, formData: FormData
   const validatedFields = contactSchema.safeParse({
     name: formData.get("name"),
     email: formData.get("email"),
-    phone: formData.get("phone"),
+    phone: formData.get("phone") ?? undefined,
     message: formData.get("message"),
   });
 
@@ -53,52 +98,68 @@ export async function submitContactForm(prevState: FormState, formData: FormData
       success: false,
     };
   }
-  
+
+  const { name, email, phone, message } = validatedFields.data;
+
+  // Si el ID es un email se usa el endpoint directo (legacy); si es un ID de
+  // formulario, el recomendado /f/.
+  const isLegacyEndpoint = formspreeId.includes("@");
+  if (isLegacyEndpoint) {
+    // Los endpoints por email dependen del encabezado Referer para identificar
+    // el formulario y Formspree ya no crea formularios nuevos con ese formato.
+    logServer(
+      "FORMSPREE_ID es un email (endpoint legacy); migrar a un ID de formulario /f/<id> en Formspree",
+    );
+  }
+
+  const endpoint = isLegacyEndpoint
+    ? `${FORMSPREE_BASE_URL}/${formspreeId}`
+    : `${FORMSPREE_BASE_URL}/f/${formspreeId}`;
+
   try {
-    const { name, email, phone, message } = validatedFields.data;
-    
-    // Determinamos el endpoint: si es un email (contiene @), usamos el endpoint directo (legacy).
-    // Si es un ID de formulario, usamos el endpoint recomendado /f/
-    const endpoint = formspreeId.includes('@') 
-      ? `https://formspree.io/${formspreeId}` 
-      : `https://formspree.io/f/${formspreeId}`;
-    
-    // Enviamos a Formspree usando fetch
     const response = await fetch(endpoint, {
-      method: 'POST',
+      method: "POST",
       headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        // Las peticiones salen del servidor, así que no hay Referer natural.
+        // El endpoint legacy de Formspree lo exige para identificar el
+        // formulario; se declara la página real desde la que se envía.
+        Referer: FORM_PAGE_URL,
+        Origin: SITE_URL,
       },
       body: JSON.stringify({
         name,
         email,
-        phone: phone || 'No proporcionado',
+        phone: phone || "No proporcionado",
         message,
         _subject: `Nuevo mensaje de contacto de ${name} (BOSS Asesorías)`,
       }),
+      signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     });
 
-    if (!response.ok) {
-       const result = await response.json();
-       devLog("Formspree error:", result);
-       return {
-         message: "Hubo un error al enviar tu consulta. Por favor, inténtalo más tarde.",
-         success: false,
-       };
+    // Formspree responde JSON tanto en éxito como en error. Se lee sin volcar
+    // el cuerpo a los logs: el detalle puede contener datos del formulario.
+    let body: { ok?: boolean; error?: string } | null = null;
+    try {
+      body = await response.json();
+    } catch {
+      body = null;
     }
 
-    return {
-      message: "¡Gracias por tu mensaje! Lo hemos recibido correctamente y nos contactaremos pronto.",
-      success: true,
-      errors: {},
-    };
+    if (!response.ok || body?.ok === false) {
+      logServer(
+        "Formspree rechazó el envío",
+        `${response.status}${body?.error ? ` ${body.error}` : ""}`,
+      );
+      return { message: FALLBACK_MESSAGE, success: false };
+    }
 
+    console.info("[contacto] Formspree aceptó el envío");
+    return { message: SUCCESS_MESSAGE, success: true, errors: {} };
   } catch (exception) {
-    devLog("Exception sending email via Formspree:", exception);
-    return {
-      message: "Hubo un error inesperado al enviar tu mensaje. Por favor, inténtalo más tarde.",
-      success: false,
-    };
+    const nombre = exception instanceof Error ? exception.name : "Error desconocido";
+    logServer("falló la llamada a Formspree", nombre);
+    return { message: FALLBACK_MESSAGE, success: false };
   }
 }

@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ContactForm } from '@/components/contact-form';
 import { MapPin, Phone, Mail } from 'lucide-react';
 import { Breadcrumb } from '@/components/breadcrumb';
+import { TrackedContactLink } from '@/components/tracked-contact-link';
 import { jsonLdHtml } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'Contacto | Asesoría en Viña del Mar',
@@ -94,14 +95,28 @@ export default function ContactPage() {
                   <Phone className="h-6 w-6 text-accent flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold text-lg">Teléfono</h3>
-                    <a href="tel:+56992895726" className="text-muted-foreground hover:text-accent transition-colors">+56 9 9289 5726</a>
+                    <TrackedContactLink
+                      href="tel:+56992895726"
+                      event="phone_click"
+                      location="contacto_ficha"
+                      className="text-muted-foreground hover:text-accent transition-colors"
+                    >
+                      +56 9 9289 5726
+                    </TrackedContactLink>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
                   <Mail className="h-6 w-6 text-accent flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold text-lg">Email</h3>
-                    <a href="mailto:contacto@bossasesorias.cl" className="text-muted-foreground hover:text-accent transition-colors">contacto@bossasesorias.cl</a>
+                    <TrackedContactLink
+                      href="mailto:contacto@bossasesorias.cl"
+                      event="email_click"
+                      location="contacto_ficha"
+                      className="text-muted-foreground hover:text-accent transition-colors"
+                    >
+                      contacto@bossasesorias.cl
+                    </TrackedContactLink>
                   </div>
                 </div>
               </div>

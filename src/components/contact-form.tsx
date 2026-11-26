@@ -2,7 +2,6 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
-import { useToast } from "@/hooks/use-toast";
 import { submitContactForm } from "@/app/actions";
 import { gtagEvent } from '@/lib/analytics';
 import { Button } from "@/components/ui/button";
@@ -15,6 +14,38 @@ const initialState = {
   errors: undefined,
   success: false,
 };
+
+const CONTACT_EMAIL = "contacto@bossasesorias.cl";
+const WHATSAPP_PHONE = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "56992895726";
+const WHATSAPP_FALLBACK_URL = `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(
+  "Hola, intenté enviar el formulario de contacto del sitio y no se pudo. ¿Me pueden ayudar?"
+)}`;
+
+function ContactFallback({ location }: { location: string }) {
+  return (
+    <p className="mt-2 text-sm">
+      También puedes escribirnos por{" "}
+      <a
+        href={WHATSAPP_FALLBACK_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold underline underline-offset-2 hover:text-accent"
+        onClick={() => gtagEvent("whatsapp_click", { location })}
+      >
+        WhatsApp
+      </a>{" "}
+      o a{" "}
+      <a
+        href={`mailto:${CONTACT_EMAIL}`}
+        className="font-semibold underline underline-offset-2 hover:text-accent"
+        onClick={() => gtagEvent("email_click", { location })}
+      >
+        {CONTACT_EMAIL}
+      </a>
+      .
+    </p>
+  );
+}
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -117,29 +148,18 @@ function useWebMCPContactTool() {
 
 export function ContactForm() {
   const [state, formAction] = useActionState(submitContactForm, initialState);
-  const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 
   useWebMCPContactTool();
 
+  // El resultado se muestra en el propio formulario (banner accesible), no en
+  // un toast que desaparece: si falla, la persona ve cómo continuar.
   useEffect(() => {
     if (state.success) {
-      toast({
-        title: "Mensaje Enviado",
-        description: state.message,
-      });
-      try {
-        gtagEvent('contact_form_submission', { method: 'contact_form' });
-      } catch (e) {}
+      gtagEvent("form_submit_success", { form: "contacto" });
       formRef.current?.reset();
-    } else if (state.message && (state.errors || !state.success)) {
-       toast({
-        variant: "destructive",
-        title: "Error al enviar",
-        description: state.message,
-      });
     }
-  }, [state, toast]);
+  }, [state]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     const submitEvent = event.nativeEvent as SubmitEvent;
@@ -170,6 +190,18 @@ export function ContactForm() {
       } as React.FormHTMLAttributes<HTMLFormElement>}
       className="space-y-6"
     >
+      {/* Campo señuelo: oculto para personas y lectores de pantalla. Si llega
+          relleno, la acción de servidor descarta el envío. */}
+      <div className="hidden" aria-hidden="true">
+        <Label htmlFor="company_website">No completar</Label>
+        <input
+          id="company_website"
+          name="company_website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
       <div className="space-y-2">
         <Label htmlFor="name">Nombre Completo</Label>
         <Input id="name" name="name" placeholder="Tu nombre completo" required aria-describedby="name-error" {...{ toolparamdescription: "Nombre completo del consultor o representante de la empresa" } as React.InputHTMLAttributes<HTMLInputElement>} />
@@ -199,6 +231,26 @@ export function ContactForm() {
         </div>
       </div>
       <SubmitButton />
+
+      {state.success && (
+        <div
+          role="status"
+          className="rounded-md border border-border bg-surface p-4 text-primary"
+        >
+          <p className="font-semibold">{state.message}</p>
+          <ContactFallback location="contacto_exito" />
+        </div>
+      )}
+
+      {!state.success && state.message && (
+        <div
+          role="alert"
+          className="rounded-md border border-destructive/40 bg-destructive/10 p-4 text-destructive"
+        >
+          <p className="font-semibold">{state.message}</p>
+          <ContactFallback location="contacto_error" />
+        </div>
+      )}
     </form>
   );
 }

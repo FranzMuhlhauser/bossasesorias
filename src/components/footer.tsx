@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import { Facebook, Instagram, Linkedin } from 'lucide-react';
 import { WhatsappIcon } from './icons/whatsapp-icon';
+import { TrackedContactLink } from '@/components/tracked-contact-link';
 
 const navLinks = [
   { href: '/', label: 'Inicio' },
@@ -33,11 +34,26 @@ export default function Footer() {
               Conectamos Bienestar, Tecnología y Gestión para Impulsar tu Empresa.
             </p>
             <div className="flex space-x-4 pt-2">
-              {socialLinks.map((social) => (
-                <Link key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" aria-label={social.label}>
-                  <social.icon className="h-6 w-6" />
-                </Link>
-              ))}
+              {socialLinks.map((social) =>
+                social.label === 'WhatsApp' ? (
+                  <TrackedContactLink
+                    key={social.label}
+                    href={social.href}
+                    event="whatsapp_click"
+                    location="footer"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-accent transition-colors"
+                    aria-label={social.label}
+                  >
+                    <social.icon className="h-6 w-6" />
+                  </TrackedContactLink>
+                ) : (
+                  <Link key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" aria-label={social.label}>
+                    <social.icon className="h-6 w-6" />
+                  </Link>
+                )
+              )}
             </div>
           </div>
           

@@ -5,6 +5,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Button } from '@/components/ui/button';
 import { ShieldCheck, Files, Cpu, TrendingUp, MessageCircle, X, ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { gtagEvent } from '@/lib/analytics';
 import { WhatsappIcon } from './icons/whatsapp-icon';
 
 type ServiceCategory = 'Bienestar y Salud' | 'Gestión Legal y Administrativa' | 'Soluciones Tecnológicas' | 'Cultura y Desarrollo';
@@ -70,6 +71,7 @@ export function WhatsappButton() {
   const handleCategorySelect = (category: ServiceCategory | 'Otro tipo de consulta') => {
     if (category === 'Otro tipo de consulta') {
         const url = createWhatsappUrl("Hola, tengo una consulta sobre un servicio que no encuentro en la lista. ¿Podrían ayudarme?");
+        gtagEvent('whatsapp_click', { location: 'boton_flotante', tipo: 'otro' });
         window.open(url, '_blank');
         setIsOpen(false);
     } else {
@@ -110,7 +112,10 @@ export function WhatsappButton() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center p-3 rounded-md hover:bg-muted transition-colors text-left"
-                onClick={() => setIsOpen(false)}
+                onClick={() => {
+                  gtagEvent('whatsapp_click', { location: 'boton_flotante', tipo: 'servicio' });
+                  setIsOpen(false);
+                }}
               >
                 <span className="text-sm font-medium text-foreground">{service}</span>
               </a>

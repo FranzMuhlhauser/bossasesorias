@@ -18,7 +18,7 @@ npm run build         # next build
 ## Env vars
 | Variable | Required | Notes |
 |----------|----------|-------|
-| `FORMSPREE_ID` | Yes | Formspree endpoint ID (email or UUID) |
+| `FORMSPREE_ID` | Yes | ID de formulario de Formspree (`/f/<id>`). El endpoint legacy por email ya no se acepta: responde 400/404. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | No | Fallback: `56992895726` |
 | `NEXT_PUBLIC_GTM_ID` | No | GTM container ID |
 | `NEXT_PUBLIC_GA_ID` | No | GA4 measurement ID |
@@ -41,7 +41,8 @@ All `NEXT_PUBLIC_*` remain at build time. `.env` and `.env.local` are gitignored
 - **Pestañas**: Radix `Tabs` desmonta el contenido inactivo, así que queda FUERA del HTML y ni sus
   enlaces ni su texto son rastreables. Donde el contenido importe para SEO, usar `forceMount`.
 - **Google Analytics**: GA4 via `@next/third-parties/google` + gtag fallback in `src/lib/analytics.ts`. GTM also injected in `layout.tsx`. Both conditional on env vars.
-- **Analytics events**: `gtagEvent('contact_form_submission')` fires on form submit success.
+- **Analytics events**: `form_submit_success`, `whatsapp_click`, `phone_click` y `email_click`,
+  definidos en `docs/medicion_conversiones.md`. Sin GTM/GA no se envía nada.
 
 ## Structure
 - `src/app/{soluciones,empresa,contacto}/` — route groups
