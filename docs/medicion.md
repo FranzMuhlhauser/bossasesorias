@@ -16,6 +16,41 @@ que se configura en Vercel.
 
 ---
 
+## Estado actual (26 de noviembre de 2026)
+
+Revisión hecha con las capturas de Search Console, la cuenta de Formspree y el
+sitio en producción.
+
+| Punto | Estado | Qué falta |
+|-------|--------|-----------|
+| Search Console | **Verificado** como propiedad de **Dominio** (`sc-domain:bossasesorias.cl`). Esa verificación se hizo por DNS y cubre `www`, sin `www`, `http` y `https`. | Nada. El paso 1 de esta guía **no hace falta**: la etiqueta meta solo se usa en propiedades de tipo «Prefijo de URL». |
+| Sitemap | Ya enviado: `https://www.bossasesorias.cl/sitemap.xml`. | Revisar que siga en estado **Correcto** (paso 4). |
+| Indexación | 12 páginas indexadas y 9 sin indexar, por 4 motivos. | Abrir el detalle de esos 4 motivos (paso 4). |
+| Rendimiento (3 meses) | 14 clics, 956 impresiones, CTR 1,5 %, posición media 20,3. | Registrar esta cifra como línea base del punto de partida (paso 5). |
+| GA4 / GTM | **No configurados.** El HTML de producción no carga ningún script de `googletagmanager.com` ni contiene un ID `G-`/`GTM-`. | Crear la propiedad de GA4 y poner `NEXT_PUBLIC_GA_ID` en Vercel (paso 2). Sin esto no se mide ninguna visita ni conversión. |
+| Formspree | Las dos direcciones están verificadas (`fmuhlhauser.programador@gmail.com` y `contacto@bossasesorias.cl`), pero **no hay ningún formulario creado**. | Crear el formulario en Formspree y usar su identificador `/f/<id>` en `FORMSPREE_ID` (ver `docs/medicion_conversiones.md`). Un correo verificado no basta: el endpoint antiguo por correo fue retirado. |
+
+### Sobre las 9 páginas sin indexar
+
+Cuatro motivos distintos suelen corresponder a la misma causa: direcciones que
+llegan al sitio por el camino largo y acaban redirigidas.
+
+- Comprobado el 26-11-2026: `https://bossasesorias.cl/` responde con una
+  redirección **temporal (307)** hacia `https://www.bossasesorias.cl/`. Lo
+  correcto para SEO es una redirección **permanente (308 o 301)**: con una
+  temporal Google mantiene la dirección antigua como si pudiera volver a ser la
+  buena. Esto se corrige en el panel del dominio (Vercel), no en el código del
+  sitio.
+- Las variantes `http://` y sin `www` explican varios de esos motivos; no son
+  páginas rotas, solo duplicados que Google descarta. Se revisan en
+  **Indexación → Páginas**, abriendo cada motivo, y no requieren cambios en el
+  código mientras el sitemap siga listando únicamente `https://www.`.
+- El sitemap declara 14 direcciones y Search Console conoce 12 indexadas. Si
+  alguna de las que faltan es una página real de contenido (no una variante),
+  conviene usar **Inspección de URLs** sobre ella para ver qué dice Google.
+
+---
+
 ## 0. Qué se configura y dónde
 
 | Dato | Variable en Vercel | Dónde se obtiene |
@@ -33,8 +68,15 @@ incluye en el momento de construir el sitio.
 
 ## 1. Verificar la propiedad en Search Console (prefijo de URL + etiqueta meta)
 
-Se usa el método de **prefijo de URL** porque el dominio lo administra un
-tercero (Webnetico) y no se quiere modificar el DNS.
+> **Este paso ya está resuelto.** La propiedad actual es de tipo **Dominio**
+> (`sc-domain:bossasesorias.cl`), verificada por DNS. La etiqueta meta solo sirve
+> para una propiedad de **prefijo de URL**, así que hoy no se publica ninguna y
+> no hay que configurar `GOOGLE_SITE_VERIFICATION`. Lo que sigue queda como
+> procedimiento de respaldo, por si algún día se crea una propiedad de prefijo
+> en lugar de la de dominio.
+
+Se usa el método de **prefijo de URL** cuando no se quiere (o no se puede)
+modificar el DNS.
 
 1. Entra a <https://search.google.com/search-console> con la cuenta de Google
    que deba ser propietaria (idealmente una cuenta de la empresa, no personal).
@@ -79,6 +121,10 @@ no aporta nada. El sitio ya admite GTM si se configura `NEXT_PUBLIC_GTM_ID`.
 ---
 
 ## 2. Crear la propiedad GA4 y su flujo web
+
+> **Pendiente a la fecha de este documento.** Producción no carga ningún script
+> de medición: los pasos de abajo son los que faltan para empezar a tener datos
+> de navegación (no de búsqueda, que ya vienen de Search Console).
 
 1. Entra a <https://analytics.google.com> con la misma cuenta.
 2. **Administrar** (engranaje, abajo a la izquierda) → **Crear** → **Propiedad**.
@@ -153,13 +199,15 @@ sitio ya distingue el envío aceptado del rechazado.
 ## 4. Enviar el sitemap a Search Console
 
 El sitio publica su propio sitemap en `https://www.bossasesorias.cl/sitemap.xml`
-y `robots.txt` ya lo anuncia. Enviarlo acelera la primera lectura.
+y `robots.txt` ya lo anuncia. **Ya está enviado**, así que este apartado sirve
+para comprobar su estado y para el día en que haya que reenviarlo (por ejemplo,
+tras añadir páginas nuevas).
 
-1. En Search Console, con la propiedad `https://www.bossasesorias.cl/`
-   seleccionada, abre **Índices → Sitemaps** (en algunas cuentas aparece como
-   **Sitemaps** en el menú lateral).
-2. En «Añadir un sitemap nuevo» escribe `sitemap.xml` (sin dominio ni barra
-   inicial) y pulsa **Enviar**.
+1. En Search Console, con la propiedad **bossasesorias.cl** (tipo Dominio)
+   seleccionada, abre **Indexación → Sitemaps**.
+2. Si `sitemap.xml` ya aparece en la lista, no lo agregues otra vez: mira la
+   columna **Estado**. Solo si no está, escribe `sitemap.xml` (sin dominio ni
+   barra inicial) en «Añadir un sitemap nuevo» y pulsa **Enviar**.
 3. Debe quedar en estado **Correcto**. Si dice «No se ha podido leer», abre
    <https://www.bossasesorias.cl/sitemap.xml> en el navegador: debe mostrar una
    lista de direcciones, no un error.
@@ -175,6 +223,24 @@ No hace falta crear otro sitemap ni cambiar el DNS.
 El objetivo de este mes no es mejorar nada, sino **tener una foto del punto de
 partida** para poder comparar después. Anota los datos una vez por semana, en
 una hoja de cálculo de la empresa (no en el repositorio).
+
+### Punto de partida ya conocido (26 de noviembre de 2026)
+
+Estas cifras salen de la pestaña **Rendimiento** con el filtro «3 meses» y son
+la primera fila de la línea base:
+
+| Indicador | Valor al 26-11-2026 |
+|-----------|---------------------|
+| Clics totales | 14 |
+| Impresiones totales | 956 |
+| CTR medio | 1,5 % |
+| Posición media | 20,3 |
+| Páginas indexadas | 12 |
+| Páginas sin indexar | 9 (4 motivos) |
+
+Que la posición media ronde el puesto 20 significa que el sitio ya aparece en
+las páginas 2 y 3 de Google: hay visibilidad, pero casi nadie llega a hacer
+clic. Ese es el margen de mejora más grande a corto plazo.
 
 ### En Search Console (pestaña **Rendimiento**)
 
@@ -211,12 +277,13 @@ una hoja de cálculo de la empresa (no en el repositorio).
 
 ## 6. Pendientes que dependen del cliente
 
-- Decidir qué cuenta de Google será la propietaria de Search Console y de GA4
-  (conviene una cuenta de la empresa, con al menos dos personas con acceso).
-- Confirmar que el sitio en producción es efectivamente
-  `https://www.bossasesorias.cl` (así lo declaran `robots.txt`, el sitemap y los
-  metadatos).
-- Avisar a Webnetico de que la verificación se hace por etiqueta meta y que no
-  se requiere ningún cambio de DNS.
+- Decidir qué cuenta de Google será la propietaria de GA4 (Search Console ya
+  está verificada con una propiedad de dominio; conviene que la cuenta sea de la
+  empresa y tenga al menos dos personas con acceso).
+- Pedir a Webnetico que la redirección de `bossasesorias.cl` (sin `www`) hacia
+  `https://www.bossasesorias.cl/` sea **permanente (308 o 301)** y no temporal:
+  hoy responde 307.
+- Avisar a Webnetico de que **no hace falta ningún cambio de DNS** para la
+  medición: la verificación ya está hecha y el resto se configura en Vercel.
 
 Ninguno de estos pasos requiere contraseñas ni tokens dentro del proyecto.
