@@ -22,6 +22,7 @@ npm run build         # next build
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | No | Fallback: `56992895726` |
 | `NEXT_PUBLIC_GTM_ID` | No | GTM container ID |
 | `NEXT_PUBLIC_GA_ID` | No | GA4 measurement ID |
+| `GOOGLE_SITE_VERIFICATION` | No | Solo el valor de `content` de la etiqueta meta de Search Console. Si falta, no se emite la etiqueta. |
 
 All `NEXT_PUBLIC_*` remain at build time. `.env` and `.env.local` are gitignored.
 

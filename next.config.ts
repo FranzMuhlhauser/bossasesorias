@@ -29,7 +29,9 @@ const scriptSrc = isDev
 const gtmEnabled = Boolean(process.env.NEXT_PUBLIC_GTM_ID);
 const frameSrc = gtmEnabled ? " frame-src 'self' https://www.googletagmanager.com;" : '';
 
-const csp = `default-src 'self'; img-src 'self' data: https:; script-src ${scriptSrc}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com;${frameSrc}`;
+// `*.google-analytics.com` cubre los endpoints regionales de GA4
+// (region1.google-analytics.com), que no coinciden con www.google-analytics.com.
+const csp = `default-src 'self'; img-src 'self' data: https:; script-src ${scriptSrc}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com;${frameSrc}`;
 
 const nextConfig: NextConfig = {
   /* config options here */

@@ -27,6 +27,12 @@ const ibmPlexSans = IBM_Plex_Sans({
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || '';
 
+// Código de verificación de Search Console (solo el valor de `content` de la
+// etiqueta meta, nunca la etiqueta entera). Se lee del entorno para que no
+// quede escrito en el repositorio. Si la variable no existe, `verification`
+// queda en undefined y Next no emite ninguna etiqueta.
+const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.bossasesorias.cl'),
   title: {
@@ -79,6 +85,9 @@ export const metadata: Metadata = {
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
   },
+  verification: GOOGLE_SITE_VERIFICATION
+    ? { google: GOOGLE_SITE_VERIFICATION }
+    : undefined,
   robots: {
     index: true,
     follow: true,
