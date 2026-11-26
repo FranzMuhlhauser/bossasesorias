@@ -2,11 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+// TODO(cliente): la cuarta cifra de esta barra la definirá el cliente. Se retiró
+// la cifra de empresas asesoradas porque ya no está vigente.
 const stats = [
-  { value: '+50', label: 'Empresas asesoradas', delay: '0ms' },
-  { value: '2019', label: 'Trayectoria ininterrumpida', delay: '100ms' },
-  { value: '12+', label: 'Años de experiencia legal', delay: '200ms' },
-  { value: '100%', label: 'Cobertura nacional', delay: '300ms' },
+  { value: '2017', label: 'Trayectoria ininterrumpida', delay: '0ms' },
+  // TODO(cliente): confirmar la redacción de «12+» y el respaldo de la cifra
+  // (el cliente aclaró que es profesional en SST desde 1995; no se reinterpreta).
+  { value: '12+', label: 'Años de experiencia legal', delay: '100ms' },
+  { value: '100%', label: 'Cobertura nacional', delay: '200ms' },
 ];
 
 export function StatsCounter() {
@@ -37,7 +40,7 @@ export function StatsCounter() {
       className="py-16 bg-accent/10 border-y border-accent/20"
     >
       <div className="container mx-auto max-w-[1200px] px-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
           {stats.map((stat) => (
             <div
               key={stat.label}

@@ -101,7 +101,7 @@ const news = homeNewsWithImage.map((post) => ({
 const faqs = [
   {
     question: "¿En qué consiste la asesoría estratégica inicial?",
-    answer: "Es una evaluación gratuita de 48 horas donde analizamos tu empresa en seguridad, cumplimiento legal, tecnología y cultura. Identificamos brechas críticas y trazamos una hoja de ruta personalizada para potenciar tu competitividad."
+    answer: "El trabajo parte con un diagnóstico de la situación de la empresa y un presupuesto de proyecto. Analizamos seguridad, cumplimiento legal, tecnología y cultura, identificamos brechas críticas y trazamos una hoja de ruta personalizada para potenciar tu competitividad."
   },
   {
     question: "¿Cómo ayuda BOSS Asesorías con la Ley de 40 Horas?",
@@ -113,6 +113,8 @@ const faqs = [
   },
   {
     question: "¿Cómo impacta la gestión de cultura en mis resultados?",
+    // TODO(cliente): el cliente confirmó la idea pero no entregó respaldo de la
+    // cifra; confirmar la redacción de «hasta en un 30%» y su fuente.
     answer: "Una cultura sólida reduce la rotación hasta en un 30% y mejora la productividad. Diagnosticamos el clima laboral, implementamos planes de cambio y medimos resultados para asegurar el impacto en tu negocio."
   }
 ];
@@ -205,7 +207,7 @@ export default function Home() {
                 <div className="order-2 lg:order-1">
                     <h2 id="heading-porque-boss" className="text-3xl md:text-4xl font-bold text-primary mb-6">Tu Aliado Estratégico en Transformación y Cuidado Empresarial</h2>
                     <div className="text-lg text-muted-foreground leading-relaxed mb-8 space-y-4">
-                      <p>En BOSS ASESORÍAS integramos el Bienestar Laboral, la Gestión de Talento y la Tecnología para ofrecer una solución 360°. Desde 2019, hemos asesorado a empresas chilenas de diversos sectores, ayudándolas a cumplir normativas como la Ley de 40 Horas y la Ley Karin, y a fortalecer su cultura organizacional con resultados medibles.</p>
+                      <p>En BOSS ASESORÍAS integramos el Bienestar Laboral, la Gestión de Talento y la Tecnología para ofrecer una solución 360°. Desde 2017, hemos asesorado a empresas chilenas de diversos sectores, ayudándolas a cumplir normativas como la Ley de 40 Horas y la Ley Karin, y a fortalecer su cultura organizacional con resultados medibles.</p>
                     </div>
                     <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold transition-transform hover:scale-105">
                         <Link href="/contacto">Conversemos sobre tu organización</Link>

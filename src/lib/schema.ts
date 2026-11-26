@@ -29,7 +29,8 @@ export const organizationNode = {
   description:
     'Consultoría integral en bienestar laboral, gestión legal y soluciones tecnológicas para empresas en Chile.',
   slogan: 'Bienestar • Organización • Salud • Seguridad',
-  foundingDate: '2019',
+  // Año de inicio de actividades confirmado por el cliente.
+  foundingDate: '2017',
   telephone: '+56992895726',
   email: 'contacto@bossasesorias.cl',
   priceRange: '$$',

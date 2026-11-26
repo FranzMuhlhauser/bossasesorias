@@ -22,8 +22,8 @@ const breadcrumbItems = [
 export default function ContactPage() {
   const faqsContact = [
     {
-      question: '¿Cuánto tiempo tarda el primer diagnóstico?',
-      answer: 'Realizamos un diagnóstico inicial en 48 horas hábiles. Identificamos tus necesidades críticas en bienestar, legalidad y tecnología, y proponemos acciones inmediatas sin costo.',
+      question: '¿Cómo comienza el trabajo con BOSS Asesorías?',
+      answer: 'El trabajo parte con un diagnóstico de la situación de la empresa y un presupuesto de proyecto. Identificamos tus necesidades críticas en bienestar, legalidad y tecnología y trazamos una hoja de ruta para abordarlas.',
     },
     {
       question: '¿Puedo agendar una asesoría remota o presencial?',
@@ -87,7 +87,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-semibold text-lg">Oficina Central</h3>
                     <span className="text-muted-foreground">13 Norte 853, Of. 803, Viña del Mar, Chile.</span><br/>
-                    <span className="text-muted-foreground">Atención remota y presencial a todo el país.</span>
+                    <span className="text-muted-foreground">Atención remota a todo Chile y presencial en la Región de Valparaíso.</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">

@@ -61,7 +61,7 @@ export default function PorqueBossPage() {
     },
     {
       question: '¿Desde cuándo trabajan con empresas chilenas?',
-      answer: 'Desde 2019 hemos asesorado a empresas de diversos sectores en Chile, ayudándolas a cumplir normativas como la Ley de 40 Horas, la Ley Karin y la Ley Marco de Ciberseguridad.',
+      answer: 'Desde 2017 hemos asesorado a empresas de diversos sectores en Chile, ayudándolas a cumplir normativas como la Ley de 40 Horas, la Ley Karin y la Ley Marco de Ciberseguridad.',
     },
     {
       question: '¿Cuál es el enfoque integral de BOSS Asesorías?',
@@ -111,7 +111,7 @@ export default function PorqueBossPage() {
               <h2 className="text-3xl font-semibold text-primary mb-6">BOSS ASESORÍAS: Transformación Organizacional 360°</h2>
                <div className="prose lg:prose-lg max-w-none text-muted-foreground space-y-4">
                 <p>
-                  Desde 2019, en BOSS Asesorías conectamos bienestar laboral, gestión estratégica y tecnología para fortalecer organizaciones en Chile. Hemos asesorado a empresas de diversos sectores —industrial, legal, tecnológico— ayudándoles a cumplir normativas como la Ley de 40 Horas (Ley 21.561), la Ley Karin (Ley 21.643) y la Ley Marco de Ciberseguridad (Ley 21.663).
+                  Desde 2017, en BOSS Asesorías conectamos bienestar laboral, gestión estratégica y tecnología para fortalecer organizaciones en Chile. Hemos asesorado a empresas de diversos sectores —industrial, legal, tecnológico— ayudándoles a cumplir normativas como la Ley de 40 Horas (Ley 21.561), la Ley Karin (Ley 21.643) y la Ley Marco de Ciberseguridad (Ley 21.663).
                 </p>
                 <p>
                   Nuestro enfoque integrado transforma desafíos complejos como seguridad, eficiencia y cumplimiento, en oportunidades de crecimiento interconectado. Cada área refuerza a las demás, impulsando un ciclo continuo de mejora, resiliencia y resultados sostenibles. Con cobertura en todo Chile, entregamos soluciones presenciales en la Región de Valparaíso y remotas a nivel nacional.

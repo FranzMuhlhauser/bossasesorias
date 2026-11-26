@@ -98,7 +98,7 @@ function enlaces(paginas: Pagina[]): string {
  * TODO: mover al mismo mapa LAST_MODIFIED de src/app/sitemap.ts si se quiere
  * una sola fuente.
  */
-const LAST_UPDATED = '2026-11-10';
+const LAST_UPDATED = '2026-11-26';
 
 const portada: Pagina = {
   ruta: '/',
@@ -139,8 +139,8 @@ export async function GET() {
 - Teléfono: +56 9 9289 5726
 - Correo: contacto@bossasesorias.cl
 - Horario: lunes a viernes, 09:00 a 18:00 (hora de Chile)
-- Cobertura: nacional — presencial en la Región de Valparaíso y remota en todo Chile
-- Inicio de actividades: 2019
+- Cobertura: atención remota a todo Chile y presencial en la Región de Valparaíso (Viña del Mar)
+- Inicio de actividades: 2017
 
 ## Inicio
 
