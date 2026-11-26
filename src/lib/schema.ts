@@ -26,26 +26,23 @@ export const organizationNode = {
     '@type': 'ImageObject',
     url: `${SITE_URL}/images/logo_boss.webp`,
   },
+  // El eje de la consultora es la salud ocupacional y el bienestar
+  // organizacional; la gestión legal y la tecnología son complementos.
   description:
-    'Consultoría integral en bienestar laboral, gestión legal y soluciones tecnológicas para empresas en Chile.',
+    'Consultora integral en salud ocupacional y bienestar organizacional, con gestión legal y soluciones tecnológicas como complemento para empresas en Chile.',
   slogan: 'Bienestar • Organización • Salud • Seguridad',
   // Año de inicio de actividades confirmado por el cliente.
   foundingDate: '2017',
   telephone: '+56992895726',
   email: 'contacto@bossasesorias.cl',
   priceRange: '$$',
+  // Solo ciudad, región y país: la dirección exacta se entrega únicamente a
+  // clientes con cita previa, así que no se publica en los datos estructurados.
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '13 Norte 853, Of. 803',
     addressLocality: 'Viña del Mar',
     addressRegion: 'Valparaíso',
-    postalCode: '2520000',
     addressCountry: 'CL',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: -33.016335,
-    longitude: -71.547165,
   },
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',

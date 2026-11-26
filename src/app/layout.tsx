@@ -9,7 +9,7 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import Script from 'next/script';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import { HOME_TITLE } from '@/lib/site';
+import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/site';
 import { getSiteGraph, jsonLdHtml } from '@/lib/schema';
 
 const inter = Inter({
@@ -49,7 +49,9 @@ export const metadata: Metadata = {
     // Mismo mensaje que el <title> de la portada: los metadatos del layout son
     // los que hereda la home en og/twitter.
     title: HOME_TITLE,
-    description: 'Soluciones integrales que protegen a tu equipo, optimizan tus procesos y fortalecen tu organización.',
+    // Las descripciones sociales salen de la misma constante que el meta
+    // description de la portada para que no se desalineen.
+    description: HOME_DESCRIPTION,
     siteName: 'BOSS ASESORÍAS',
     locale: 'es_CL',
     type: 'website',
@@ -62,7 +64,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: HOME_TITLE,
-    description: 'Bienestar laboral, gestión legal y tecnología para potenciar tu empresa en Chile.',
+    description: HOME_DESCRIPTION,
     // Igual que en openGraph: la imagen sale de src/app/twitter-image.png.
   },
   icons: {

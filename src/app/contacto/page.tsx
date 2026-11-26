@@ -86,7 +86,7 @@ export default function ContactPage() {
                   <MapPin className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
                   <div>
                     <h3 className="font-semibold text-lg">Oficina Central</h3>
-                    <span className="text-muted-foreground">13 Norte 853, Of. 803, Viña del Mar, Chile.</span><br/>
+                    <span className="text-muted-foreground">Dirección disponible al agendar una reunión.</span><br/>
                     <span className="text-muted-foreground">Atención remota a todo Chile y presencial en la Región de Valparaíso.</span>
                   </div>
                 </div>

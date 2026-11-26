@@ -135,7 +135,7 @@ export async function GET() {
 ## Datos clave
 
 - Nombre comercial: BOSS Asesorías
-- Ubicación: 13 Norte 853, Of. 803, Viña del Mar, Región de Valparaíso, Chile
+- Ubicación: Viña del Mar, Región de Valparaíso, Chile (dirección exacta disponible al agendar una reunión)
 - Teléfono: +56 9 9289 5726
 - Correo: contacto@bossasesorias.cl
 - Horario: lunes a viernes, 09:00 a 18:00 (hora de Chile)
@@ -160,7 +160,7 @@ Datos de contacto directos:
 
 - Teléfono y WhatsApp: +56 9 9289 5726
 - Correo: contacto@bossasesorias.cl
-- Dirección: 13 Norte 853, Of. 803, Viña del Mar, Valparaíso, Chile
+- Dirección: disponible al agendar una reunión (Viña del Mar, Región de Valparaíso)
 - Horario: lunes a viernes, 09:00 a 18:00 (hora de Chile)
 - Facebook: https://www.facebook.com/BossAsesorias
 - Instagram: https://www.instagram.com/boss_asesorias/
