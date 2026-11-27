@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { ArrowLeft } from 'lucide-react';
 import { Breadcrumb } from '@/components/breadcrumb';
+import { ServiceFaq } from '@/components/service-faq';
 import { jsonLdHtml, organizationRef } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'Gestión Legal, Contratos y Remuneraciones',
@@ -68,6 +69,33 @@ const breadcrumbItems = [
   { label: 'Gestión Legal', href: '/soluciones/gestion-legal' },
 ];
 
+// Fuente única de las FAQ de la página: alimenta el acordeón visible y el
+// JSON-LD FAQPage. Solo se responde con lo que ya dicen esta página y el
+// artículo de la Ley de 40 Horas del blog; las dudas sin dato confirmado viven
+// en docs/faq-pendientes.md y no se publican.
+const faqsLegal = [
+  {
+    question: '¿Ustedes se manejan en esto? Nosotros no sabemos nada.',
+    answer:
+      'Sí. BOSS Asesorías se encarga de la documentación laboral, las remuneraciones, los finiquitos y las declaraciones de impuestos, así que no necesitas dominar la normativa para empezar. Partimos con un diagnóstico del estado actual de tus contratos, registros y procesos administrativos, y desde ahí te explicamos en simple qué está en orden y qué hay que regularizar.',
+  },
+  {
+    question: '¿Qué necesitan que hagamos nosotros?',
+    answer:
+      'La documentación con la que ya cuentas —contratos, anexos, registros y antecedentes de tu operación— y la información de tu equipo. Con eso hacemos el diagnóstico, ordenamos los procesos y ejecutamos los cálculos y las declaraciones; tú validas la información del negocio.',
+  },
+  {
+    question: '¿Cómo afecta la Ley de 40 Horas al cálculo de remuneraciones?',
+    answer:
+      'La Ley 21.561 reduce la jornada a 42 horas semanales: desde el 26 de abril de 2026 para las empresas de más de 200 trabajadores, y de forma progresiva para las menores. Eso impacta el sueldo base proporcional, las horas extras y los turnos, y obliga a actualizar los contratos y el reglamento interno. Revisamos y ajustamos esos cálculos y documentos contigo.',
+  },
+  {
+    question: '¿Qué incluye la administración de edificios y condominios?',
+    answer:
+      'Incluye la gestión de gastos comunes, las remuneraciones del personal, el mantenimiento de las instalaciones, las certificaciones y los planes de emergencia. El objetivo es que la comunidad tenga orden, transparencia y continuidad operativa.',
+  },
+];
+
 export default function LegalPage() {
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -95,43 +123,11 @@ export default function LegalPage() {
     ]
   };
 
-  const faqLegalJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "¿Qué documentos se necesitan para la gestión de contratos laborales?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Se requiere el contrato de trabajo vigente, anexos, finiquitos anteriores, libreta de asistencia, y documentación de remuneraciones. Nosotros gestionamos toda la documentación y aseguramos su cumplimiento legal."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Cómo afecta la Ley de 40 Horas al cálculo de remuneraciones?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "La reducción a 42 horas semanales (2026) impacta el cálculo de sueldos, horas extras y turnos. Ajustamos los contratos y procesos de remuneraciones para cumplir con la ley sin afectar la productividad."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué incluye la administración de edificios y condominios?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Incluye gestión de gastos comunes, remuneraciones de personal, mantenimiento de instalaciones, certificaciones, planes de emergencia y asesoría legal para comités de administración."
-        }
-      }
-    ]
-  };
-
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
       <script id="service-ld-legal" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(serviceJsonLd) }} />
       <script id="howto-ld-legal" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(howToJsonLd) }} />
-      <script id="faq-ld-legal" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqLegalJsonLd) }} />
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 text-white">
         <Image
           src="/images/gestion_legal.webp"
@@ -196,6 +192,13 @@ export default function LegalPage() {
           </div>
         </div>
       </section>
+
+      <ServiceFaq
+        id="legal"
+        title="Preguntas Frecuentes sobre Gestión Legal"
+        description="Lo que las empresas suelen preguntarnos antes de contratar."
+        faqs={faqsLegal}
+      />
     </>
   );
 }

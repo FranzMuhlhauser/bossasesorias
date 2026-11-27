@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { ArrowLeft } from 'lucide-react';
 import { Breadcrumb } from '@/components/breadcrumb';
+import { ServiceFaq } from '@/components/service-faq';
 import { jsonLdHtml, organizationRef } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'Bienestar Laboral y Prevención de Riesgos',
@@ -76,6 +77,28 @@ const breadcrumbItems = [
   { label: 'Bienestar y Seguridad', href: '/soluciones/bienestar-seguridad' },
 ];
 
+// Fuente única de las FAQ de la página: alimenta el acordeón visible y el
+// JSON-LD FAQPage. Solo se responde con lo que ya dice esta página; las dudas
+// sin dato confirmado (plazos, normas concretas) viven en
+// docs/faq-pendientes.md y no se publican.
+const faqsBienestar = [
+  {
+    question: '¿Ustedes se manejan en esto? Nosotros no sabemos nada.',
+    answer:
+      'Sí. BOSS Asesorías se encarga de la evaluación de riesgos, de los protocolos y de la documentación, así que no necesitas ser experto en prevención para empezar. Partimos con un diagnóstico de los riesgos de tu operación y de tus instalaciones, y desde ahí definimos qué se corrige primero y qué queda documentado.',
+  },
+  {
+    question: '¿Qué necesitan que hagamos nosotros?',
+    answer:
+      'Acceso a las instalaciones y a los puestos de trabajo para hacer las evaluaciones, la información de tu equipo y la documentación que ya tengas. El diagnóstico, las mediciones, los protocolos y los informes los hacemos nosotros; tú participas en la definición de prioridades.',
+  },
+  {
+    question: '¿Qué incluye una asesoría en prevención de riesgos laborales?',
+    answer:
+      'Incluye la identificación, evaluación y control de los riesgos laborales de tu operación, el diseño de un plan preventivo con las medidas priorizadas, la implementación de los protocolos de seguridad y salud que correspondan, la elaboración de la documentación y la capacitación de tu equipo, con seguimiento posterior.',
+  },
+];
+
 export default function BienestarPage() {
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -103,43 +126,11 @@ export default function BienestarPage() {
     ]
   };
 
-  const faqBienestarJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "¿Qué incluye una asesoría en prevención de riesgos laborales?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Incluye identificación y evaluación de riesgos, diseño de planes preventivos, implementación de protocolos de seguridad y salud ocupacional, y capacitación del equipo para asegurar el cumplimiento normativo vigente en Chile."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Cada cuánto deben realizarse las evaluaciones de puestos de trabajo?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Se recomienda realizar evaluaciones ergonómicas y psicosociales anualmente, o cada vez que existan cambios significativos en los procesos, equipos o instalaciones de la empresa."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué normativas chilenas aplican a la vigilancia de la salud?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Aplican la Ley 16.744 sobre Accidentes del Trabajo y Enfermedades Profesionales, el DS 594 sobre condiciones sanitarias básicas, y los protocolos del Ministerio de Salud para exámenes preventivos."
-        }
-      }
-    ]
-  };
-
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
       <script id="service-ld-bienestar" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(serviceJsonLd) }} />
       <script id="howto-ld-bienestar" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(howToJsonLd) }} />
-      <script id="faq-ld-bienestar" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqBienestarJsonLd) }} />
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 text-white">
         <Image
           src="/images/bienestar-laboral.webp"
@@ -190,6 +181,13 @@ export default function BienestarPage() {
           </div>
         </div>
       </section>
+
+      <ServiceFaq
+        id="bienestar"
+        title="Preguntas Frecuentes sobre Bienestar y Seguridad"
+        description="Lo que las empresas suelen preguntarnos antes de contratar."
+        faqs={faqsBienestar}
+      />
     </>
   );
 }

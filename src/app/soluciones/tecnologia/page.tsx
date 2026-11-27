@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { ArrowLeft } from 'lucide-react';
 import { Breadcrumb } from '@/components/breadcrumb';
+import { ServiceFaq } from '@/components/service-faq';
 import { jsonLdHtml, organizationRef } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'Tecnología para Empresas: Web, IA y Soporte',
@@ -56,6 +57,33 @@ const breadcrumbItems = [
   { label: 'Tecnología', href: '/soluciones/tecnologia' },
 ];
 
+// Fuente única de las FAQ de la página: alimenta el acordeón visible y el
+// JSON-LD FAQPage. Solo se responde con lo que ya dice esta página (o el resto
+// del sitio); las dudas sin dato confirmado viven en docs/faq-pendientes.md y
+// no se publican.
+const faqsTecnologia = [
+  {
+    question: '¿Ustedes se manejan en esto? Nosotros no sabemos nada.',
+    answer:
+      'Sí. El equipo de BOSS Asesorías se encarga del desarrollo, la configuración y el soporte, así que no necesitas saber de tecnología para empezar. Partimos con un diagnóstico del estado actual de tus equipos, sistemas y sitio web, y desde ahí te explicamos en simple qué conviene resolver primero y qué hacemos nosotros.',
+  },
+  {
+    question: '¿Qué necesitan que hagamos nosotros?',
+    answer:
+      'Tu contexto: qué equipos y sistemas usan hoy, qué problemas tienen y qué esperan lograr. Con eso hacemos el diagnóstico, diseñamos la solución y la implementamos. No necesitas preparar nada técnico por tu cuenta.',
+  },
+  {
+    question: '¿Qué tipos de desarrollo web ofrecen?',
+    answer:
+      'Desarrollamos sitios web a medida, corporativos y de e-commerce, con diseño profesional, experiencia de usuario y tecnología de alto rendimiento, orientados a conversión. El contenido y la gestión de redes sociales se cubren con el servicio de Community Manager.',
+  },
+  {
+    question: '¿Cómo integran inteligencia artificial en las empresas?',
+    answer:
+      'Implementamos inteligencia artificial para automatizar tareas, mejorar la toma de decisiones y aumentar la eficiencia operativa: desde chatbots hasta análisis predictivo, adaptando la tecnología a lo que necesita cada negocio.',
+  },
+];
+
 export default function TecnologiaPage() {
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -83,43 +111,11 @@ export default function TecnologiaPage() {
     ]
   };
 
-  const faqTecnologiaJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "¿Qué tipos de desarrollo web ofrecen?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Desarrollamos sitios web corporativos, tiendas e-commerce, landing pages y aplicaciones web progresivas (PWA), todos optimizados para rendimiento, SEO y experiencia de usuario."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Cómo integran inteligencia artificial en las empresas?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Implementamos chatbots inteligentes, automatización de procesos, análisis predictivo de datos y asistentes virtuales, adaptando cada solución a las necesidades específicas del negocio."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué servicios de ciberseguridad ofrecen para empresas chilenas?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ofrecemos auditorías de seguridad, protección contra ransomware, respaldo y recuperación de datos, gestión de identidad digital, y cumplimiento con la Ley Marco de Ciberseguridad (Ley 21.663)."
-        }
-      }
-    ]
-  };
-
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
       <script id="service-ld-tecnologia" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(serviceJsonLd) }} />
       <script id="howto-ld-tecnologia" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(howToJsonLd) }} />
-      <script id="faq-ld-tecnologia" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqTecnologiaJsonLd) }} />
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 text-white">
         <Image
           src="/images/areatecnologica.webp"
@@ -184,6 +180,13 @@ export default function TecnologiaPage() {
           </div>
         </div>
       </section>
+
+      <ServiceFaq
+        id="tecnologia"
+        title="Preguntas Frecuentes sobre Tecnología"
+        description="Lo que las empresas suelen preguntarnos antes de contratar."
+        faqs={faqsTecnologia}
+      />
     </>
   );
 }
