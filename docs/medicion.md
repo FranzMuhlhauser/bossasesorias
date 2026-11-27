@@ -28,7 +28,7 @@ sitio en producción.
 | Indexación | 12 páginas indexadas y 9 sin indexar, por 4 motivos. | Abrir el detalle de esos 4 motivos (paso 4). |
 | Rendimiento (3 meses) | 14 clics, 956 impresiones, CTR 1,5 %, posición media 20,3. | Registrar esta cifra como línea base del punto de partida (paso 5). |
 | GA4 / GTM | **No configurados.** El HTML de producción no carga ningún script de `googletagmanager.com` ni contiene un ID `G-`/`GTM-`. | Crear la propiedad de GA4 y poner `NEXT_PUBLIC_GA_ID` en Vercel (paso 2). Sin esto no se mide ninguna visita ni conversión. |
-| Formspree | Las dos direcciones están verificadas (`fmuhlhauser.programador@gmail.com` y `contacto@bossasesorias.cl`), pero **no hay ningún formulario creado**. | Crear el formulario en Formspree y usar su identificador `/f/<id>` en `FORMSPREE_ID` (ver `docs/medicion_conversiones.md`). Un correo verificado no basta: el endpoint antiguo por correo fue retirado. |
+| Formspree | Formulario creado: `https://formspree.io/f/xgakqdwd`. En local, `FORMSPREE_ID=xgakqdwd` (probado el 27-11-2026 con un envío marcado `[PRUEBA]`, respuesta `200 ok`). | Copiar la misma variable en Vercel (Production **y** Preview) y desplegar. Sin ella, producción seguirá mostrando el mensaje de respaldo. |
 
 ### Sobre las 9 páginas sin indexar
 
