@@ -31,6 +31,22 @@ export type BlogPost = {
   /** id dentro de PlaceHolderImages (los archivos de imagen del proyecto). */
   imageId: string;
   readMinutes: number;
+  /**
+   * BORRADOR. Mientras sea `true`:
+   *   - la página existe (para que el cliente la revise), pero lleva `noindex`;
+   *   - queda fuera del sitemap, de /blog, del RSS y de llms.txt, porque todos
+   *     leen `publishedPosts` y no `blogPosts`;
+   *   - la tarjeta de la portada no enlaza al artículo.
+   *
+   * PARA PUBLICARLO: cambia `draft: true` por `draft: false` (o borra la
+   * propiedad), confirma antes la fecha con el cliente y crea una imagen propia
+   * (hoy reutiliza la de la Ley de 40 Horas). No hay que tocar nada más: la
+   * tarjeta de la portada y el ItemList de datos estructurados de la home usan
+   * `getPublishedHref()`, así que empiezan a apuntar a /blog/fiscalizaciones-dt
+   * en el mismo cambio, y el sitemap, /blog, el RSS y llms.txt lo incluyen
+   * automáticamente en el siguiente build.
+   */
+  draft?: boolean;
 };
 
 export const blogPosts: BlogPost[] = [
@@ -78,6 +94,25 @@ export const blogPosts: BlogPost[] = [
     imageId: 'news-4',
     readMinutes: 7,
   },
+  {
+    slug: 'fiscalizaciones-dt',
+    title: 'Fiscalizaciones de la Dirección del Trabajo: qué revisa y cómo prepararse',
+    summary:
+      'La Dirección del Trabajo puede visitar tu empresa sin aviso previo, revisar ' +
+      'contratos, jornada y seguridad, y multar según la gravedad y el tamaño de la ' +
+      'empresa. Qué revisa y cómo prepararse.',
+    // TODO(cliente): fecha provisional hasta que el cliente confirme la de
+    // publicación. Mientras el artículo sea borrador no se usa en el sitemap
+    // ni en el RSS, y su JSON-LD no declara datePublished.
+    date: '2026-11-27',
+    dateLabel: 'Fecha por confirmar',
+    // TODO(imagen): reutiliza la foto de la Ley de 40 Horas. Falta una imagen
+    // propia de fiscalizaciones para la cabecera y para el recorte social
+    // 1200×630 (hoy se usa /images/og/news-40-hrs.jpg).
+    imageId: 'news-1',
+    readMinutes: 9,
+    draft: true,
+  },
 ];
 
 /**
@@ -97,8 +132,30 @@ export function getArticleDates(slug: string) {
   };
 }
 
-/** Los mismos artículos con la imagen ya resuelta, listos para pintar. */
-export const blogPostsWithImage = blogPosts.map((post) => ({
+/**
+ * Artículos publicables: la única lista que deben usar el sitemap, /blog, el
+ * RSS, llms.txt y cualquier listado. `blogPosts` incluye los borradores y solo
+ * sirve para encontrarlos por slug.
+ */
+export const publishedPosts = blogPosts.filter((post) => !post.draft);
+
+/** El artículo con ese slug, esté publicado o en borrador. */
+export function getPost(slug: string): BlogPost | undefined {
+  return blogPosts.find((post) => post.slug === slug);
+}
+
+/**
+ * URL del artículo solo si ya está publicado. Devuelve undefined en borrador,
+ * así que quien la use (la tarjeta de la portada) no enlaza a un borrador y
+ * empieza a enlazarlo en el momento en que se quite `draft`.
+ */
+export function getPublishedHref(slug: string): string | undefined {
+  const post = getPost(slug);
+  return post && !post.draft ? `/blog/${post.slug}` : undefined;
+}
+
+/** Los artículos publicados con la imagen ya resuelta, listos para pintar. */
+export const blogPostsWithImage = publishedPosts.map((post) => ({
   ...post,
   href: `/blog/${post.slug}`,
   image: PlaceHolderImages.find((img) => img.id === post.imageId),

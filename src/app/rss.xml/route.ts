@@ -1,4 +1,4 @@
-import { blogPosts } from '@/lib/blog-posts';
+import { publishedPosts } from '@/lib/blog-posts';
 
 /**
  * Feed RSS del blog (/rss.xml).
@@ -25,7 +25,9 @@ function xml(texto: string): string {
 
 export async function GET() {
   // Los más recientes primero.
-  const ordenados = [...blogPosts].sort((a, b) => (a.date < b.date ? 1 : -1));
+  // `publishedPosts` excluye los borradores: un artículo en revisión no debe
+  // llegar a los agregadores antes de que el cliente lo apruebe.
+  const ordenados = [...publishedPosts].sort((a, b) => (a.date < b.date ? 1 : -1));
 
   const items = ordenados
     .map((post) => {

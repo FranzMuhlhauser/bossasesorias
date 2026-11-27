@@ -1,4 +1,4 @@
-import { blogPosts } from '@/lib/blog-posts';
+import { publishedPosts } from '@/lib/blog-posts';
 import { equipo } from '@/lib/trust';
 
 /**
@@ -122,7 +122,8 @@ const contacto: Pagina = {
 
 export async function GET() {
   // Los artículos llegan de la fuente única, ordenados por fecha descendente.
-  const articulos = [...blogPosts].sort((a, b) => (a.date < b.date ? 1 : -1)).map((post) => ({
+  // Solo publicados: un borrador no se anuncia a los rastreadores de IA.
+  const articulos = [...publishedPosts].sort((a, b) => (a.date < b.date ? 1 : -1)).map((post) => ({
     ruta: `/blog/${post.slug}`,
     titulo: post.title,
     descripcion: post.summary,

@@ -36,9 +36,13 @@ All `NEXT_PUBLIC_*` remain at build time. `.env` and `.env.local` are gitignored
   esquema en el CLIENTE: Google lo ve (ejecuta JavaScript), pero los rastreadores de IA
   (GPTBot, ClaudeBot, PerplexityBot) no ejecutan JS y encontraban 0 bloques. El único `<Script>`
   legítimo es el de GTM en `layout.tsx`, que sí es un script de terceros.
-- **Artículos del blog**: la lista vive en `src/lib/blog-posts.ts` y alimenta tres sitios (la
-  portada, el índice `/blog` y el RSS). Publicar un artículo = añadirlo ahí y crear su
+- **Artículos del blog**: la lista vive en `src/lib/blog-posts.ts` y alimenta el sitemap, el
+  índice `/blog`, el RSS y `llms.txt`. Publicar un artículo = añadirlo ahí y crear su
   `src/app/blog/<slug>/page.tsx`. No dupliques la lista en `page.tsx`.
+- **Borradores**: una ficha con `draft: true` existe como página pero lleva `noindex` y queda
+  fuera del sitemap, de `/blog`, del RSS y de `llms.txt` (todos leen `publishedPosts`). La
+  tarjeta de la portada usa `getPublishedHref()` y tampoco enlaza mientras siga en borrador.
+  Publicar = quitar `draft` y volver a desplegar.
 - **Pestañas**: Radix `Tabs` desmonta el contenido inactivo, así que queda FUERA del HTML y ni sus
   enlaces ni su texto son rastreables. Donde el contenido importe para SEO, usar `forceMount`.
 - **Google Analytics**: GA4 via `@next/third-parties/google` + gtag fallback in `src/lib/analytics.ts`. GTM also injected in `layout.tsx`. Both conditional on env vars.

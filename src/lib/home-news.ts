@@ -1,4 +1,5 @@
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { getPublishedHref } from '@/lib/blog-posts';
 
 /**
  * Noticias para la portada (Home) — SEPARADAS del blog.
@@ -19,7 +20,14 @@ export type HomeNews = {
   summary: string;
   /** id dentro de PlaceHolderImages (los archivos de imagen del proyecto). */
   imageId: string;
-  /** URL original de la fuente oficial. */
+  /**
+   * URL original de la fuente oficial.
+   *
+   * TODO(validar): las URL actuales de la DT devuelven 404 (comprobado el
+   * 27-11-2026), así que no sirven como respaldo de lo que dice cada tarjeta.
+   * Sustituirlas por la página oficial vigente o retirar el campo. Hoy no se
+   * muestran en la interfaz, solo viven en este archivo.
+   */
   sourceUrl: string;
   /** Si existe artículo en el blog, su href (ej: /blog/ley-40-horas). */
   blogLink?: string;
@@ -90,7 +98,10 @@ export const homeNews: HomeNews[] = [
       'La Dirección del Trabajo intensifica controles: contratos, jornadas, cotizaciones y teletrabajo. Qué revisan y cómo blindar a tu empresa.',
     imageId: 'news-1', // reutiliza imagen de news-1 (40 hrs) por ahora
     sourceUrl: 'https://www.dt.gob.cl/portal/1614/w3-article-96160.html',
-    blogLink: undefined, // aún no hay artículo en blog
+    // Devuelve la URL solo cuando el artículo deja de estar en borrador; hasta
+    // entonces la tarjeta enlaza al servicio y el ItemList de la home apunta a
+    // esa misma URL, no a una página que todavía se está revisando.
+    blogLink: getPublishedHref('fiscalizaciones-dt'),
     serviceLink: {
       title: 'la prevención de riesgos laborales',
       href: '/soluciones/bienestar-seguridad',

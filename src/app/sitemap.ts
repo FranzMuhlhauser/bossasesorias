@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { blogPosts } from '@/lib/blog-posts';
+import { blogPosts, publishedPosts } from '@/lib/blog-posts';
 import { equipo } from '@/lib/trust';
 
 const BASE_URL = 'https://www.bossasesorias.cl';
@@ -62,10 +62,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // La página de equipo se publica solo cuando hay datos reales.
     ...(equipo.length > 0 ? ['/empresa/equipo'] : []),
     '/contacto',
-    '/blog/ley-40-horas',
-    '/blog/ley-karin',
-    '/blog/ciberseguridad-chile',
-    '/blog/ia-cultura-organizacional',
+    // Los artículos salen de la ficha del blog, no de una lista escrita a mano:
+    // así un borrador (`draft: true`) nunca entra al sitemap y no hay que
+    // acordarse de añadir cada artículo nuevo en dos sitios.
+    ...publishedPosts.map((post) => `/blog/${post.slug}`),
   ];
 
   // Sin changeFrequency ni priority: Google ignora ambos, y Bing/Yandex
