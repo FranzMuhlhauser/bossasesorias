@@ -83,12 +83,12 @@ const faqsLegal = [
   {
     question: '¿Ustedes se manejan en esto? Nosotros no sabemos nada.',
     answer:
-      'Sí. BOSS Asesorías se encarga de la documentación laboral, las remuneraciones, los finiquitos y las declaraciones de impuestos, así que no necesitas dominar la normativa para empezar. Partimos con un diagnóstico del estado actual de tus contratos, registros y procesos administrativos, y desde ahí te explicamos en simple qué está en orden y qué hay que regularizar.',
+      'Sí. BOSS Asesorías se encarga de la documentación laboral, las remuneraciones, los finiquitos y las declaraciones de impuestos. Partimos con un diagnóstico del estado actual de tus contratos, registros y procesos administrativos, y desde ahí te explicamos en simple qué está en orden y qué hay que regularizar.',
   },
   {
     question: '¿Qué necesitan que hagamos nosotros?',
     answer:
-      'La documentación con la que ya cuentas —contratos, anexos, registros y antecedentes de tu operación— y la información de tu equipo. Con eso hacemos el diagnóstico, ordenamos los procesos y ejecutamos los cálculos y las declaraciones; tú validas la información del negocio.',
+      'La documentación con la que ya cuentas: contratos, anexos y registros. Con eso hacemos el diagnóstico, ordenamos los procesos y ejecutamos los cálculos y las declaraciones.',
   },
   {
     question: '¿Cómo afecta la Ley de 40 Horas al cálculo de remuneraciones?',

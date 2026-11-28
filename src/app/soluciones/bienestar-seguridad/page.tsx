@@ -91,12 +91,12 @@ const faqsBienestar = [
   {
     question: '¿Ustedes se manejan en esto? Nosotros no sabemos nada.',
     answer:
-      'Sí. BOSS Asesorías se encarga de la evaluación de riesgos, de los protocolos y de la documentación, así que no necesitas ser experto en prevención para empezar. Partimos con un diagnóstico de los riesgos de tu operación y de tus instalaciones, y desde ahí definimos qué se corrige primero y qué queda documentado.',
+      'Sí. BOSS Asesorías se encarga de la evaluación de riesgos, de los protocolos y de la documentación. Partimos con un diagnóstico de los riesgos de tu operación y de tus instalaciones, y desde ahí definimos qué se corrige primero y qué queda documentado.',
   },
   {
     question: '¿Qué necesitan que hagamos nosotros?',
     answer:
-      'Acceso a las instalaciones y a los puestos de trabajo para hacer las evaluaciones, la información de tu equipo y la documentación que ya tengas. El diagnóstico, las mediciones, los protocolos y los informes los hacemos nosotros; tú participas en la definición de prioridades.',
+      'Acceso a las instalaciones y a los puestos de trabajo para hacer las evaluaciones y las mediciones. El diagnóstico, los protocolos y los informes los hacemos nosotros.',
   },
   {
     question: '¿Qué incluye una asesoría en prevención de riesgos laborales?',

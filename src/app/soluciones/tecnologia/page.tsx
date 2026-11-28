@@ -71,17 +71,17 @@ const faqsTecnologia = [
   {
     question: '¿Ustedes se manejan en esto? Nosotros no sabemos nada.',
     answer:
-      'Sí. El equipo de BOSS Asesorías se encarga del desarrollo, la configuración y el soporte, así que no necesitas saber de tecnología para empezar. Partimos con un diagnóstico del estado actual de tus equipos, sistemas y sitio web, y desde ahí te explicamos en simple qué conviene resolver primero y qué hacemos nosotros.',
+      'Sí. El equipo de BOSS Asesorías se encarga del desarrollo, la configuración y el soporte de los equipos, sistemas y sitios web de tu empresa. Te explicamos en simple qué conviene resolver primero y qué hacemos nosotros.',
   },
   {
     question: '¿Qué necesitan que hagamos nosotros?',
     answer:
-      'Tu contexto: qué equipos y sistemas usan hoy, qué problemas tienen y qué esperan lograr. Con eso hacemos el diagnóstico, diseñamos la solución y la implementamos. No necesitas preparar nada técnico por tu cuenta.',
+      'Tu contexto: qué equipos y sistemas usan hoy, qué problemas tienen y qué esperan lograr. Con eso diseñamos la solución y la implementamos.',
   },
   {
     question: '¿Qué tipos de desarrollo web ofrecen?',
     answer:
-      'Desarrollamos sitios web a medida, corporativos y de e-commerce, con diseño profesional, experiencia de usuario y tecnología de alto rendimiento, orientados a conversión. El contenido y la gestión de redes sociales se cubren con el servicio de Community Manager.',
+      'Desarrollamos sitios web a medida, con diseño profesional, experiencia de usuario y tecnología de alto rendimiento, orientados a conversión. El contenido y la gestión de redes sociales se cubren con el servicio de Community Manager.',
   },
   {
     question: '¿Cómo integran inteligencia artificial en las empresas?',

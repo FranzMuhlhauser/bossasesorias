@@ -27,6 +27,31 @@ Estas ya estaban declaradas en los datos estructurados sin bloque visible y no t
 | `/soluciones/bienestar-seguridad` | ¿Cada cuánto deben realizarse las evaluaciones de puestos de trabajo? | Es un plazo y no hay dato confirmado |
 | `/soluciones/bienestar-seguridad` | ¿Qué normativas chilenas aplican a la vigilancia de la salud? | Cita normas y su aplicabilidad; requiere validación legal |
 
+## Afirmaciones retiradas de las respuestas (revisión de trazabilidad)
+
+Regla aplicada: cada afirmación de una respuesta debe rastrearse hasta una frase
+ya publicada en el sitio. Como el acordeón y el JSON-LD salen de la misma
+constante, todo lo de esta tabla desaparece de los dos a la vez.
+
+| Página | Afirmación retirada | Motivo |
+|---|---|---|
+| `/soluciones/tecnologia` | «…sitios web corporativos y de e-commerce» | El cliente confirmó que no está entre los servicios publicados |
+| `/soluciones/tecnologia` | «Partimos con un diagnóstico del estado actual de tus equipos, sistemas y sitio web…» | El cliente pidió no prometer un diagnóstico específico en «¿Ustedes se manejan en esto?» |
+| `/soluciones/tecnologia` | «así que no necesitas saber de tecnología para empezar» / «No necesitas preparar nada técnico por tu cuenta» | Promete que el cliente no tiene que preparar nada; no está publicado |
+| `/soluciones/tecnologia` | «Con eso hacemos el diagnóstico» (en «¿Qué necesitan que hagamos nosotros?») | Se quitó junto con el anterior para que la página no prometa ningún diagnóstico |
+| `/soluciones/gestion-legal` | «así que no necesitas dominar la normativa para empezar» | Reaseguración sin respaldo publicado |
+| `/soluciones/gestion-legal` | «…y antecedentes de tu operación— y la información de tu equipo» / «tú validas la información del negocio» | No hay frase publicada que describa ese paso |
+| `/soluciones/bienestar-seguridad` | «así que no necesitas ser experto en prevención para empezar» | Reaseguración sin respaldo publicado |
+| `/soluciones/bienestar-seguridad` | «…la información de tu equipo y la documentación que ya tengas» / «tú participas en la definición de prioridades» | No hay frase publicada que describa ese paso |
+
+### Pendiente para el cliente (fuera de esta revisión)
+
+| Dónde | Frase que queda | Qué falta confirmar |
+|---|---|---|
+| `/soluciones` (tarjeta «Creación de Páginas Web a Medida») | «Diseño y desarrollo de sitios web corporativos y e-commerce» | Si también hay que quitarla, al igual que en la FAQ de Tecnología. No se tocó porque la instrucción fue quitarla solo de la FAQ |
+| `/contacto` (FAQ «¿Cómo comienza el trabajo con BOSS Asesorías?» y titular del formulario) | «te contactaremos a la brevedad» | El plazo real de primera respuesta. Hasta que el cliente lo confirme no se publica ninguna cifra |
+| `/soluciones` (FAQ «¿Cómo sé qué solución tecnológica necesita mi empresa?») | «Realizamos un diagnóstico digital gratuito…» | Si el diagnóstico digital es efectivamente gratuito: es una promesa de precio que solo el cliente puede confirmar |
+
 ## Preguntas que sí quedaron publicadas
 
 | Página | Preguntas |
