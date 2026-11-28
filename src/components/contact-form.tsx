@@ -191,8 +191,13 @@ export function ContactForm() {
       className="space-y-6"
     >
       {/* Campo señuelo: oculto para personas y lectores de pantalla. Si llega
-          relleno, la acción de servidor descarta el envío. */}
-      <div className="hidden" aria-hidden="true">
+          relleno, la acción de servidor descarta el envío.
+          Tres capas para que no se pueda ver ni recorrer con el teclado:
+          `hidden` (atributo HTML, funciona aunque no cargue la hoja de estilos),
+          la clase `hidden` de Tailwind y `aria-hidden` + `tabIndex={-1}` para
+          que tampoco lo anuncie un lector de pantalla ni entre en el orden de
+          tabulación. */}
+      <div className="hidden" hidden aria-hidden="true">
         <Label htmlFor="company_website">No completar</Label>
         <input
           id="company_website"
