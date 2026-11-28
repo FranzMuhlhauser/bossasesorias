@@ -8,6 +8,7 @@ import { Breadcrumb } from '@/components/breadcrumb';
 import { ServiceFaq } from '@/components/service-faq';
 import { jsonLdHtml, organizationRef } from '@/lib/schema';
 import { pageSocial } from '@/lib/site';
+import { BIENESTAR, RIOHS_CON_SIGLA } from '@/lib/services-bienestar';
 
 const TITLE = 'Bienestar Laboral y Prevención de Riesgos';
 const DESCRIPTION =
@@ -24,47 +25,47 @@ export const metadata: Metadata = {
 
 const servicios = [
   {
-    title: "Asesoría en Prevención de Riesgos",
+    title: BIENESTAR.prevencion,
     content: "Acompañamos a las organizaciones en la identificación, evaluación y control de riesgos laborales, implementando estrategias preventivas que reducen accidentes y fortalecen la cultura de seguridad. Nuestro enfoque combina normativa vigente, análisis técnico y acompañamiento continuo para asegurar ambientes de trabajo más seguros y eficientes."
   },
   {
-    title: "Evaluaciones de Puestos de Trabajo",
+    title: BIENESTAR.evaluaciones,
     content: "Realizamos evaluaciones ergonómicas y funcionales para optimizar el desempeño y bienestar de los trabajadores. Identificamos factores de riesgo, proponemos mejoras y diseñamos soluciones que aumentan la productividad, reducen lesiones y cumplen con los estándares de seguridad laboral."
   },
   {
-    title: "Protocolos de Salud Mental",
+    title: BIENESTAR.saludMental,
     content: "Desarrollamos e implementamos protocolos orientados a la prevención, detección y gestión de riesgos psicosociales. Nuestro enfoque integra bienestar emocional, clima laboral y estrategias de apoyo para fortalecer la salud mental de los equipos y mejorar su rendimiento."
   },
   {
-    title: "Bienestar Organizacional, Mediaciones y Negociación",
+    title: BIENESTAR.bienestar,
     content: "Facilitamos procesos de mediación y resolución de conflictos, promoviendo relaciones laborales saludables y colaborativas. A través de metodologías especializadas, apoyamos a las organizaciones en la construcción de ambientes de trabajo más armónicos, productivos y alineados con sus objetivos estratégicos."
   },
   {
-    title: "Implementación de Protocolos en Salud y Seguridad Laboral",
+    title: BIENESTAR.protocolos,
     content: "Guiamos a las empresas en la adopción de protocolos obligatorios y voluntarios, asegurando cumplimiento normativo y fortaleciendo la gestión preventiva. Nuestro acompañamiento incluye diagnóstico, capacitación, documentación y seguimiento."
   },
   {
-    title: "Evaluación de Ambientes de Trabajo (Ruido, Sílice, Gases, Solventes)",
+    title: BIENESTAR.ambientes,
     content: "Realizamos mediciones certificadas para identificar riesgos ambientales que puedan afectar la salud de los trabajadores. Entregamos informes técnicos, recomendaciones y planes de acción para asegurar ambientes laborales seguros y controlados."
   },
   {
-    title: "Muestreo de Asbestos",
+    title: BIENESTAR.asbestos,
     content: "Ejecutamos muestreos especializados para detectar presencia de asbesto en instalaciones industriales y administrativas. Nuestro servicio incluye análisis, informes y recomendaciones para la correcta gestión y mitigación del riesgo."
   },
   {
-    title: "Auditorías en Salud y Seguridad Ocupacional",
+    title: BIENESTAR.auditorias,
     content: "Evaluamos el nivel de cumplimiento de normativas y sistemas de gestión, identificando brechas y oportunidades de mejora. Entregamos informes claros y accionables para fortalecer la gestión preventiva de la organización."
   },
   {
-    title: "Preparación y Actualización de Sistemas de Gestión",
+    title: BIENESTAR.sistemas,
     content: "Implementamos y actualizamos sistemas de gestión en seguridad, calidad y medio ambiente, alineados con normativas nacionales e internacionales. Nuestro enfoque asegura orden, trazabilidad y mejora continua."
   },
   {
-    title: "Confección de RIOHS (Reglamento Interno de Orden, Higiene y Seguridad)",
+    title: RIOHS_CON_SIGLA,
     content: "Elaboramos el Reglamento Interno de Orden, Higiene y Seguridad con precisión técnica y cumplimiento normativo. Este documento es clave para la trazabilidad y la correcta gestión de riesgos en la organización."
   },
   {
-    title: "Vigilancia de la Salud",
+    title: BIENESTAR.vigilancia,
     content: "Coordinamos exámenes clínicos preventivos para monitorear el estado de salud de los trabajadores y detectar riesgos tempranos. Este servicio contribuye a la prevención de enfermedades profesionales y al cuidado integral del personal."
   }
 ];

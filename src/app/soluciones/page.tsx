@@ -8,6 +8,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { WhatsappCta } from '@/components/ui/whatsapp-cta';
 import { SolucionesTabs } from '@/components/soluciones-tabs';
 import { pageSocial } from '@/lib/site';
+import { BIENESTAR, RIOHS_CON_SIGLA } from '@/lib/services-bienestar';
 
 const TITLE = 'Soluciones: Bienestar, Legal y Tecnología';
 const DESCRIPTION =
@@ -23,17 +24,17 @@ export const metadata: Metadata = {
 };
 
 const bienestarServicios = [
-    { icon: ShieldCheck, title: "Asesoría en Prevención de Riesgos", description: "Análisis y estrategias para minimizar accidentes.", href: "/soluciones/bienestar-seguridad" },
-    { icon: Users, title: "Evaluaciones de Puestos de Trabajo", description: "Estudio ergonómico y psicosocial de cada rol.", href: "/soluciones/bienestar-seguridad" },
-    { icon: HeartPulse, title: "Protocolos de Salud Mental", description: "Programas de bienestar y manejo del estrés.", href: "/soluciones/bienestar-seguridad" },
-    { icon: Handshake, title: "Bienestar Organizacional y Mediaciones", description: "Fomento de un clima laboral positivo y resolución de conflictos.", href: "/soluciones/bienestar-seguridad" },
-    { icon: FileText, title: "Implementación de Protocolos de Salud", description: "Adaptación a normativas de seguridad laboral.", href: "/soluciones/bienestar-seguridad" },
-    { icon: Microscope, title: "Evaluación de Ambientes de Trabajo", description: "Medición de agentes como ruido, sílice, gases.", href: "/soluciones/bienestar-seguridad" },
+    { icon: ShieldCheck, title: BIENESTAR.prevencion, description: "Análisis y estrategias para minimizar accidentes.", href: "/soluciones/bienestar-seguridad" },
+    { icon: Users, title: BIENESTAR.evaluaciones, description: "Estudio ergonómico y psicosocial de cada rol.", href: "/soluciones/bienestar-seguridad" },
+    { icon: HeartPulse, title: BIENESTAR.saludMental, description: "Programas de bienestar y manejo del estrés.", href: "/soluciones/bienestar-seguridad" },
+    { icon: Handshake, title: BIENESTAR.bienestar, description: "Fomento de un clima laboral positivo y resolución de conflictos.", href: "/soluciones/bienestar-seguridad" },
+    { icon: FileText, title: BIENESTAR.protocolos, description: "Adaptación a normativas de seguridad laboral.", href: "/soluciones/bienestar-seguridad" },
+    { icon: Microscope, title: BIENESTAR.ambientes, description: "Medición de agentes como ruido, sílice, gases.", href: "/soluciones/bienestar-seguridad" },
     { icon: TestTube, title: "Muestreo de Asbestos", description: "Identificación y manejo seguro de materiales con asbesto.", href: "/soluciones/bienestar-seguridad" },
-    { icon: Check, title: "Auditorías en Salud y Seguridad", description: "Revisión de cumplimiento y estándares.", href: "/soluciones/bienestar-seguridad" },
-    { icon: Library, title: "Sistemas de Gestión", description: "Preparación y actualización de normativas ISO.", href: "/soluciones/bienestar-seguridad" },
-    { icon: FileText, title: "Confección de RIOHS (Reglamento Interno de Orden, Higiene y Seguridad)", description: "Elaboración del reglamento interno de la empresa.", href: "/soluciones/bienestar-seguridad" },
-    { icon: HeartPulse, title: "Vigilancia de la Salud", description: "Exámenes preventivos y de seguimiento a trabajadores.", href: "/soluciones/bienestar-seguridad" },
+    { icon: Check, title: BIENESTAR.auditorias, description: "Revisión de cumplimiento y estándares.", href: "/soluciones/bienestar-seguridad" },
+    { icon: Library, title: BIENESTAR.sistemas, description: "Preparación y actualización de normativas ISO.", href: "/soluciones/bienestar-seguridad" },
+    { icon: FileText, title: RIOHS_CON_SIGLA, description: "Elaboración del reglamento interno de la empresa.", href: "/soluciones/bienestar-seguridad" },
+    { icon: HeartPulse, title: BIENESTAR.vigilancia, description: "Exámenes preventivos y de seguimiento a trabajadores.", href: "/soluciones/bienestar-seguridad" },
 ];
 
 const gestionServicios = [

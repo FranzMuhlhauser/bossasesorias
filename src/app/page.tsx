@@ -11,6 +11,7 @@ import { StatsCounter } from '@/components/stats-counter';
 import { CaseStudiesSection, TestimonialsSection } from '@/components/trust-sections';
 import { homeNewsWithImage } from '@/lib/home-news';
 import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/site';
+import { BIENESTAR_SERVICIOS_PORTADA } from '@/lib/services-bienestar';
 import { jsonLdHtml, organizationRef } from '@/lib/schema';
 
 export const metadata: Metadata = {
@@ -35,15 +36,9 @@ const dimensions = [
     image: dimensionWellbeingImage,
     cta: "Ver Servicios de Bienestar",
     href: "/soluciones/bienestar-seguridad",
-    services: [
-        "Asesoría Estratégica en Riesgos",
-        "Evaluaciones Ergonómicas",
-        "Protocolos de Salud Mental",
-        "Auditorías y Sistemas de Gestión",
-        "Muestreo de Asbestos",
-        "Vigilancia de la Salud",
-        "Evaluación de Ambientes (Ruido, Sílice, Gases)"
-    ]
+    // Mismos nombres y orden que /soluciones/bienestar-seguridad (fuente única
+    // en src/lib/services-bienestar.ts). La tarjeta muestra un subconjunto.
+    services: [...BIENESTAR_SERVICIOS_PORTADA]
   },
   {
     icon: Files,
@@ -239,7 +234,10 @@ export default function Home() {
               Impulsamos el cambio a través de la seguridad, el talento y la innovación tecnológica.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+          {/* Sin `items-start`: las tres tarjetas comparten la altura de la más
+              alta y el botón queda anclado abajo, aunque la de Bienestar tenga
+              más servicios. */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {dimensions.map((dim, index) => (
               <Card key={index} className="flex flex-col h-full group text-center shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border-b-4 border-transparent hover:border-accent overflow-hidden">
                 {dim.image && (

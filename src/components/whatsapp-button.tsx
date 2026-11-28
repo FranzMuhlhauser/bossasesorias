@@ -7,16 +7,13 @@ import { ShieldCheck, Files, Cpu, TrendingUp, MessageCircle, X, ArrowLeft } from
 import { cn } from '@/lib/utils';
 import { gtagEvent } from '@/lib/analytics';
 import { WhatsappIcon } from './icons/whatsapp-icon';
+import { BIENESTAR_SERVICIOS } from '@/lib/services-bienestar';
 
 type ServiceCategory = 'Bienestar y Salud' | 'Gestión Legal y Administrativa' | 'Soluciones Tecnológicas' | 'Cultura y Desarrollo';
 
 const servicesByCategory = {
-  'Bienestar y Salud': [
-    "Asesoría en Prevención de Riesgos", "Evaluaciones Ergonómicas", "Protocolos de Salud Mental", 
-    "Bienestar Organizacional y Mediaciones", "Implementación de Protocolos de Salud", "Evaluación de Ambientes de Trabajo", 
-    "Muestreo de Asbestos", "Auditorías en Salud y Seguridad", 
-    "Sistemas de Gestión ISO", "Confección de RIOHS (Reglamento Interno de Orden, Higiene y Seguridad)", "Vigilancia de la Salud"
-  ],
+  // Mismos nombres y orden que la página de servicio (fuente única).
+  'Bienestar y Salud': [...BIENESTAR_SERVICIOS],
   'Gestión Legal y Administrativa': [
     "Análisis de Puestos de Trabajo", "Redacción y Control de Contratos", "Cálculo de Remuneraciones", 
     "Pago de Cotizaciones Previsionales", "Cálculo y Confección de Finiquitos", "Control Documental", 
