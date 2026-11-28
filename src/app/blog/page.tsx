@@ -29,13 +29,6 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  keywords: [
-    'blog laboral chile',
-    'normativa laboral empresas',
-    'ley karin',
-    'ley 40 horas',
-    'obligaciones empresas chile',
-  ],
   alternates: {
     canonical: '/blog',
     types: { 'application/rss+xml': '/rss.xml' },

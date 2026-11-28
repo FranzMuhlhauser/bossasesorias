@@ -37,14 +37,6 @@ const isDraft = post.draft === true;
 export const metadata: Metadata = {
   title: post.title,
   description: post.summary,
-  keywords: [
-    'fiscalización dirección del trabajo',
-    'multas laborales chile',
-    'inspección del trabajo',
-    'código del trabajo',
-    'ley 16.744',
-    'decreto 44',
-  ],
   alternates: {
     canonical: `/blog/${SLUG}`,
   },

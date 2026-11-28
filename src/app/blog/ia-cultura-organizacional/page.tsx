@@ -13,7 +13,6 @@ import { ogUrlFields } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'IA y Cultura Organizacional en la Empresa',
   description: 'Cómo integrar inteligencia artificial en la cultura organizacional de tu empresa. Beneficios, desafíos y casos de éxito en Chile.',
-  keywords: ['inteligencia artificial empresas chile', 'IA cultura organizacional', 'automatización procesos', 'transformación digital empresas', 'IA en el trabajo'],
   alternates: {
     canonical: '/blog/ia-cultura-organizacional',
   },

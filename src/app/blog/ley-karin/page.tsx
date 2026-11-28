@@ -13,7 +13,6 @@ import { ogUrlFields } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Ley Karin: Obligaciones para Empresas',
   description: 'Guía completa sobre la Ley 21.643 (Ley Karin): protocolos de salud mental, prevención de acoso laboral y obligaciones para empresas en Chile.',
-  keywords: ['ley karin chile', 'ley 21.643', 'protocolo salud mental empresas', 'acoso laboral chile', 'prevención riesgos psicosociales'],
   alternates: {
     canonical: '/blog/ley-karin',
   },

@@ -17,7 +17,6 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  keywords: ['gestión legal laboral chile', 'cálculo de remuneraciones', 'contratos laborales chile', 'administración de condominios', 'servicios contables chile', 'cumplimiento normativo empresas'],
   alternates: {
     canonical: '/soluciones/gestion-legal',
   },

@@ -16,7 +16,6 @@ const DESCRIPTION =
 export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
-    keywords: ['servicios empresariales chile', 'asesoría en prevención de riesgos', 'servicios legales laborales', 'soluciones tecnológicas empresas chile', 'consultoría integral empresarial', 'cultura organizacional chile'],
     alternates: {
       canonical: '/soluciones',
     },

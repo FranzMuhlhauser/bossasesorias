@@ -44,7 +44,6 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  keywords: ['áreas especialización empresas', 'consultoría industrial chile', 'gestión legal empresas', 'tecnología empresarial', 'cultura organizacional'],
   alternates: {
     canonical: '/empresa/areas',
   },

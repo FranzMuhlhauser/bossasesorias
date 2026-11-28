@@ -13,7 +13,6 @@ import { ogUrlFields } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Ciberseguridad en Chile: Ley Marco',
   description: 'Guía sobre la Ley Marco de Ciberseguridad (Ley 21.663): obligaciones, sanciones y cómo proteger tu empresa de ataques digitales en Chile.',
-  keywords: ['ciberseguridad chile 2026', 'ley marco ciberseguridad', 'ley 21.663', 'protección datos empresas', 'ransomware chile'],
   alternates: {
     canonical: '/blog/ciberseguridad-chile',
   },

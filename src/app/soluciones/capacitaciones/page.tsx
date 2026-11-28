@@ -16,7 +16,6 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  keywords: ['cultura organizacional chile', 'clima laboral consultoría', 'gestión del cambio empresas', 'coaching ejecutivo chile', 'desarrollo de talento humano'],
   alternates: {
     canonical: '/soluciones/capacitaciones',
   },

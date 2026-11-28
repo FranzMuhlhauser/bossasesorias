@@ -13,7 +13,6 @@ import { ogUrlFields } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Ley de 40 Horas 2026: Guía para Empresas',
   description: 'Guía completa sobre la Ley 21.561: reducción a 42 horas semanales en Chile. Requisitos, plazos, impacto en remuneraciones y cómo preparar tu empresa.',
-  keywords: ['ley de 40 horas chile 2026', '42 horas semanales chile', 'ley 21.561', 'jornada laboral chile', 'reducción jornada laboral'],
   alternates: {
     canonical: '/blog/ley-40-horas',
   },
