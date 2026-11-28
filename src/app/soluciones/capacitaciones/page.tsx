@@ -7,13 +7,20 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { ArrowLeft } from 'lucide-react';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { jsonLdHtml, organizationRef } from '@/lib/schema';
+import { pageSocial } from '@/lib/site';
+
+const TITLE = 'Cultura y Desarrollo Organizacional';
+const DESCRIPTION =
+  'Fortalece el ADN de tu empresa con diagnósticos de clima, gestión del cambio, liderazgo y desarrollo organizacional.';
+
 export const metadata: Metadata = {
-  title: 'Cultura y Desarrollo Organizacional',
-  description: 'Fortalece el ADN de tu empresa con diagnósticos de clima, gestión del cambio, liderazgo y desarrollo organizacional.',
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: ['cultura organizacional chile', 'clima laboral consultoría', 'gestión del cambio empresas', 'coaching ejecutivo chile', 'desarrollo de talento humano'],
   alternates: {
     canonical: '/soluciones/capacitaciones',
   },
+  ...pageSocial(TITLE, DESCRIPTION, '/soluciones/capacitaciones'),
 };
 
 const serviceImage = PlaceHolderImages.find(p => p.id === 'courses-training');

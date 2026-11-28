@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { blogPostsWithImage } from '@/lib/blog-posts';
 import { jsonLdHtml, organizationRef } from '@/lib/schema';
+import { pageSocial } from '@/lib/site';
 
 /**
  * ÍNDICE DEL BLOG.
@@ -20,11 +21,14 @@ import { jsonLdHtml, organizationRef } from '@/lib/schema';
  * JavaScript (los de IA) también lo leen.
  */
 
+const TITLE = 'Blog: normativa laboral para empresas';
+const DESCRIPTION =
+  'Guías prácticas sobre la Ley Karin, la Ley de 40 Horas, ciberseguridad y ' +
+  'cultura organizacional para empresas en Chile. Sin relleno, con plazos y obligaciones.';
+
 export const metadata: Metadata = {
-  title: 'Blog: normativa laboral para empresas',
-  description:
-    'Guías prácticas sobre la Ley Karin, la Ley de 40 Horas, ciberseguridad y ' +
-    'cultura organizacional para empresas en Chile. Sin relleno, con plazos y obligaciones.',
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     'blog laboral chile',
     'normativa laboral empresas',
@@ -36,6 +40,7 @@ export const metadata: Metadata = {
     canonical: '/blog',
     types: { 'application/rss+xml': '/rss.xml' },
   },
+  ...pageSocial(TITLE, DESCRIPTION, '/blog'),
 };
 
 export default function BlogIndexPage() {

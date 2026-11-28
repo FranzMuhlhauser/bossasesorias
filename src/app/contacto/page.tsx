@@ -6,13 +6,19 @@ import { MapPin, Phone, Mail } from 'lucide-react';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { TrackedContactLink } from '@/components/tracked-contact-link';
 import { jsonLdHtml } from '@/lib/schema';
+import { pageSocial } from '@/lib/site';
+const TITLE = 'Contacto | Asesoría en Viña del Mar';
+const DESCRIPTION =
+  'Contáctanos para una asesoría estratégica inicial. Nuestro equipo de consultores en Chile está listo para ayudarte con soluciones en bienestar laboral, gestión legal y tecnología.';
+
 export const metadata: Metadata = {
-  title: 'Contacto | Asesoría en Viña del Mar',
-  description: 'Contáctanos para una asesoría estratégica inicial. Nuestro equipo de consultores en Chile está listo para ayudarte con soluciones en bienestar laboral, gestión legal y tecnología.',
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: ['contacto asesorías chile', 'asesoría estratégica empresas', 'consultora empresarial chile', 'asesoría integral empresas'],
   alternates: {
     canonical: '/contacto',
   },
+  ...pageSocial(TITLE, DESCRIPTION, '/contacto'),
 };
 
 const breadcrumbItems = [

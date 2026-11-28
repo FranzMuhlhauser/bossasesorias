@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { absoluteUrl, jsonLdHtml, organizationRef } from '@/lib/schema';
 import { getArticleDates, getPost, type BlogPost } from '@/lib/blog-posts';
+import { ogUrlFields } from '@/lib/site';
 
 /**
  * Artículo en BORRADOR (`draft: true` en src/lib/blog-posts.ts).
@@ -53,6 +54,7 @@ export const metadata: Metadata = {
     ? { index: false, follow: false }
     : { index: true, follow: true },
   openGraph: {
+    ...ogUrlFields(`/blog/${SLUG}`),
     title: post.title,
     description: post.summary,
     type: 'article',

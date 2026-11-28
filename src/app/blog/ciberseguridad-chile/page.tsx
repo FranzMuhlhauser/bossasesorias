@@ -8,6 +8,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { absoluteUrl, jsonLdHtml, organizationRef } from '@/lib/schema';
 import { getArticleDates } from '@/lib/blog-posts';
 import { authorNode, getAuthor } from '@/lib/authors';
+import { ogUrlFields } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Ciberseguridad en Chile: Ley Marco',
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     canonical: '/blog/ciberseguridad-chile',
   },
   openGraph: {
+    ...ogUrlFields('/blog/ciberseguridad-chile'),
     title: 'Ciberseguridad en Chile 2026: Ley Marco y Obligaciones',
     description: 'Todo lo que tu empresa necesita saber sobre ciberseguridad, la Ley 21.663 y cómo protegerse.',
     type: 'article',

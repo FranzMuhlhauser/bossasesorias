@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { HelpCircle } from 'lucide-react';
+import { pageSocial } from '@/lib/site';
 
 const faqsAreas = [
   {
@@ -36,13 +37,18 @@ const faqAreasJsonLd = {
   })),
 };
 
+const TITLE = 'Áreas de Especialización';
+const DESCRIPTION =
+  'Conoce nuestras 4 áreas de especialización: seguridad industrial, gestión legal, tecnología digital y cultura organizacional para empresas en Chile.';
+
 export const metadata: Metadata = {
-  title: 'Áreas de Especialización',
-  description: 'Conoce nuestras 4 áreas de especialización: seguridad industrial, gestión legal, tecnología digital y cultura organizacional para empresas en Chile.',
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: ['áreas especialización empresas', 'consultoría industrial chile', 'gestión legal empresas', 'tecnología empresarial', 'cultura organizacional'],
   alternates: {
     canonical: '/empresa/areas',
   },
+  ...pageSocial(TITLE, DESCRIPTION, '/empresa/areas'),
 };
 
 const areas = [

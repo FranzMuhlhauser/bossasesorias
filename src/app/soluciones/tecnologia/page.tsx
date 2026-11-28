@@ -8,13 +8,20 @@ import { ArrowLeft } from 'lucide-react';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { ServiceFaq } from '@/components/service-faq';
 import { jsonLdHtml, organizationRef } from '@/lib/schema';
+import { pageSocial } from '@/lib/site';
+
+const TITLE = 'Tecnología para Empresas: Web, IA y Soporte';
+const DESCRIPTION =
+  'Impulsa tu empresa con desarrollo web, aplicaciones, IA, soporte técnico y recuperación de datos.';
+
 export const metadata: Metadata = {
-  title: 'Tecnología para Empresas: Web, IA y Soporte',
-  description: 'Impulsa tu empresa con desarrollo web, aplicaciones, IA, soporte técnico y recuperación de datos.',
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: ['desarrollo web chile', 'soporte técnico empresas', 'integración de inteligencia artificial', 'desarrollo de aplicaciones chile', 'community manager chile', 'recuperación de datos empresas'],
   alternates: {
     canonical: '/soluciones/tecnologia',
   },
+  ...pageSocial(TITLE, DESCRIPTION, '/soluciones/tecnologia'),
 };
 
 const serviceImage = PlaceHolderImages.find(p => p.id === 'dimension-tech');

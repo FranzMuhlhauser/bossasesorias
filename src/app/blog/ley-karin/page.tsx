@@ -8,6 +8,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { absoluteUrl, jsonLdHtml, organizationRef } from '@/lib/schema';
 import { getArticleDates } from '@/lib/blog-posts';
 import { authorNode, getAuthor } from '@/lib/authors';
+import { ogUrlFields } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Ley Karin: Obligaciones para Empresas',
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     canonical: '/blog/ley-karin',
   },
   openGraph: {
+    ...ogUrlFields('/blog/ley-karin'),
     title: 'Ley Karin en Chile 2026: Obligaciones para Empresas',
     description: 'Todo lo que necesitas saber sobre la Ley Karin: protocolos, obligaciones y cómo proteger a tu equipo.',
     type: 'article',

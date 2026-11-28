@@ -7,13 +7,20 @@ import { ArrowLeft } from 'lucide-react';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { ServiceFaq } from '@/components/service-faq';
 import { jsonLdHtml, organizationRef } from '@/lib/schema';
+import { pageSocial } from '@/lib/site';
+
+const TITLE = 'Bienestar Laboral y Prevención de Riesgos';
+const DESCRIPTION =
+  'Protegemos a tus trabajadores con prevención de riesgos, evaluaciones, auditorías y salud ocupacional.';
+
 export const metadata: Metadata = {
-  title: 'Bienestar Laboral y Prevención de Riesgos',
-  description: 'Protegemos a tus trabajadores con prevención de riesgos, evaluaciones, auditorías y salud ocupacional.',
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: ['prevención de riesgos chile', 'salud ocupacional servicios', 'evaluaciones de puestos de trabajo', 'protocolos de salud mental', 'auditorías de seguridad laboral', 'vigilancia de la salud chile'],
   alternates: {
     canonical: '/soluciones/bienestar-seguridad',
   },
+  ...pageSocial(TITLE, DESCRIPTION, '/soluciones/bienestar-seguridad'),
 };
 
 const servicios = [

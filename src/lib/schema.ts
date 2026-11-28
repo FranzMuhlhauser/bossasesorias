@@ -2,7 +2,8 @@
 // desde src/app/layout.tsx. Las páginas ya no repiten objetos Organization:
 // apuntan al nodo con organizationRef.
 
-const SITE_URL = 'https://www.bossasesorias.cl';
+/** Dominio canónico del sitio, sin barra final. */
+export const SITE_URL = 'https://www.bossasesorias.cl';
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;

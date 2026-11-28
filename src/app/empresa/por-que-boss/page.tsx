@@ -9,14 +9,20 @@ import { Breadcrumb } from '@/components/breadcrumb';
 import type { Metadata } from 'next';
 import { jsonLdHtml, organizationRef } from '@/lib/schema';
 import { TeamSection } from '@/components/trust-sections';
+import { pageSocial } from '@/lib/site';
+
+const TITLE = '¿Por qué BOSS Asesorías? Consultoría en Chile';
+const DESCRIPTION =
+  'Conoce la historia y el propósito de BOSS Asesorías. Bienestar, Organización, Salud y Seguridad — los pilares de nuestra consultoría integral para empresas en Chile.';
 
 export const metadata: Metadata = {
-  title: '¿Por qué BOSS Asesorías? Consultoría en Chile',
-  description: 'Conoce la historia y el propósito de BOSS Asesorías. Bienestar, Organización, Salud y Seguridad — los pilares de nuestra consultoría integral para empresas en Chile.',
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: ['por qué boss asesorías', 'consultoría estratégica chile', 'transformación organizacional', 'pilares boss', 'bienestar organización salud seguridad'],
   alternates: {
     canonical: '/empresa/por-que-boss',
   },
+  ...pageSocial(TITLE, DESCRIPTION, '/empresa/por-que-boss'),
 };
 
 

@@ -8,6 +8,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { absoluteUrl, jsonLdHtml, organizationRef } from '@/lib/schema';
 import { getArticleDates } from '@/lib/blog-posts';
 import { authorNode, getAuthor } from '@/lib/authors';
+import { ogUrlFields } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'IA y Cultura Organizacional en la Empresa',
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     canonical: '/blog/ia-cultura-organizacional',
   },
   openGraph: {
+    ...ogUrlFields('/blog/ia-cultura-organizacional'),
     title: 'IA y Cultura Organizacional: Cómo Transformar tu Empresa',
     description: 'Guía práctica para integrar IA en la cultura de tu empresa y potenciar el talento humano.',
     type: 'article',

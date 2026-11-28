@@ -8,13 +8,20 @@ import { ArrowLeft } from 'lucide-react';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { ServiceFaq } from '@/components/service-faq';
 import { jsonLdHtml, organizationRef } from '@/lib/schema';
+import { pageSocial } from '@/lib/site';
+
+const TITLE = 'Gestión Legal, Contratos y Remuneraciones';
+const DESCRIPTION =
+  'Optimiza tu empresa con servicios legales, remuneraciones, contratos, impuestos y administración documental.';
+
 export const metadata: Metadata = {
-  title: 'Gestión Legal, Contratos y Remuneraciones',
-  description: 'Optimiza tu empresa con servicios legales, remuneraciones, contratos, impuestos y administración documental.',
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: ['gestión legal laboral chile', 'cálculo de remuneraciones', 'contratos laborales chile', 'administración de condominios', 'servicios contables chile', 'cumplimiento normativo empresas'],
   alternates: {
     canonical: '/soluciones/gestion-legal',
   },
+  ...pageSocial(TITLE, DESCRIPTION, '/soluciones/gestion-legal'),
 };
 
 const serviceImage = PlaceHolderImages.find(p => p.id === 'dimension-legal');

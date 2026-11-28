@@ -9,8 +9,8 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import Script from 'next/script';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/site';
-import { getSiteGraph, jsonLdHtml } from '@/lib/schema';
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME } from '@/lib/site';
+import { getSiteGraph, jsonLdHtml, SITE_URL } from '@/lib/schema';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -34,7 +34,7 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || '';
 const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.bossasesorias.cl'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'BOSS Asesorías — Bienestar y Gestión',
     // La plantilla se añade al título de CADA página. Con «| BOSS ASESORÍAS»
@@ -58,10 +58,12 @@ export const metadata: Metadata = {
     // Las descripciones sociales salen de la misma constante que el meta
     // description de la portada para que no se desalineen.
     description: HOME_DESCRIPTION,
-    siteName: 'BOSS ASESORÍAS',
+    siteName: SITE_NAME,
     locale: 'es_CL',
     type: 'website',
-    url: 'https://www.bossasesorias.cl',
+    // La portada es la única página cuyo og:url es la raíz: el resto de rutas
+    // declara el suyo propio en su propio `page.tsx` (ver `pageSocial`).
+    url: SITE_URL,
     // La imagen se declara con los archivos de convención
     // src/app/opengraph-image.png (+ .alt.txt) para que Next la sirva con
     // hash de contenido y URL absoluta a partir de metadataBase. No la

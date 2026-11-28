@@ -7,14 +7,20 @@ import Link from "next/link";
 import { Breadcrumb } from '@/components/breadcrumb';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { WhatsappCta } from '@/components/ui/whatsapp-cta';
+import { pageSocial } from '@/lib/site';
+
+const TITLE = 'Soluciones: Bienestar, Legal y Tecnología';
+const DESCRIPTION =
+  'Explora nuestros servicios en seguridad laboral, gestión legal, tecnología y desarrollo de cultura organizacional en Chile.';
 
 export const metadata: Metadata = {
-    title: 'Soluciones: Bienestar, Legal y Tecnología',
-    description: 'Explora nuestros servicios en seguridad laboral, gestión legal, tecnología y desarrollo de cultura organizacional en Chile.',
+    title: TITLE,
+    description: DESCRIPTION,
     keywords: ['servicios empresariales chile', 'asesoría en prevención de riesgos', 'servicios legales laborales', 'soluciones tecnológicas empresas chile', 'consultoría integral empresarial', 'cultura organizacional chile'],
     alternates: {
       canonical: '/soluciones',
     },
+    ...pageSocial(TITLE, DESCRIPTION, '/soluciones'),
 };
 
 const bienestarServicios = [

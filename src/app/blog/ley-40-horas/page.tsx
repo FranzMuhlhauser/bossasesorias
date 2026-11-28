@@ -8,6 +8,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { absoluteUrl, jsonLdHtml, organizationRef } from '@/lib/schema';
 import { getArticleDates } from '@/lib/blog-posts';
 import { authorNode, getAuthor } from '@/lib/authors';
+import { ogUrlFields } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Ley de 40 Horas 2026: Guía para Empresas',
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     canonical: '/blog/ley-40-horas',
   },
   openGraph: {
+    ...ogUrlFields('/blog/ley-40-horas'),
     title: 'Ley de 40 Horas en Chile 2026: Guía Completa para Empresas',
     description: 'Todo lo que necesitas saber sobre la implementación de las 42 horas semanales en Chile: requisitos, plazos y cómo preparar tu empresa.',
     type: 'article',
