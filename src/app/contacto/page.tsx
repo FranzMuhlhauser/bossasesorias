@@ -76,7 +76,10 @@ export default function ContactPage() {
         <div className="relative z-10 container mx-auto max-w-[1200px] px-6 text-center">
           <h1 className="text-4xl md:text-5xl font-bold">Contáctanos y Potencia tu Empresa</h1>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-white/90">
-            Completa el formulario y un asesor experto te contactará en menos de 24 horas.
+            {/* TODO(cliente): confirmar el plazo real de primera respuesta
+                («en menos de 24 horas» ya no es vigente). Solo entonces se
+                vuelve a publicar una cifra concreta. */}
+            Completa el formulario y te contactaremos a la brevedad.
           </p>
         </div>
       </section>
