@@ -1,12 +1,12 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { ShieldCheck, Files, Cpu, HeartPulse, Building, Microscope, Wrench, FileText, Handshake, Users, TestTube, Truck, Briefcase, Calculator, HandCoins, Check, Library, Bot, Code, MessageSquare, Computer, HardDrive, TrendingUp, UsersRound, Lightbulb, BarChart4, LayoutPanelLeft, HelpCircle } from "lucide-react";
+import { Card } from "@/components/ui/card"
+import { ShieldCheck, HeartPulse, Building, Microscope, Wrench, FileText, Handshake, Users, TestTube, Briefcase, Calculator, HandCoins, Check, Library, Bot, Code, MessageSquare, Computer, HardDrive, TrendingUp, UsersRound, Lightbulb, BarChart4, LayoutPanelLeft, HelpCircle, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { Breadcrumb } from '@/components/breadcrumb';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { WhatsappCta } from '@/components/ui/whatsapp-cta';
+import { SolucionesTabs } from '@/components/soluciones-tabs';
 import { pageSocial } from '@/lib/site';
 
 const TITLE = 'Soluciones: Bienestar, Legal y Tecnología';
@@ -30,12 +30,10 @@ const bienestarServicios = [
     { icon: FileText, title: "Implementación de Protocolos de Salud", description: "Adaptación a normativas de seguridad laboral.", href: "/soluciones/bienestar-seguridad" },
     { icon: Microscope, title: "Evaluación de Ambientes de Trabajo", description: "Medición de agentes como ruido, sílice, gases.", href: "/soluciones/bienestar-seguridad" },
     { icon: TestTube, title: "Muestreo de Asbestos", description: "Identificación y manejo seguro de materiales con asbesto.", href: "/soluciones/bienestar-seguridad" },
-    { icon: Truck, title: "Pruebas de Hermeticidad de Carros", description: "Verificación de seguridad en transporte de sustancias.", href: "/soluciones/bienestar-seguridad" },
     { icon: Check, title: "Auditorías en Salud y Seguridad", description: "Revisión de cumplimiento y estándares.", href: "/soluciones/bienestar-seguridad" },
     { icon: Library, title: "Sistemas de Gestión", description: "Preparación y actualización de normativas ISO.", href: "/soluciones/bienestar-seguridad" },
-    { icon: FileText, title: "Confección de RIFs", description: "Reglamentos Internos de Higiene y Seguridad.", href: "/soluciones/bienestar-seguridad" },
+    { icon: FileText, title: "Confección de RIOHS (Reglamento Interno de Orden, Higiene y Seguridad)", description: "Elaboración del reglamento interno de la empresa.", href: "/soluciones/bienestar-seguridad" },
     { icon: HeartPulse, title: "Vigilancia de la Salud", description: "Exámenes preventivos y de seguimiento a trabajadores.", href: "/soluciones/bienestar-seguridad" },
-    { icon: Microscope, title: "Toma de Muestras Clínicas en Terreno", description: "Servicios médicos móviles para tu empresa.", href: "/soluciones/bienestar-seguridad" },
 ];
 
 const gestionServicios = [
@@ -97,6 +95,31 @@ const breadcrumbItems = [
   { label: 'Soluciones', href: '/soluciones' },
 ];
 
+type ServiceCard = {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  href: string;
+};
+
+// Rejilla de tarjetas compartida por las cuatro secciones de las pestañas: el
+// marcado vive en un solo sitio y cada panel solo aporta su lista.
+function ServiceCards({ services }: { services: ServiceCard[] }) {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {services.map((service, index) => (
+        <Link key={index} href={service.href} className="h-full">
+          <Card className="flex flex-col text-left p-6 border-l-4 border-accent h-full hover:shadow-md transition-shadow">
+            <service.icon className="h-8 w-8 text-accent mb-4" />
+            <h3 className="font-semibold text-lg text-foreground flex-grow">{service.title}</h3>
+            <p className="text-sm text-muted-foreground mt-1">{service.description}</p>
+          </Card>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 export default function SolucionesPage() {
   return (
     <>
@@ -120,103 +143,50 @@ export default function SolucionesPage() {
 
       <section className="py-20 md:py-28 bg-background">
         <div className="container mx-auto max-w-[1200px] px-6">
-          <Tabs defaultValue="bienestar" className="w-full">
-            <TabsList className="grid w-full grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 h-auto bg-transparent p-0 mb-12">
-              <TabsTrigger value="bienestar" className="flex items-center justify-center gap-2 rounded-lg p-4 border bg-card text-foreground transition-all duration-300 hover:shadow-md hover:-translate-y-1 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary">
-                <ShieldCheck className="h-5 w-5 text-accent data-[state=active]:text-white" /> 
-                <span className="font-semibold">Bienestar & Seguridad</span>
-              </TabsTrigger>
-              <TabsTrigger value="gestion" className="flex items-center justify-center gap-2 rounded-lg p-4 border bg-card text-foreground transition-all duration-300 hover:shadow-md hover:-translate-y-1 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary">
-                <Files className="h-5 w-5 text-accent" /> 
-                <span className="font-semibold">Gestión Legal & Admin.</span>
-              </TabsTrigger>
-              <TabsTrigger value="tecnologia" className="flex items-center justify-center gap-2 rounded-lg p-4 border bg-card text-foreground transition-all duration-300 hover:shadow-md hover:-translate-y-1 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary">
-                <Cpu className="h-5 w-5 text-accent" /> 
-                <span className="font-semibold">Soluciones Tecnológicas</span>
-              </TabsTrigger>
-              <TabsTrigger value="cultura" className="flex items-center justify-center gap-2 rounded-lg p-4 border bg-card text-foreground transition-all duration-300 hover:shadow-md hover:-translate-y-1 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary">
-                <TrendingUp className="h-5 w-5 text-accent" /> 
-                <span className="font-semibold">Cultura & Desarrollo</span>
-              </TabsTrigger>
-            </TabsList>
-            
-            <TabsContent forceMount value="bienestar" className="mt-12">
-                <div className="text-center mb-12">
+          <SolucionesTabs
+            panels={{
+              bienestar: (
+                <>
+                  <div className="text-center mb-12">
                     <h2 className="text-3xl font-semibold text-primary">Bienestar Laboral & Seguridad</h2>
                     <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">Protegemos a las personas, reducimos riesgos y fortalecemos la cultura preventiva de tu empresa.</p>
-                </div>
-                <WhatsappCta />
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {bienestarServicios.map((service, index) => (
-                        <Link key={index} href={service.href} className="h-full">
-                            <Card className="flex flex-col text-left p-6 border-l-4 border-accent h-full hover:shadow-md transition-shadow">
-                                <service.icon className="h-8 w-8 text-accent mb-4" />
-                                <h3 className="font-semibold text-lg text-foreground flex-grow">{service.title}</h3>
-                                <p className="text-sm text-muted-foreground mt-1">{service.description}</p>
-                            </Card>
-                        </Link>
-                    ))}
-                </div>
-            </TabsContent>
-
-            <TabsContent forceMount value="gestion" className="mt-12">
-                <div className="text-center mb-12">
+                  </div>
+                  <WhatsappCta />
+                  <ServiceCards services={bienestarServicios} />
+                </>
+              ),
+              gestion: (
+                <>
+                  <div className="text-center mb-12">
                     <h2 className="text-3xl font-semibold text-primary">Gestión Legal, Laboral & Administrativa</h2>
                     <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">Procesos claros, cumplimiento normativo y eficiencia operativa para tu organización.</p>
-                </div>
-                 <WhatsappCta />
-                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {gestionServicios.map((service, index) => (
-                         <Link key={index} href={service.href} className="h-full">
-                            <Card className="flex flex-col text-left p-6 border-l-4 border-accent h-full hover:shadow-md transition-shadow">
-                                <service.icon className="h-8 w-8 text-accent mb-4" />
-                                <h3 className="font-semibold text-lg text-foreground flex-grow">{service.title}</h3>
-                                <p className="text-sm text-muted-foreground mt-1">{service.description}</p>
-                            </Card>
-                        </Link>
-                    ))}
-                </div>
-            </TabsContent>
-            
-            <TabsContent forceMount value="tecnologia" className="mt-12">
-                 <div className="text-center mb-12">
+                  </div>
+                  <WhatsappCta />
+                  <ServiceCards services={gestionServicios} />
+                </>
+              ),
+              tecnologia: (
+                <>
+                  <div className="text-center mb-12">
                     <h2 className="text-3xl font-semibold text-primary">Soluciones Tecnológicas Estratégicas</h2>
                     <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">Tecnología para proteger datos, mejorar productividad y asegurar la continuidad operativa de tu negocio.</p>
-                </div>
-                <WhatsappCta />
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {tecnologiaServicios.map((service, index) => (
-                        <Link key={index} href={service.href} className="h-full">
-                            <Card className="flex flex-col text-left p-6 border-l-4 border-accent h-full hover:shadow-md transition-shadow">
-                                <service.icon className="h-8 w-8 text-accent mb-4" />
-                                <h3 className="font-semibold text-lg text-foreground flex-grow">{service.title}</h3>
-                                <p className="text-sm text-muted-foreground mt-1">{service.description}</p>
-                            </Card>
-                        </Link>
-                    ))}
-                </div>
-            </TabsContent>
-
-            <TabsContent forceMount value="cultura" className="mt-12">
-                <div className="text-center mb-12">
-                   <h2 className="text-3xl font-semibold text-primary">Cultura & Desarrollo Organizacional</h2>
-                   <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">Alineamos el talento humano con el propósito de tu empresa para un crecimiento resiliente.</p>
-               </div>
-               <WhatsappCta />
-               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                   {culturaServicios.map((service, index) => (
-                        <Link key={index} href={service.href} className="h-full">
-                            <Card className="flex flex-col text-left p-6 border-l-4 border-accent h-full hover:shadow-md transition-shadow">
-                                <service.icon className="h-8 w-8 text-accent mb-4" />
-                                <h3 className="font-semibold text-lg text-foreground flex-grow">{service.title}</h3>
-                                <p className="text-sm text-muted-foreground mt-1">{service.description}</p>
-                            </Card>
-                        </Link>
-                   ))}
-               </div>
-           </TabsContent>
-
-          </Tabs>
+                  </div>
+                  <WhatsappCta />
+                  <ServiceCards services={tecnologiaServicios} />
+                </>
+              ),
+              cultura: (
+                <>
+                  <div className="text-center mb-12">
+                    <h2 className="text-3xl font-semibold text-primary">Cultura & Desarrollo Organizacional</h2>
+                    <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">Alineamos el talento humano con el propósito de tu empresa para un crecimiento resiliente.</p>
+                  </div>
+                  <WhatsappCta />
+                  <ServiceCards services={culturaServicios} />
+                </>
+              ),
+            }}
+          />
         </div>
       </section>
 

@@ -14,8 +14,8 @@ const servicesByCategory = {
   'Bienestar y Salud': [
     "Asesoría en Prevención de Riesgos", "Evaluaciones Ergonómicas", "Protocolos de Salud Mental", 
     "Bienestar Organizacional y Mediaciones", "Implementación de Protocolos de Salud", "Evaluación de Ambientes de Trabajo", 
-    "Muestreo de Asbestos", "Pruebas de Hermeticidad de Carros", "Auditorías en Salud y Seguridad", 
-    "Sistemas de Gestión ISO", "Confección de RIFs", "Vigilancia de la Salud", "Toma de Muestras en Terreno"
+    "Muestreo de Asbestos", "Auditorías en Salud y Seguridad", 
+    "Sistemas de Gestión ISO", "Confección de RIOHS (Reglamento Interno de Orden, Higiene y Seguridad)", "Vigilancia de la Salud"
   ],
   'Gestión Legal y Administrativa': [
     "Análisis de Puestos de Trabajo", "Redacción y Control de Contratos", "Cálculo de Remuneraciones", 

@@ -52,10 +52,6 @@ const servicios = [
     content: "Ejecutamos muestreos especializados para detectar presencia de asbesto en instalaciones industriales y administrativas. Nuestro servicio incluye análisis, informes y recomendaciones para la correcta gestión y mitigación del riesgo."
   },
   {
-    title: "Pruebas de Hermeticidad de Carros",
-    content: "Verificamos la hermeticidad de carros industriales y equipos de transporte para prevenir fugas, contaminación y riesgos operativos. Este servicio asegura el cumplimiento de estándares de seguridad y prolonga la vida útil de los equipos."
-  },
-  {
     title: "Auditorías en Salud y Seguridad Ocupacional",
     content: "Evaluamos el nivel de cumplimiento de normativas y sistemas de gestión, identificando brechas y oportunidades de mejora. Entregamos informes claros y accionables para fortalecer la gestión preventiva de la organización."
   },
@@ -64,16 +60,12 @@ const servicios = [
     content: "Implementamos y actualizamos sistemas de gestión en seguridad, calidad y medio ambiente, alineados con normativas nacionales e internacionales. Nuestro enfoque asegura orden, trazabilidad y mejora continua."
   },
   {
-    title: "Confección de RIFs",
-    content: "Elaboramos Registros de Información Fundamental con precisión técnica y cumplimiento normativo. Este documento es clave para la trazabilidad y la correcta gestión de riesgos en la organización."
+    title: "Confección de RIOHS (Reglamento Interno de Orden, Higiene y Seguridad)",
+    content: "Elaboramos el Reglamento Interno de Orden, Higiene y Seguridad con precisión técnica y cumplimiento normativo. Este documento es clave para la trazabilidad y la correcta gestión de riesgos en la organización."
   },
   {
     title: "Vigilancia de la Salud",
     content: "Coordinamos exámenes clínicos preventivos para monitorear el estado de salud de los trabajadores y detectar riesgos tempranos. Este servicio contribuye a la prevención de enfermedades profesionales y al cuidado integral del personal."
-  },
-  {
-    title: "Toma de Muestras Clínicas en Terreno",
-    content: "Realizamos toma de muestras directamente en las instalaciones del cliente, facilitando el acceso a evaluaciones de salud y reduciendo tiempos operativos. Garantizamos precisión, rapidez y confidencialidad."
   }
 ];
 
