@@ -409,7 +409,7 @@ export default function Home() {
                   <MapPin className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
                   <div>
                     <span className="font-semibold">Viña del Mar, Chile</span><br/>
-                    <span className="text-muted-foreground">Atención a nivel nacional.</span>
+                    <span className="text-muted-foreground">Atención remota a todo Chile y presencial en la Región de Valparaíso.</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
