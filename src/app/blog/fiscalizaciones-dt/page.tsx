@@ -34,8 +34,17 @@ function requirePost(slug: string): BlogPost {
 const post = requirePost(SLUG);
 const isDraft = post.draft === true;
 
+/**
+ * Título del documento, distinto del título del artículo.
+ *
+ * `post.title` (73 caracteres) se queda para el H1, el JSON-LD y las tarjetas
+ * sociales, donde no hay límite. Con la plantilla «%s | BOSS» daba 80 en el
+ * <title> y Google lo cortaba antes de «cómo prepararse». Este da 59.
+ */
+const TITLE = 'Fiscalizaciones de la Dirección del Trabajo en Chile';
+
 export const metadata: Metadata = {
-  title: post.title,
+  title: TITLE,
   description: post.summary,
   alternates: {
     canonical: `/blog/${SLUG}`,

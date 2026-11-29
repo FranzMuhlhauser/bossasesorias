@@ -20,7 +20,12 @@ const DESCRIPTION =
   'BOSS es Bienestar, Organización, Salud y Seguridad. Desde 2017 asesoramos a empresas chilenas en la Ley 40 Horas, la Ley Karin y ciberseguridad.';
 
 export const metadata: Metadata = {
-  title: TITLE,
+  // `absolute` evita la plantilla «%s | BOSS»: el título ya nombra la marca y
+  // con la plantilla salía «¿Por qué BOSS Asesorías? Consultoría en Chile |
+  // BOSS», con BOSS dos veces y «Consultoría en Chile» al final (52
+  // caracteres). Sin plantilla queda en 45. Las tarjetas sociales ya usaban el
+  // título limpio, así que ahora coinciden con el <title>.
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: {
     canonical: '/empresa/por-que-boss',
