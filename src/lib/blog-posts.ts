@@ -86,9 +86,13 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'ia-cultura-organizacional',
     title: 'IA y Cultura Organizacional: Cómo Transformar tu Empresa',
+    // El resumen anterior prometía «casos de éxito en Chile» que el artículo
+    // no trae (habla de sectores, sin nombrar empresas). La tarjeta de /blog,
+    // el RSS y el JSON-LD lo repiten, así que el texto se ajusta a lo que la
+    // página sí entrega.
     summary:
-      'Cómo integrar inteligencia artificial en la cultura de tu empresa. ' +
-      'Beneficios medibles y casos de éxito en Chile.',
+      'Cómo integrar inteligencia artificial en la cultura de tu empresa: qué ' +
+      'cambia en los roles, cómo reducir la resistencia del equipo y qué medir.',
     date: '2026-08-15',
     dateLabel: '15 agosto 2026',
     imageId: 'news-4',
