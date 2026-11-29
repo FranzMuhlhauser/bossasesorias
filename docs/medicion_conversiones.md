@@ -15,7 +15,7 @@ La medición se hace **con GA4 directo**, sin contenedor de GTM:
 | Valor | `G-BGV2NFRYG5` |
 | Propiedad | `boss-asesoras-web` (`properties/499202376`) |
 | Dónde se monta | `layout.tsx`, con `GoogleAnalytics` de `@next/third-parties/google` |
-| Eventos clave | `form_submit_success` (ONCE_PER_EVENT) y `whatsapp_click` (ONCE_PER_SESSION) |
+| Eventos clave | **pendientes**: `form_submit_success` (ONCE_PER_EVENT) y `whatsapp_click` (ONCE_PER_SESSION) |
 
 `NEXT_PUBLIC_*` se hornea en build: cambiar el valor exige redesplegar.
 
@@ -25,6 +25,19 @@ La medición se hace **con GA4 directo**, sin contenedor de GTM:
 solo emite los de las **navegaciones del cliente** (GA4 con gtag no los captura
 solo) y usa `page_location` / `page_title`; `page_path` es de Universal Analytics
 y GA4 lo ignora.
+
+### Eventos clave (pendiente, 2 minutos en la UI)
+
+La API de administración no aceptó la creación de eventos clave con el scope
+actual de la conexión (`ACCESS_TOKEN_SCOPE_INSUFFICIENT`). Se marcan a mano en
+GA4, una vez que los eventos hayan llegado al menos una vez:
+
+1. GA4 → **Administrar** → **Eventos**.
+2. En `form_submit_success`, activar **Marcar como evento clave**.
+3. Repetir con `whatsapp_click`.
+
+`phone_click` y `email_click` se dejan como eventos normales para no inflar el
+número de conversiones.
 
 ### Cómo comprobar que llegan
 
