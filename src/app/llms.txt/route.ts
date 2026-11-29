@@ -29,7 +29,7 @@ const secciones: { nombre: string; paginas: Pagina[] }[] = [
         ruta: '/soluciones',
         titulo: 'Servicios Empresariales Integrales',
         descripcion:
-          'Panorama de las soluciones de BOSS: bienestar, gestión legal, tecnología y capacitaciones.',
+          'Panorama de las soluciones de BOSS: bienestar, gestión legal, tecnología y cultura organizacional.',
       },
       {
         ruta: '/soluciones/bienestar-seguridad',
@@ -51,9 +51,9 @@ const secciones: { nombre: string; paginas: Pagina[] }[] = [
       },
       {
         ruta: '/soluciones/capacitaciones',
-        titulo: 'Capacitaciones y Desarrollo Organizacional',
+        titulo: 'Cultura y Desarrollo Organizacional',
         descripcion:
-          'Capacitaciones, diagnóstico de clima, gestión del cambio, coaching de liderazgo y evaluación 360°.',
+          'Diagnóstico de clima, gestión del cambio, coaching de liderazgo y evaluación 360°.',
       },
     ],
   },

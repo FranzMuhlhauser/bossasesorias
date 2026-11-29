@@ -369,7 +369,7 @@ export default function FiscalizacionesDtPage() {
               . Si el problema es que jefaturas y equipos no conocen el protocolo,
               el trabajo es de{' '}
               <Link className="underline underline-offset-2 hover:text-accent" href="/soluciones/capacitaciones">
-                capacitación y cultura
+                cultura y desarrollo organizacional
               </Link>
               .
             </p>

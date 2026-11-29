@@ -9,15 +9,21 @@ import { Breadcrumb } from '@/components/breadcrumb';
 import { jsonLdHtml, organizationRef } from '@/lib/schema';
 import { pageSocial } from '@/lib/site';
 
-// Título propio de 41 caracteres (con la plantilla «%s | BOSS» da 48) y
-// descripción de 121. Antes la página se llamaba igual que la pestaña de
-// /soluciones y usaba el «ADN de tu empresa» del hero de esa página, así que
-// competía con ella por las mismas consultas y Google la dejó fuera del índice.
-// El título conserva lo que la página publica (capacitaciones, clima, cambio,
-// liderazgo) y añade el término por el que se busca el servicio.
-const TITLE = 'Capacitaciones y Desarrollo Organizacional';
+// Título de 34 caracteres (con la plantilla «%s | BOSS» da 41) y descripción de
+// 131. Es el nombre real del servicio que la página publica: clima, cambio,
+// liderazgo, desempeño y desarrollo de talento. No es el servicio de
+// capacitaciones (cursos), que no tiene contenido propio en el sitio todavía.
+//
+// TODO(cliente): la URL /soluciones/capacitaciones no coincide con el contenido
+// de la página, que es «Cultura y Desarrollo Organizacional». Decisión
+// pendiente: cuando exista una página real de capacitaciones, moverla a una
+// ruta acorde (/soluciones/cultura-desarrollo) con redirección permanente 308
+// desde esta URL, actualizando sitemap, llms.txt, RSS, enlaces internos y el
+// @id del Service. Mientras no haya catálogo de cursos, esta URL se conserva
+// para no romper los enlaces existentes ni el posicionamiento.
+const TITLE = 'Cultura y Desarrollo Organizacional';
 const DESCRIPTION =
-  'Capacitaciones, diagnóstico de clima, gestión del cambio y liderazgo para que tu equipo aprenda y avance con la empresa.';
+  'Diagnóstico de clima, gestión del cambio, coaching directivo y evaluación 360° para el desarrollo del talento en tu empresa.';
 const H1 = TITLE;
 
 export const metadata: Metadata = {
@@ -53,7 +59,7 @@ const servicios = [
     content: "Evaluamos y optimizamos el organigrama y los flujos de trabajo para asegurar una operación ágil. Eliminamos silos y mejoramos la comunicación interna."
   },
   {
-    title: "Programas de Capacitación y Desarrollo de Talento",
+    title: "Programas de Desarrollo de Talento",
     content: "Diseñamos rutas de aprendizaje y crecimiento para que tu equipo alcance su máximo potencial. Nos enfocamos en las competencias clave que tu empresa necesita para el futuro."
   }
 ];
@@ -76,8 +82,8 @@ export default function CulturaPage() {
       "@type": "Country",
       "name": "Chile"
     },
-    "description": "Capacitaciones, diagnóstico de clima laboral, gestión del cambio, coaching directivo, evaluación de desempeño y desarrollo de talento para empresas en Chile.",
-    "serviceType": "Capacitaciones y Desarrollo Organizacional"
+    "description": "Servicios de diagnóstico de clima laboral, gestión del cambio, coaching directivo, evaluación de desempeño y desarrollo de talento para empresas en Chile.",
+    "serviceType": "Consultoría en Cultura y Desarrollo Organizacional"
   };
 
   // Sin HowTo: los pasos de este proceso no se publican como lista visible en
@@ -100,10 +106,10 @@ export default function CulturaPage() {
         <div className="relative z-10 container mx-auto max-w-[1200px] px-6 text-center">
           <h1 className="text-4xl md:text-5xl font-bold">{H1}</h1>
           {/* Antes repetía el cierre del párrafo de la portada («…potenciar el
-              talento… resultados sostenibles»). Ahora dice lo que esta página
-              ofrece: formación, rutas de aprendizaje y liderazgo. */}
+              talento… resultados sostenibles»). Ahora describe el trabajo con
+              clima, liderazgo y cultura, sin prometer cursos. */}
           <p className="mt-4 max-w-2xl mx-auto text-lg text-white">
-            Formamos equipos y acompañamos el cambio: diagnóstico de clima, rutas de aprendizaje y liderazgo alineados con los objetivos del negocio.
+            Acompañamos los cambios de tu organización: medimos el clima, desarrollamos a tus líderes y alineamos la cultura con los objetivos del negocio.
           </p>
         </div>
       </section>
@@ -142,12 +148,12 @@ export default function CulturaPage() {
                 )}
                 {/* «El ADN de tu Éxito» repetía la metáfora del hero de
                     /soluciones; aquí el panel explica cómo se trabaja. */}
-                <h3 className="text-2xl font-semibold text-primary mb-4">Equipos que aprenden, organizaciones que cambian</h3>
+                <h3 className="text-2xl font-semibold text-primary mb-4">Equipos que crecen, organizaciones que cambian</h3>
                 <p className="text-muted-foreground mb-6">
-                  El desarrollo del talento se sostiene en tres cosas que trabajamos contigo: un clima medido, líderes que acompañan y rutas de aprendizaje con objetivos claros.
+                  El desarrollo del talento se sostiene en tres cosas que trabajamos contigo: un clima medido, líderes que acompañan y estructuras que sostienen el cambio.
                 </p>
                 <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold transition-transform hover:scale-105">
-                  <Link href="/contacto">Consultar por Capacitaciones</Link>
+                  <Link href="/contacto">Consultar Asesoría en Cultura</Link>
                 </Button>
                  <Button asChild variant="outline" size="lg" className="w-full mt-4">
                   <Link href="/soluciones"><ArrowLeft className="mr-2 h-4 w-4" /> Volver a Soluciones</Link>

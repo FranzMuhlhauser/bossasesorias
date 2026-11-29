@@ -99,15 +99,15 @@ const breadcrumbItems = [
 ];
 
 // Enlace directo a la página de cada servicio. Las pestañas agrupan tarjetas
-// que llevan a estas páginas, pero Capacitaciones solo se alcanzaba desde la
-// pestaña de Cultura, así que no se veía como un servicio más. Esta fila deja
-// las cuatro páginas al mismo nivel sin tocar el comportamiento de las
-// pestañas (que siguen montadas y con sus anclas).
+// que llevan a estas páginas, pero la cuarta solo se alcanzaba desde la pestaña
+// de Cultura, así que no se veía como un servicio más. Esta fila deja las
+// cuatro páginas al mismo nivel sin tocar el comportamiento de las pestañas
+// (que siguen montadas y con sus anclas).
 const paginasServicio = [
   { href: '/soluciones/bienestar-seguridad', label: 'Bienestar y Seguridad' },
   { href: '/soluciones/gestion-legal', label: 'Gestión Legal y Administrativa' },
   { href: '/soluciones/tecnologia', label: 'Soluciones Tecnológicas' },
-  { href: '/soluciones/capacitaciones', label: 'Capacitaciones' },
+  { href: '/soluciones/capacitaciones', label: 'Cultura y Desarrollo' },
 ];
 
 type ServiceCard = {
