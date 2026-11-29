@@ -35,6 +35,13 @@ const csp = `default-src 'self'; img-src 'self' data: https:; script-src ${scrip
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // Next 16 bloquea los recursos de desarrollo (el WebSocket de HMR) cuando la
+  // página se abre desde un origen distinto del que anuncia el servidor. Sin esa
+  // conexión el cliente no hidrata: el HTML se ve, pero ningún botón responde
+  // (por ejemplo, los de Aceptar/Rechazar del banner de cookies). El servidor
+  // anuncia `localhost`, así que se permiten también 127.0.0.1 y la IP de la red
+  // local con la que se prueba desde el móvil. Solo afecta a `next dev`.
+  allowedDevOrigins: ['localhost', '127.0.0.1', '192.168.1.84'],
   turbopack: {
     root: process.cwd(),
   },

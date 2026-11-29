@@ -53,6 +53,30 @@
       "description": "Profesional utilizando interfaces de IA, simbolizando la integración ética de la IA en la cultura organizacional.",
       "imageUrl": "/images/news-ia-cultura.webp",
       "imageHint": "ai culture ethics"
+    },
+    {
+      "id": "news-multas-40-horas",
+      "description": "Jefatura de personal auditando registros de asistencia, contratos y planillas de jornada sobre un escritorio.",
+      "imageUrl": "/images/news-multas-40-horas.jpg",
+      "imageHint": "time records audit desk"
+    },
+    {
+      "id": "news-ia-accidentes",
+      "description": "Supervisor de seguridad con casco y chaleco revisando sensores y analítica de prevención en una bodega industrial.",
+      "imageUrl": "/images/news-ia-accidentes.jpg",
+      "imageHint": "safety supervisor analytics warehouse"
+    },
+    {
+      "id": "news-ceal-sm",
+      "description": "Equipo de oficina respondiendo el cuestionario de ambiente laboral y salud mental en una sala de reuniones.",
+      "imageUrl": "/images/news-ceal-sm.jpg",
+      "imageHint": "employees questionnaire meeting room"
+    },
+    {
+      "id": "news-circular-mineria",
+      "description": "Trabajadores de faena minera en charla de seguridad junto a maquinaria pesada.",
+      "imageUrl": "/images/news-circular-mineria.jpg",
+      "imageHint": "mining safety briefing"
     }
   ]
 }

@@ -99,6 +99,50 @@ export const blogPosts: BlogPost[] = [
     readMinutes: 7,
   },
   {
+    slug: 'multas-registro-jornada',
+    title: 'Registrar mal la jornada: la multa laboral más frecuente en Chile',
+    summary:
+      'El 44% de las multas ejecutoriadas de la DT desde 2021 es por fallas en el ' +
+      'registro de asistencia. Qué revisa la fiscalización y cómo auditarse a tiempo.',
+    date: '2026-11-29',
+    dateLabel: '29 noviembre 2026',
+    imageId: 'news-multas-40-horas',
+    readMinutes: 8,
+  },
+  {
+    slug: 'ceal-sm-suseso',
+    title: 'CEAL-SM: el cuestionario de SUSESO que evalúa la salud mental',
+    summary:
+      'El protocolo de riesgos psicosociales exige medir con el CEAL-SM. Qué mide, ' +
+      'quién debe aplicarlo y cómo convertir los resultados en un plan exigible.',
+    date: '2026-11-29',
+    dateLabel: '29 noviembre 2026',
+    imageId: 'news-ceal-sm',
+    readMinutes: 9,
+  },
+  {
+    slug: 'circular-suseso-mineria',
+    title: 'Circular de SUSESO para faenas mineras: qué se exigirá',
+    summary:
+      'La propuesta de circular exige localización en minas subterráneas, dos vías '
+      + 'alternativas de comunicación y planes de asistencia técnica permanentes.',
+    date: '2026-11-29',
+    dateLabel: '29 noviembre 2026',
+    imageId: 'news-circular-mineria',
+    readMinutes: 7,
+  },
+  {
+    slug: 'ia-prevencion-accidentes-laborales',
+    title: 'IA para prevenir accidentes laborales: qué llevó Chile a APEC',
+    summary:
+      'Chile expuso en APEC el uso de analítica y sensores para anticipar riesgos. ' +
+      'Qué tecnologías se están probando y cómo pilotarlas en una pyme.',
+    date: '2026-11-29',
+    dateLabel: '29 noviembre 2026',
+    imageId: 'news-ia-accidentes',
+    readMinutes: 8,
+  },
+  {
     slug: 'fiscalizaciones-dt',
     title: 'Fiscalizaciones de la Dirección del Trabajo: qué revisa y cómo prepararse',
     // 191 → 138 caracteres: el resumen se usa como <meta description>, y con

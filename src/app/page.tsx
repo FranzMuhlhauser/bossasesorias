@@ -91,6 +91,8 @@ const news = homeNewsWithImage.map((post) => ({
     link: post.blogLink ?? post.serviceLink.href, // si no hay blogLink, va al servicio
     blogLink: post.blogLink,
     serviceLink: post.serviceLink,
+    sourceUrl: post.sourceUrl,
+    sourceName: post.sourceName,
 }));
 
 const faqs = [
@@ -154,7 +156,10 @@ export default function Home() {
             "image": `https://www.bossasesorias.cl${item.image?.imageUrl ?? ''}`,
             "author": organizationRef,
             "publisher": organizationRef,
-            "inLanguage": "es-CL"
+            "inLanguage": "es-CL",
+            // Noticia original en la que se basa la tarjeta: la cita queda
+            // verificable en el dato estructurado, no solo en el enlace.
+            "isBasedOn": item.sourceUrl
           }
         : {
             "@type": "WebPage",
@@ -384,6 +389,19 @@ export default function Home() {
                                 <h3 className="text-xl font-semibold text-primary mb-3 flex-grow">{item.title}</h3>
                                 <p className="text-muted-foreground mb-4 text-sm">{item.summary}</p>
                                 <div className="mt-auto space-y-2">
+                                  {item.sourceUrl && (
+                                    <p className="text-xs text-muted-foreground">
+                                      Fuente:{' '}
+                                      <a
+                                        href={item.sourceUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="underline hover:text-accent transition-colors"
+                                      >
+                                        {item.sourceName}
+                                      </a>
+                                    </p>
+                                  )}
                                   {item.blogLink && (
                                     <Button asChild variant="link" className="text-accent font-semibold p-0 self-start">
                                       <Link href={item.blogLink}>Leer artículo completo →</Link>
@@ -391,7 +409,7 @@ export default function Home() {
                                   )}
                                   <Button asChild variant="outline" className="w-full justify-start text-primary font-medium p-2 self-start">
                                     <Link href={item.serviceLink.href}>
-                                      Nosotros te ayudamos con {item.serviceLink.title.toLowerCase()} →
+                                      Nosotros te ayudamos →
                                     </Link>
                                   </Button>
                                 </div>

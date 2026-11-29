@@ -98,7 +98,7 @@ function enlaces(paginas: Pagina[]): string {
  * TODO: mover al mismo mapa LAST_MODIFIED de src/app/sitemap.ts si se quiere
  * una sola fuente.
  */
-const LAST_UPDATED = '2026-11-26';
+const LAST_UPDATED = '2026-11-29';
 
 const portada: Pagina = {
   ruta: '/',

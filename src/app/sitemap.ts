@@ -18,7 +18,7 @@ const BASE_URL = 'https://www.bossasesorias.cl';
  * la fecha de esta tarea; hay que sustituirlas por las reales.
  */
 const LAST_MODIFIED: Record<string, string> = {
-  '': '2026-11-10',
+  '': '2026-11-29',
   '/soluciones': '2026-11-10',
   '/soluciones/bienestar-seguridad': '2026-11-10',
   '/soluciones/gestion-legal': '2026-11-10',

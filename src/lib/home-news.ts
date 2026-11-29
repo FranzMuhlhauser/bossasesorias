@@ -12,6 +12,11 @@ import { getPublishedHref } from '@/lib/blog-posts';
  *   1. Añádela a este array.
  *   2. Si necesita imagen nueva, agrégala a placeholder-images.json.
  *   3. La home la muestra automáticamente (máx. 4).
+ *
+ * `sourceUrl` y `sourceName` se muestran en la tarjeta como «Fuente: …», para
+ * que cualquiera pueda comprobar el dato original: es la señal de confianza que
+ * leen Google y los motores de respuesta (GEO/AEO). Son las URLs de la noticia
+ * original, no las de Google News (esas venían recortadas y devuelven 400).
  */
 
 export type HomeNews = {
@@ -20,21 +25,14 @@ export type HomeNews = {
   summary: string;
   /** id dentro de PlaceHolderImages (los archivos de imagen del proyecto). */
   imageId: string;
-  /**
-   * URL original de la fuente oficial.
-   *
-   * TODO(validar): las URL actuales de la DT devuelven 404 (comprobado el
-   * 27-11-2026), así que no sirven como respaldo de lo que dice cada tarjeta.
-   * Sustituirlas por la página oficial vigente o retirar el campo. Hoy no se
-   * muestran en la interfaz, solo viven en este archivo.
-   */
+  /** URL de la noticia original, la que se enlaza como fuente. */
   sourceUrl: string;
+  /** Medio que publicó la noticia, tal como se muestra: «CNN Chile». */
+  sourceName: string;
   /** Si existe artículo en el blog, su href (ej: /blog/ley-40-horas). */
   blogLink?: string;
   /** Servicio BOSS que ayuda con este tema (OBLIGATORIO). */
   serviceLink: {
-    /** Texto que se muestra en el botón: "Nosotros te ayudamos con <title>" */
-    title: string;
     /** href del servicio (ej: /soluciones/gestion-legal) */
     href: string;
   };
@@ -47,67 +45,68 @@ export type HomeNews = {
 /** Las 4 noticias actuales para la home. */
 export const homeNews: HomeNews[] = [
   {
-    id: 'ley-40-horas',
-    title: 'Ley de 40 Horas en Chile 2026: Cómo Implementar las 42 Horas',
+    id: 'ley-karin-sodexo',
+    title: 'Ley Karin: tribunal confirma multa de 60 UTM a Sodexo por no derivar una denuncia',
     summary:
-      'La Ley 21.561 reduce la jornada a 42 horas semanales. Plazos, requisitos, impacto en remuneraciones y cómo preparar tu empresa sin afectar productividad.',
-    imageId: 'news-1',
-    sourceUrl: 'https://www.dt.gob.cl/portal/1614/w3-article-96158.html',
-    blogLink: '/blog/ley-40-horas',
-    serviceLink: {
-      title: 'la Ley de 40 Horas',
-      href: '/soluciones/gestion-legal',
-    },
-    date: '2026-08-15',
-    publishedAt: '2026-08-15T10:00:00Z',
-  },
-  {
-    id: 'ley-karin',
-    title: 'Ley Karin: Obligaciones para Empresas en Chile',
-    summary:
-      'La Ley 21.643 exige protocolos de salud mental, prevención de acoso laboral y evaluación de riesgos psicosociales. Qué debe implementar tu empresa ya.',
+      'El Juzgado de Letras del Trabajo de Iquique mantuvo la sanción: el empleador no puede filtrar una denuncia de acoso, debe remitirla a la Inspección en 3 días.',
     imageId: 'news-2',
-    sourceUrl: 'https://www.dt.gob.cl/portal/1614/w3-article-96159.html',
+    sourceUrl:
+      'https://www.cnnchile.com/pais/ley-karin-justicia-mantiene-multa-de-mas-de-4-millones-contra-sodexo-por-no-remitir-denuncia-de-acoso-laboral-contra-gerente',
+    sourceName: 'CNN Chile',
     blogLink: '/blog/ley-karin',
     serviceLink: {
-      title: 'la Ley Karin',
       href: '/soluciones/bienestar-seguridad',
     },
-    date: '2026-08-15',
-    publishedAt: '2026-08-15T10:00:00Z',
+    date: '2026-11-18',
+    publishedAt: '2026-11-18T10:00:00Z',
   },
   {
-    id: 'ciberseguridad-chile',
-    title: 'Ciberseguridad en Chile 2026: Ley Marco y Obligaciones',
+    id: 'ciberseguridad-compliance',
+    title: 'Solo el 20% de las empresas chilenas tiene políticas formales de ciberseguridad',
     summary:
-      'La Ley 21.663 obliga a implementar planes de seguridad, reportar incidentes y proteger datos críticos. Cómo cumplir y evitar sanciones.',
+      'El primer Indicador de Compliance Empresarial de la CCS y Defontana midió la brecha: a casi el 60% de las empresas le falta un encargado de compliance.',
     imageId: 'news-3',
-    sourceUrl: 'https://www.subtel.gob.cl/ley-marco-ciberseguridad/',
+    sourceUrl:
+      'https://portalerp.com/cl/articulo/solo-el-20-de-las-empresas-chilenas-cuenta-con-politicas-formales-de-ciberseguridad',
+    sourceName: 'Portal ERP',
     blogLink: '/blog/ciberseguridad-chile',
     serviceLink: {
-      title: 'la ciberseguridad',
       href: '/soluciones/tecnologia',
     },
-    date: '2026-08-15',
-    publishedAt: '2026-08-15T10:00:00Z',
+    date: '2026-11-18',
+    publishedAt: '2026-11-18T10:00:00Z',
   },
   {
-    id: 'fiscalizacion-dt',
-    title: 'Nuevas Fiscalizaciones DT: Multas por Incumplimiento Laboral',
+    id: 'ley-40-horas-2028',
+    title: 'Ley 40 horas: la última rebaja llega en abril de 2028 y no alcanza a todos',
     summary:
-      'La Dirección del Trabajo intensifica controles: contratos, jornadas, cotizaciones y teletrabajo. Qué revisan y cómo blindar a tu empresa.',
-    imageId: 'news-1', // reutiliza imagen de news-1 (40 hrs) por ahora
-    sourceUrl: 'https://www.dt.gob.cl/portal/1614/w3-article-96160.html',
-    // Devuelve la URL solo cuando el artículo deja de estar en borrador; hasta
-    // entonces la tarjeta enlaza al servicio y el ItemList de la home apunta a
-    // esa misma URL, no a una página que todavía se está revisando.
-    blogLink: getPublishedHref('fiscalizaciones-dt'),
+      'La jornada baja de 42 a 40 horas el 26 de abril de 2028. Quedan fuera gerentes y quienes trabajan sin fiscalización inmediata (artículo 22).',
+    imageId: 'news-1',
+    sourceUrl:
+      'https://elpais.com/chile/2026-11-10/ley-de-40-horas-en-chile-cuando-es-la-proxima-reduccion-en-la-jornada-laboral-y-que-trabajadores-quedan-excluidos.html',
+    sourceName: 'EL PAÍS',
+    blogLink: '/blog/ley-40-horas',
     serviceLink: {
-      title: 'la prevención de riesgos laborales',
+      href: '/soluciones/gestion-legal',
+    },
+    date: '2026-11-10',
+    publishedAt: '2026-11-10T10:00:00Z',
+  },
+  {
+    id: 'ia-accidentes-apec',
+    title: 'Chile lleva a APEC la IA como herramienta para prevenir accidentes laborales',
+    summary:
+      'La Subsecretaría de Previsión Social expuso en China Taipéi cómo la analítica y los sensores permiten anticipar riesgos antes de que ocurra el accidente.',
+    imageId: 'news-4',
+    sourceUrl:
+      'https://previsionsocial.gob.cl/chile-participa-en-encuentro-apec-sobre-uso-de-inteligencia-artificial-para-prevenir-accidentes-laborales',
+    sourceName: 'Subsecretaría de Previsión Social',
+    blogLink: getPublishedHref('ia-prevencion-accidentes-laborales'),
+    serviceLink: {
       href: '/soluciones/bienestar-seguridad',
     },
-    date: '2026-09-01',
-    publishedAt: '2026-09-01T10:00:00Z',
+    date: '2026-11-06',
+    publishedAt: '2026-11-06T10:00:00Z',
   },
 ];
 
