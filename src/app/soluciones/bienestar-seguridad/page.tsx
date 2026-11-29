@@ -165,6 +165,16 @@ export default function BienestarPage() {
                 <Button asChild variant="outline" size="lg" className="w-full mt-4">
                   <Link href="/soluciones"><ArrowLeft className="mr-2 h-4 w-4" /> Volver a Soluciones</Link>
                 </Button>
+                {/* Enlace interno hacia Capacitaciones: Google la dejó de
+                    indexar con el argumento de que se solapaba con otras
+                    páginas, y una de las señales que pesan es quedarse sin
+                    enlaces internos. El texto no añade datos. */}
+                <p className="mt-6 text-sm text-muted-foreground">
+                  ¿Tu equipo necesita formación?{' '}
+                  <Link href="/soluciones/capacitaciones" className="font-semibold text-accent underline underline-offset-2 hover:text-accent/80">
+                    Ver Capacitaciones
+                  </Link>
+                </p>
               </div>
             </div>
           </div>

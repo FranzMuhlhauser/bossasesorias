@@ -51,9 +51,9 @@ const secciones: { nombre: string; paginas: Pagina[] }[] = [
       },
       {
         ruta: '/soluciones/capacitaciones',
-        titulo: 'Cultura y Desarrollo Organizacional',
+        titulo: 'Capacitaciones y Desarrollo Organizacional',
         descripcion:
-          'Diagnóstico de clima, gestión del cambio, coaching de liderazgo y evaluación 360°.',
+          'Capacitaciones, diagnóstico de clima, gestión del cambio, coaching de liderazgo y evaluación 360°.',
       },
     ],
   },

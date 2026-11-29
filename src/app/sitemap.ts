@@ -19,16 +19,16 @@ const BASE_URL = 'https://www.bossasesorias.cl';
  */
 const LAST_MODIFIED: Record<string, string> = {
   '': '2026-11-29',
-  '/soluciones': '2026-11-10',
-  '/soluciones/bienestar-seguridad': '2026-11-10',
+  '/soluciones': '2026-11-29',
+  '/soluciones/bienestar-seguridad': '2026-11-29',
   '/soluciones/gestion-legal': '2026-11-10',
   '/soluciones/tecnologia': '2026-11-10',
-  '/soluciones/capacitaciones': '2026-11-10',
+  '/soluciones/capacitaciones': '2026-11-29',
   '/empresa/por-que-boss': '2026-11-10',
   '/empresa/areas': '2026-11-10',
   // Solo se usa cuando hay equipo real: con el arreglo vacío la ruta no existe.
   '/empresa/equipo': '2026-11-10',
-  '/contacto': '2026-11-10',
+  '/contacto': '2026-11-29',
   '/politica-de-privacidad': '2026-11-29',
 };
 

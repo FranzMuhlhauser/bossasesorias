@@ -300,6 +300,49 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Capacitaciones: segundo servicio prioritario del cliente. Repite el
+          patrón de la sección «Cultura y Desarrollo» (título, texto, viñetas y
+          botón) pero sin imagen, porque la única que encaja —
+          `courses-training`— ya se usa en esa sección y en la propia página de
+          capacitaciones. El texto y las viñetas salen de esa página; no hay
+          datos nuevos. */}
+      <section id="capacitaciones" aria-labelledby="heading-capacitaciones" className="py-20 md:py-28 bg-background">
+        <div className="container mx-auto max-w-[1200px] px-6">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div>
+              <h2 id="heading-capacitaciones" className="text-3xl md:text-4xl font-bold text-primary mb-6">
+                Capacitaciones y Desarrollo Organizacional
+              </h2>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-4">
+                Diseñamos rutas de aprendizaje y crecimiento para que tu equipo alcance su máximo potencial.
+              </p>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+                Desarrollamos las habilidades críticas de los líderes para que inspiren, guíen y logren resultados excepcionales.
+              </p>
+              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold transition-transform hover:scale-105">
+                <Link href="/soluciones/capacitaciones">Ver Capacitaciones</Link>
+              </Button>
+            </div>
+            <Card className="p-8 shadow-md bg-card">
+              <h3 className="text-xl font-semibold text-primary mb-6">Qué trabajamos con tu equipo</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-muted-foreground">
+                {[
+                  'Diagnóstico de Clima y Cultura',
+                  'Gestión del Cambio Organizacional',
+                  'Coaching Directivo y Liderazgo Estratégico',
+                  'Evaluación de Desempeño 360°',
+                ].map((servicio) => (
+                  <div key={servicio} className="flex items-start gap-3">
+                    <TrendingUp className="h-5 w-5 text-accent mt-1 shrink-0" />
+                    <span>{servicio}</span>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Preguntas Frecuentes (AEO/SEO) */}
       <section id="faq" aria-labelledby="heading-faq" className="py-20 md:py-28 bg-background">
         <div className="container mx-auto max-w-[800px] px-6">

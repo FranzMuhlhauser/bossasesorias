@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { Card } from "@/components/ui/card"
 import { ShieldCheck, HeartPulse, Building, Microscope, Wrench, FileText, Handshake, Users, TestTube, Briefcase, Calculator, HandCoins, Check, Library, Bot, Code, MessageSquare, Computer, HardDrive, TrendingUp, UsersRound, Lightbulb, BarChart4, LayoutPanelLeft, HelpCircle, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { Breadcrumb } from '@/components/breadcrumb';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { WhatsappCta } from '@/components/ui/whatsapp-cta';
@@ -94,6 +95,18 @@ const faqsSoluciones = [
 const breadcrumbItems = [
   { label: 'Inicio', href: '/' },
   { label: 'Soluciones', href: '/soluciones' },
+];
+
+// Enlace directo a la página de cada servicio. Las pestañas agrupan tarjetas
+// que llevan a estas páginas, pero Capacitaciones solo se alcanzaba desde la
+// pestaña de Cultura, así que no se veía como un servicio más. Esta fila deja
+// las cuatro páginas al mismo nivel sin tocar el comportamiento de las
+// pestañas (que siguen montadas y con sus anclas).
+const paginasServicio = [
+  { href: '/soluciones/bienestar-seguridad', label: 'Bienestar y Seguridad' },
+  { href: '/soluciones/gestion-legal', label: 'Gestión Legal y Administrativa' },
+  { href: '/soluciones/tecnologia', label: 'Soluciones Tecnológicas' },
+  { href: '/soluciones/capacitaciones', label: 'Capacitaciones' },
 ];
 
 type ServiceCard = {
@@ -188,6 +201,19 @@ export default function SolucionesPage() {
               ),
             }}
           />
+
+          <div className="mt-14 border-t border-border pt-8">
+            <p className="text-sm font-semibold text-muted-foreground mb-4">
+              Página de cada servicio
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {paginasServicio.map((pagina) => (
+                <Button key={pagina.href} asChild variant="outline">
+                  <Link href={pagina.href}>{pagina.label}</Link>
+                </Button>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
