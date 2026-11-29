@@ -90,10 +90,11 @@ export default function PoliticaDePrivacidadPage() {
             </p>
             <div className="mt-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
               <strong className="font-semibold">Documento pendiente de cierre.</strong>{' '}
-              Los datos marcados con <Pendiente>dato por confirmar</Pendiente> dependen
-              de información del cliente que todavía no está en el sitio. Mientras
-              queden marcas, esta página se sirve con <code>noindex</code> y queda fuera
-              del sitemap: se puede leer, pero Google no la guarda a medias.
+              Los datos que dependen de información que el cliente todavía no ha
+              confirmado aparecen en el texto así:{' '}
+              <Pendiente>lo que falta</Pendiente>. Mientras quede alguna marca, esta
+              página se sirve con <code>noindex</code> y queda fuera del sitemap: se puede
+              leer, pero Google no la guarda a medias.
             </div>
           </header>
 
