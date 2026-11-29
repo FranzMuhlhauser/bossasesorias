@@ -87,7 +87,14 @@ export default function Footer() {
           <p>&copy; {new Date().getFullYear()} BOSS ASESORÍAS. Todos los derechos reservados.</p>
           {/* Retirar el consentimiento tiene que ser posible sin buscar en el
               navegador: este enlace vuelve a abrir el banner de cookies. */}
-          <p className="mt-2">
+          <p className="mt-2 flex flex-col items-center justify-center gap-x-3 gap-y-1 sm:flex-row">
+            <Link
+              href="/politica-de-privacidad"
+              className="text-sm underline underline-offset-2 hover:text-accent transition-colors"
+            >
+              Política de privacidad
+            </Link>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
             <ConsentSettingsButton />
           </p>
         </div>

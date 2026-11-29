@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import {
   openConsentSettings,
@@ -44,7 +45,14 @@ export function ConsentBanner() {
           Usamos Google Analytics para saber qué páginas se leen y qué contenidos
           sirven. Solo se activa si aceptas; si rechazas, el sitio funciona igual.
           Puedes cambiar la decisión cuando quieras en «Preferencias de cookies»,
-          al pie de página.
+          al pie de página. El detalle está en la{' '}
+          <Link
+            href="/politica-de-privacidad"
+            className="underline underline-offset-2 hover:text-accent"
+          >
+            política de privacidad
+          </Link>
+          .
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           <Button

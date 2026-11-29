@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { blogPosts, publishedPosts } from '@/lib/blog-posts';
 import { equipo } from '@/lib/trust';
+import { POLITICA_VALIDADA } from '@/lib/politica-privacidad';
 
 const BASE_URL = 'https://www.bossasesorias.cl';
 
@@ -28,6 +29,7 @@ const LAST_MODIFIED: Record<string, string> = {
   // Solo se usa cuando hay equipo real: con el arreglo vacío la ruta no existe.
   '/empresa/equipo': '2026-11-10',
   '/contacto': '2026-11-10',
+  '/politica-de-privacidad': '2026-11-29',
 };
 
 // Las fichas del blog solo guardan el día; se fija una hora (10:00Z, la misma
@@ -62,6 +64,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // La página de equipo se publica solo cuando hay datos reales.
     ...(equipo.length > 0 ? ['/empresa/equipo'] : []),
     '/contacto',
+    // No se anuncia una página con `noindex`: el sitemap solo entra cuando la
+    // política está completa (ver src/lib/politica-privacidad.ts).
+    ...(POLITICA_VALIDADA ? ['/politica-de-privacidad'] : []),
     // Los artículos salen de la ficha del blog, no de una lista escrita a mano:
     // así un borrador (`draft: true`) nunca entra al sitemap y no hay que
     // acordarse de añadir cada artículo nuevo en dos sitios.
