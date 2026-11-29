@@ -138,19 +138,31 @@ export default function Home() {
     "name": "Blog - BOSS Asesorías",
     "description": "Artículos sobre bienestar laboral, gestión legal, ciberseguridad y transformación digital para empresas en Chile.",
     "numberOfItems": news.length,
+    // Cada ítem se declara con el tipo que corresponde a la página a la que
+    // enlaza: `BlogPosting` solo cuando existe artículo publicado (`blogLink`).
+    // La cuarta tarjeta todavía es un borrador y enlaza a un servicio, así que
+    // declararla `BlogPosting` con la URL de /soluciones era un dato falso.
     "itemListElement": news.map((item, index) => ({
       "@type": "ListItem",
       "position": index + 1,
-      "item": {
-        "@type": "BlogPosting",
-        "headline": item.title,
-        "description": item.summary,
-        "url": `https://www.bossasesorias.cl${item.link}`,
-        "image": `https://www.bossasesorias.cl${item.image?.imageUrl ?? ''}`,
-        "author": organizationRef,
-        "publisher": organizationRef,
-        "inLanguage": "es-CL"
-      }
+      "item": item.blogLink
+        ? {
+            "@type": "BlogPosting",
+            "headline": item.title,
+            "description": item.summary,
+            "url": `https://www.bossasesorias.cl${item.blogLink}`,
+            "image": `https://www.bossasesorias.cl${item.image?.imageUrl ?? ''}`,
+            "author": organizationRef,
+            "publisher": organizationRef,
+            "inLanguage": "es-CL"
+          }
+        : {
+            "@type": "WebPage",
+            "name": item.title,
+            "description": item.summary,
+            "url": `https://www.bossasesorias.cl${item.serviceLink.href}`,
+            "inLanguage": "es-CL"
+          }
     }))
   };
 

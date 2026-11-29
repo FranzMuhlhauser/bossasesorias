@@ -5,6 +5,7 @@ import { Calendar, Clock } from 'lucide-react';
 
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Breadcrumb } from '@/components/breadcrumb';
 import { blogPostsWithImage } from '@/lib/blog-posts';
 import { jsonLdHtml, organizationRef } from '@/lib/schema';
 import { pageSocial } from '@/lib/site';
@@ -80,6 +81,12 @@ export default function BlogIndexPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(itemListJsonLd) }}
       />
+
+      {/* La miga vivía en src/app/blog/layout.tsx y se pintaba en TODAS las
+          rutas del blog, incluidos los artículos que ya traen la suya de tres
+          niveles: el resultado era dos <nav> y dos BreadcrumbList por artículo.
+          Ahora vive solo aquí, en el índice. */}
+      <Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Blog', href: '/blog' }]} />
 
       {/* Cabecera */}
       <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 bg-primary text-white">
