@@ -10,13 +10,20 @@ import { getArticleDates } from '@/lib/blog-posts';
 import { authorNode, getAuthor } from '@/lib/authors';
 import { ogUrlFields } from '@/lib/site';
 
+// El H1 y la descripción se declaran una sola vez: el JSON-LD del artículo
+// repite exactamente estos valores (headline y description). Antes llevaba un
+// titular y un resumen propios que no coincidían con lo que ve el visitante.
+const H1 = 'IA y Cultura Organizacional: Cómo Transformar tu Empresa';
+const DESCRIPTION =
+  'Por qué la IA no reemplaza personas y sí cambia roles: pasos para integrarla, cifras de productividad y cómo reducir la resistencia del equipo.';
+
 export const metadata: Metadata = {
   // Snippet reescrito: «en la Empresa» no aportaba y la descripción prometía
   // «casos de éxito» que el artículo no incluye (habla de sectores, sin nombrar
   // empresas). Ahora el título responde a la duda real del lector y la
   // descripción ofrece lo que la página sí entrega.
   title: 'IA y Cultura Organizacional: guía para líderes 2026',
-  description: 'Por qué la IA no reemplaza personas y sí cambia roles: pasos para integrarla, cifras de productividad y cómo reducir la resistencia del equipo.',
+  description: DESCRIPTION,
   alternates: {
     canonical: '/blog/ia-cultura-organizacional',
   },
@@ -94,8 +101,8 @@ const faqJsonLd = {
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'IA y Cultura Organizacional: Cómo la Inteligencia Artificial Transforma el Trabajo',
-  description: 'Cómo integrar inteligencia artificial en la cultura organizacional.',
+  headline: H1,
+  description: DESCRIPTION,
   image: absoluteUrl('/images/news-ia-cultura.webp'),
   ...getArticleDates('ia-cultura-organizacional'),
   author: authorNode(getAuthor('ia-cultura-organizacional')),
@@ -128,7 +135,7 @@ export default function IaCulturaPage() {
             <span className="flex items-center gap-1"><User className="h-4 w-4" /> BOSS Asesorías</span>
             <span className="flex items-center gap-1"><Clock className="h-4 w-4" /> 7 min de lectura</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold">IA y Cultura Organizacional: Cómo Transformar tu Empresa</h1>
+          <h1 className="text-4xl md:text-5xl font-bold">{H1}</h1>
           <p className="mt-4 max-w-2xl text-lg text-white/90">
             Guía práctica para integrar inteligencia artificial en la cultura de tu empresa y potenciar el talento humano.
           </p>

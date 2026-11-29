@@ -112,24 +112,14 @@ export default function BienestarPage() {
     "serviceType": "Prevención de Riesgos y Salud Ocupacional"
   };
 
-  const howToJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "Cómo implementar un sistema de gestión de seguridad laboral en tu empresa",
-    "description": "Proceso paso a paso para implementar prevención de riesgos, evaluaciones de puestos y protocolos de salud en organizaciones chilenas.",
-    "step": [
-      { "@type": "HowToStep", "name": "Diagnóstico Inicial", "text": "Realizamos una evaluación integral de los riesgos existentes en la empresa y sus instalaciones." },
-      { "@type": "HowToStep", "name": "Diseño del Plan Preventivo", "text": "Elaboramos un plan de acción personalizado con medidas correctivas y preventivas priorizadas." },
-      { "@type": "HowToStep", "name": "Implementación de Protocolos", "text": "Aplicamos los protocolos de seguridad, salud mental y ergonometría según normativa vigente." },
-      { "@type": "HowToStep", "name": "Capacitación y Seguimiento", "text": "Capacitamos a los equipos y realizamos auditorías periódicas para asegurar el cumplimiento continuo." }
-    ]
-  };
+  // Sin HowTo: los pasos de este proceso no se publican como lista visible en
+  // la página, y Google exige que los pasos de un HowTo estén en el HTML.
+  // Declararlos sin mostrarlos era un dato estructurado sin respaldo.
 
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
       <script id="service-ld-bienestar" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(serviceJsonLd) }} />
-      <script id="howto-ld-bienestar" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(howToJsonLd) }} />
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 text-white">
         <Image
           src="/images/bienestar-laboral.webp"

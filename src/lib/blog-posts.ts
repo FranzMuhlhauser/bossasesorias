@@ -168,8 +168,13 @@ export const blogPosts: BlogPost[] = [
 ];
 
 /**
- * Fechas del JSON-LD de un artículo. `dateModified` sale de `updated` cuando
- * hay revisión registrada y cae en la de publicación cuando no.
+ * Fechas del JSON-LD de un artículo.
+ *
+ * `dateModified` solo se declara cuando hay una revisión real registrada en
+ * `updated`. Antes caía en la de publicación, y con las dos fechas idénticas el
+ * dato no aportaba nada: dos fechas iguales dicen «nunca se ha revisado». Si no
+ * hay revisión, el campo se omite (JSON.stringify descarta `undefined`), que es
+ * más honesto que repetir `datePublished`.
  */
 export function getArticleDates(slug: string) {
   const post = blogPosts.find((p) => p.slug === slug);
@@ -180,7 +185,7 @@ export function getArticleDates(slug: string) {
   const time = 'T10:00:00Z';
   return {
     datePublished: `${post.date}${time}`,
-    dateModified: `${post.updated ?? post.date}${time}`,
+    dateModified: post.updated ? `${post.updated}${time}` : undefined,
   };
 }
 

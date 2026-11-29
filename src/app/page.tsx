@@ -137,13 +137,15 @@ export default function Home() {
   const newsJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "Blog - BOSS Asesorías",
-    "description": "Artículos sobre bienestar laboral, gestión legal, ciberseguridad y transformación digital para empresas en Chile.",
+    // El nombre acompaña al encabezado visible de la sección («Perspectivas y
+    // Actualidad»): antes decía «Blog», que es la página /blog y no esta lista.
+    "name": "Perspectivas y Actualidad - BOSS Asesorías",
+    "description": "Las cuatro noticias de actualidad laboral y empresarial que comenta la portada de BOSS Asesorías, cada una con el enlace a su fuente original.",
     "numberOfItems": news.length,
     // Cada ítem se declara con el tipo que corresponde a la página a la que
-    // enlaza: `BlogPosting` solo cuando existe artículo publicado (`blogLink`).
-    // La cuarta tarjeta todavía es un borrador y enlaza a un servicio, así que
-    // declararla `BlogPosting` con la URL de /soluciones era un dato falso.
+    // enlaza: `BlogPosting` cuando hay artículo publicado (`blogLink`) y
+    // `WebPage` cuando la tarjeta lleva a un servicio. Hoy las cuatro noticias
+    // tienen artículo, así que todas salen como `BlogPosting`.
     "itemListElement": news.map((item, index) => ({
       "@type": "ListItem",
       "position": index + 1,

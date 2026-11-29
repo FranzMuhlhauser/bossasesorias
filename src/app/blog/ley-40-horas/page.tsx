@@ -10,13 +10,20 @@ import { getArticleDates } from '@/lib/blog-posts';
 import { authorNode, getAuthor } from '@/lib/authors';
 import { ogUrlFields } from '@/lib/site';
 
+// El H1 y la descripción se declaran una sola vez: el JSON-LD del artículo
+// repite exactamente estos valores (headline y description). Antes el JSON-LD
+// llevaba un resumen propio que no era el <meta description>.
+const H1 = 'Ley de 40 Horas en Chile 2026: Cómo Implementar las 42 Horas Semanales';
+const DESCRIPTION =
+  'Desde abril de 2026 las empresas con más de 200 trabajadores operan con 42 horas. Revisa los plazos por tramo, el cálculo de sueldos y cómo documentarlo.';
+
 export const metadata: Metadata = {
   // Snippet reescrito: el anterior («Guía para Empresas») describía el
   // artículo pero no daba motivo para hacer clic. Ahora promete los dos datos
   // concretos que la página entrega (calendario por tramo y cálculo de
   // sueldos). Con la plantilla «| BOSS» el <title> queda en 56 caracteres.
   title: 'Ley de 40 Horas 2026: plazos y cálculo de sueldos',
-  description: 'Desde abril de 2026 las empresas con más de 200 trabajadores operan con 42 horas. Revisa los plazos por tramo, el cálculo de sueldos y cómo documentarlo.',
+  description: DESCRIPTION,
   alternates: {
     canonical: '/blog/ley-40-horas',
   },
@@ -94,8 +101,8 @@ const faqJsonLd = {
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Ley de 40 Horas en Chile 2026: Cómo Implementar las 42 Horas Semanales',
-  description: 'Guía completa sobre la Ley 21.561: reducción a 42 horas semanales en Chile.',
+  headline: H1,
+  description: DESCRIPTION,
   image: absoluteUrl('/images/news-40-hrs.webp'),
   ...getArticleDates('ley-40-horas'),
   author: authorNode(getAuthor('ley-40-horas')),
@@ -129,7 +136,7 @@ export default function Ley40HorasPage() {
             <span className="flex items-center gap-1"><User className="h-4 w-4" /> BOSS Asesorías</span>
             <span className="flex items-center gap-1"><Clock className="h-4 w-4" /> 10 min de lectura</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold">Ley de 40 Horas en Chile 2026: Cómo Implementar las 42 Horas Semanales</h1>
+          <h1 className="text-4xl md:text-5xl font-bold">{H1}</h1>
           <p className="mt-4 max-w-2xl text-lg text-white/90">
             Todo lo que necesitas saber sobre la implementación de la Ley 21.561, sus plazos, requisitos y cómo preparar tu empresa.
           </p>

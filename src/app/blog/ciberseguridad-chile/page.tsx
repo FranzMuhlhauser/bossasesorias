@@ -10,9 +10,16 @@ import { getArticleDates } from '@/lib/blog-posts';
 import { authorNode, getAuthor } from '@/lib/authors';
 import { ogUrlFields } from '@/lib/site';
 
+// El H1 y la descripción se declaran una sola vez: el JSON-LD del artículo
+// repite exactamente estos valores (headline y description). Antes llevaba un
+// titular y un resumen propios que no coincidían con lo que ve el visitante.
+const H1 = 'Ciberseguridad en Chile 2026: Ley Marco y Obligaciones';
+const DESCRIPTION =
+  'Guía sobre la Ley Marco de Ciberseguridad (Ley 21.663): obligaciones, sanciones y cómo proteger tu empresa de ataques digitales en Chile.';
+
 export const metadata: Metadata = {
   title: 'Ciberseguridad en Chile: Ley Marco',
-  description: 'Guía sobre la Ley Marco de Ciberseguridad (Ley 21.663): obligaciones, sanciones y cómo proteger tu empresa de ataques digitales en Chile.',
+  description: DESCRIPTION,
   alternates: {
     canonical: '/blog/ciberseguridad-chile',
   },
@@ -90,8 +97,8 @@ const faqJsonLd = {
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Ciberseguridad en Chile 2026: Ley Marco y Obligaciones Empresariales',
-  description: 'Guía sobre la Ley Marco de Ciberseguridad y obligaciones para empresas.',
+  headline: H1,
+  description: DESCRIPTION,
   image: absoluteUrl('/images/news-ciberseguridad.webp'),
   ...getArticleDates('ciberseguridad-chile'),
   author: authorNode(getAuthor('ciberseguridad-chile')),
@@ -124,7 +131,7 @@ export default function CiberseguridadPage() {
             <span className="flex items-center gap-1"><User className="h-4 w-4" /> BOSS Asesorías</span>
             <span className="flex items-center gap-1"><Clock className="h-4 w-4" /> 9 min de lectura</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold">Ciberseguridad en Chile 2026: Ley Marco y Obligaciones</h1>
+          <h1 className="text-4xl md:text-5xl font-bold">{H1}</h1>
           <p className="mt-4 max-w-2xl text-lg text-white/90">
             Guía completa sobre la Ley 21.663, protección de datos y cómo blindar tu empresa contra amenazas digitales.
           </p>

@@ -45,6 +45,9 @@ export const organizationNode = {
     addressRegion: 'Valparaíso',
     addressCountry: 'CL',
   },
+  // El horario es el que se publica en /contacto («Lunes a viernes, 09:00 a
+  // 18:00, hora de Chile») y en llms.txt. Si el cliente cambia la atención,
+  // hay que actualizar los tres sitios a la vez.
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],

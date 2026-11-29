@@ -116,24 +116,14 @@ export default function LegalPage() {
     "serviceType": "Gestión Legal y Administrativa Empresarial"
   };
 
-  const howToJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "Cómo optimizar la gestión legal y administrativa de tu empresa en Chile",
-    "description": "Proceso paso a paso para implementar gestión de contratos, remuneraciones, finiquitos y cumplimiento normativo en organizaciones chilenas.",
-    "step": [
-      { "@type": "HowToStep", "name": "Diagnóstico Legal y Administrativo", "text": "Evaluamos el estado actual de la documentación laboral, contratos y procesos administrativos de la empresa." },
-      { "@type": "HowToStep", "name": "Diseño del Plan de Gestión", "text": "Elaboramos un plan de optimización con medidas para regularizar y mejorar los procesos administrativos y legales." },
-      { "@type": "HowToStep", "name": "Implementación de Procesos", "text": "Aplicamos la gestión de remuneraciones, contratos, finiquitos y control documental según normativa vigente." },
-      { "@type": "HowToStep", "name": "Monitoreo y Actualización", "text": "Realizamos seguimiento periódico para asegurar el cumplimiento continuo y la actualización normativa." }
-    ]
-  };
+  // Sin HowTo: los pasos de este proceso no se publican como lista visible en
+  // la página, y Google exige que los pasos de un HowTo estén en el HTML.
+  // Declararlos sin mostrarlos era un dato estructurado sin respaldo.
 
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
       <script id="service-ld-legal" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(serviceJsonLd) }} />
-      <script id="howto-ld-legal" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(howToJsonLd) }} />
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 text-white">
         <Image
           src="/images/gestion_legal.webp"

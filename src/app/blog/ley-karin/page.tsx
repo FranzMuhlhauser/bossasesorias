@@ -10,9 +10,16 @@ import { getArticleDates } from '@/lib/blog-posts';
 import { authorNode, getAuthor } from '@/lib/authors';
 import { ogUrlFields } from '@/lib/site';
 
+// El H1 y la descripción se declaran una sola vez: el JSON-LD del artículo
+// repite exactamente estos valores (headline y description). Antes llevaba un
+// titular y un resumen propios que no coincidían con lo que ve el visitante.
+const H1 = 'Ley Karin en Chile 2026: Obligaciones para Empresas';
+const DESCRIPTION =
+  'Guía completa sobre la Ley 21.643 (Ley Karin): protocolos de salud mental, prevención de acoso laboral y obligaciones para empresas en Chile.';
+
 export const metadata: Metadata = {
   title: 'Ley Karin: Obligaciones para Empresas',
-  description: 'Guía completa sobre la Ley 21.643 (Ley Karin): protocolos de salud mental, prevención de acoso laboral y obligaciones para empresas en Chile.',
+  description: DESCRIPTION,
   alternates: {
     canonical: '/blog/ley-karin',
   },
@@ -90,8 +97,8 @@ const faqJsonLd = {
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Ley Karin en Chile 2026: Obligaciones para Empresas y Cómo Cumplirla',
-  description: 'Guía completa sobre la Ley 21.643 (Ley Karin) y sus obligaciones para empresas.',
+  headline: H1,
+  description: DESCRIPTION,
   image: absoluteUrl('/images/news-ley-karin.webp'),
   ...getArticleDates('ley-karin'),
   author: authorNode(getAuthor('ley-karin')),
@@ -124,7 +131,7 @@ export default function LeyKarinPage() {
             <span className="flex items-center gap-1"><User className="h-4 w-4" /> BOSS Asesorías</span>
             <span className="flex items-center gap-1"><Clock className="h-4 w-4" /> 8 min de lectura</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold">Ley Karin en Chile 2026: Obligaciones para Empresas</h1>
+          <h1 className="text-4xl md:text-5xl font-bold">{H1}</h1>
           <p className="mt-4 max-w-2xl text-lg text-white/90">
             Todo lo que necesitas saber sobre la Ley 21.643, protocolos de salud mental y prevención de acoso laboral.
           </p>

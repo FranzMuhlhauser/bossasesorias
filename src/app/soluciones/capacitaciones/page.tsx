@@ -71,24 +71,14 @@ export default function CulturaPage() {
     "serviceType": "Consultoría en Cultura y Desarrollo Organizacional"
   };
 
-  const howToJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "Cómo transformar la cultura organizacional de tu empresa",
-    "description": "Proceso paso a paso para implementar diagnósticos de clima, gestión del cambio y desarrollo de talento en organizaciones chilenas.",
-    "step": [
-      { "@type": "HowToStep", "name": "Diagnóstico de Clima y Cultura", "text": "Realizamos un análisis profundo de las percepciones, valores y comportamientos que definen a la organización." },
-      { "@type": "HowToStep", "name": "Diseño del Plan de Intervención", "text": "Diseñamos un plan de transformación cultural con objetivos medibles y acciones concretas." },
-      { "@type": "HowToStep", "name": "Implementación y Coaching", "text": "Ejecutamos las intervenciones: coaching directivo, gestión del cambio y desarrollo de talento." },
-      { "@type": "HowToStep", "name": "Evaluación y Seguimiento", "text": "Medimos el impacto mediante evaluaciones 360° y ajustamos las estrategias según resultados." }
-    ]
-  };
+  // Sin HowTo: los pasos de este proceso no se publican como lista visible en
+  // la página, y Google exige que los pasos de un HowTo estén en el HTML.
+  // Declararlos sin mostrarlos era un dato estructurado sin respaldo.
 
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
       <script id="service-ld-cultura" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(serviceJsonLd) }} />
-      <script id="howto-ld-cultura" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(howToJsonLd) }} />
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 text-white">
         <Image
           src="/images/curso-capacitacion-tecnologia-digital.webp"

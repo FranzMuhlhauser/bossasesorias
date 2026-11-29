@@ -104,24 +104,14 @@ export default function TecnologiaPage() {
     "serviceType": "Desarrollo Tecnológico y Ciberseguridad"
   };
 
-  const howToJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "Cómo digitalizar y proteger la infraestructura tecnológica de tu empresa",
-    "description": "Guía paso a paso para implementar soluciones digitales, ciberseguridad y soporte tecnológico en empresas chilenas según la Ley Marco de Ciberseguridad (Ley 21.663).",
-    "step": [
-      { "@type": "HowToStep", "name": "Diagnóstico Digital", "text": "Evaluamos el estado actual de la infraestructura tecnológica e identificamos brechas de seguridad y productividad." },
-      { "@type": "HowToStep", "name": "Diseño de Solución", "text": "Diseñamos un plan tecnológico a medida: web, apps, IA o ciberseguridad según las necesidades del negocio." },
-      { "@type": "HowToStep", "name": "Implementación", "text": "Desarrollamos e implementamos la solución con estándares de seguridad y cumplimiento normativo chileno." },
-      { "@type": "HowToStep", "name": "Soporte y Continuidad", "text": "Garantizamos continuidad operacional con soporte técnico especializado y respaldo de datos." }
-    ]
-  };
+  // Sin HowTo: los pasos de este proceso no se publican como lista visible en
+  // la página, y Google exige que los pasos de un HowTo estén en el HTML.
+  // Declararlos sin mostrarlos era un dato estructurado sin respaldo.
 
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
       <script id="service-ld-tecnologia" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(serviceJsonLd) }} />
-      <script id="howto-ld-tecnologia" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(howToJsonLd) }} />
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 text-white">
         <Image
           src="/images/areatecnologica.webp"

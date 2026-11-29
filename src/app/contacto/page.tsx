@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ContactForm } from '@/components/contact-form';
-import { MapPin, Phone, Mail } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { TrackedContactLink } from '@/components/tracked-contact-link';
 import { jsonLdHtml } from '@/lib/schema';
@@ -131,6 +131,17 @@ export default function ContactPage() {
                     >
                       contacto@bossasesorias.cl
                     </TrackedContactLink>
+                  </div>
+                </div>
+                {/* Horario visible: es el mismo que declara
+                    openingHoursSpecification en el JSON-LD de la empresa. Sin
+                    este texto, el dato estructurado no tenía respaldo en
+                    ninguna página del sitio. */}
+                <div className="flex items-center gap-4">
+                  <Clock className="h-6 w-6 text-accent flex-shrink-0" />
+                  <div>
+                    <h3 className="font-semibold text-lg">Horario</h3>
+                    <span className="text-muted-foreground">Lunes a viernes, 09:00 a 18:00 (hora de Chile).</span>
                   </div>
                 </div>
               </div>
