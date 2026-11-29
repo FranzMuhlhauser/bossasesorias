@@ -48,6 +48,11 @@ export type ConsentChoice = 'granted' | 'denied';
  * `functionality_storage` y `security_storage` quedan concedidos porque cubren
  * lo estrictamente necesario (preferencias de la interfaz y seguridad); las
  * cuatro señales que gobiernan la medición y la publicidad empiezan denegadas.
+ *
+ * Al restaurar una elección guardada solo se actualiza `analytics_storage`: si
+ * aquí se copiara `stored` a las señales publicitarias, quien hubiera aceptado
+ * llegaría a gtag con `ad_*` concedidas (`gcs=G111`) y Google podría usar sus
+ * datos para personalizar anuncios, que es justo lo que la política descarta.
  */
 export const CONSENT_DEFAULT_SCRIPT = `
 window.dataLayer = window.dataLayer || [];
@@ -71,9 +76,6 @@ gtag('consent', 'default', {
   }
   if (stored === 'granted' || stored === 'denied') {
     gtag('consent', 'update', {
-      ad_storage: stored,
-      ad_user_data: stored,
-      ad_personalization: stored,
       analytics_storage: stored
     });
   } else {
