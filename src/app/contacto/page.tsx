@@ -7,9 +7,15 @@ import { Breadcrumb } from '@/components/breadcrumb';
 import { TrackedContactLink } from '@/components/tracked-contact-link';
 import { jsonLdHtml } from '@/lib/schema';
 import { pageSocial } from '@/lib/site';
-const TITLE = 'Contacto | Asesoría en Viña del Mar';
+// Snippet reescrito: la página está en posición ~4,5 con 39 impresiones y cero
+// clics. «Contacto |…» gastaba el título en una palabra que Google ya muestra
+// en la URL, y la descripción se cortaba en 180 caracteres sin decir qué pasa
+// al escribir. Ahora el título conserva «Asesoría … Viña del Mar» (la frase
+// por la que compite) y la descripción dice cómo contactar y dónde se atiende.
+// No promete plazos de respuesta: siguen pendientes de confirmar por el cliente.
+const TITLE = 'Asesoría Empresarial en Viña del Mar: Contáctanos';
 const DESCRIPTION =
-  'Contáctanos para una asesoría estratégica inicial. Nuestro equipo de consultores en Chile está listo para ayudarte con soluciones en bienestar laboral, gestión legal y tecnología.';
+  'Agenda una asesoría inicial por teléfono, correo o formulario. Atención remota en todo Chile y presencial en la Región de Valparaíso.';
 
 export const metadata: Metadata = {
   title: TITLE,

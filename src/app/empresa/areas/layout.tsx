@@ -1,8 +1,8 @@
-import { Metadata } from 'next';
-export const metadata: Metadata = {
-  title: 'Áreas de Especialización | Industrial, Legal, Tecnológica y Cultura',
-  description: 'Explora nuestras cuatro áreas de especialización: Industrial y Operativa, Legal y Administrativa, Digital y Tecnológica, y Cultura y Desarrollo Organizacional. Soluciones integrales para tu empresa en Chile.',
-};
+// Este layout no declara metadatos: el `metadata` de page.tsx tiene prioridad
+// sobre el de un layout, así que el título y la descripción que vivían aquí
+// nunca llegaron al HTML. Se eliminaron para que no haya un snippet viejo
+// esperando a que alguien lo edite por error. Los metadatos de /empresa/areas
+// están en src/app/empresa/areas/page.tsx.
 
 // El WebSite y la Organization que se declaraban aquí viven ahora en el @graph
 // global de src/lib/schema.ts, inyectado desde el layout raíz; mantenerlos

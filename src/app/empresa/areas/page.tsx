@@ -37,9 +37,14 @@ const faqAreasJsonLd = {
   })),
 };
 
-const TITLE = 'Áreas de Especialización';
+// Snippet reescrito: la página está en posición ~4,5 con 24 impresiones y cero
+// clics. El título usaba 24 de los ~60 caracteres útiles para repetir el H1, y
+// la descripción era una lista de nombres sin decir qué gana el lector. El
+// diagnóstico 360° y la posibilidad de contratar una sola área salen de la FAQ
+// de la propia página; no hay datos nuevos.
+const TITLE = '4 Áreas de Especialización para Empresas en Chile';
 const DESCRIPTION =
-  'Conoce nuestras 4 áreas de especialización: seguridad industrial, gestión legal, tecnología digital y cultura organizacional para empresas en Chile.';
+  'Industrial, legal, digital y cultura: cuatro áreas que se combinan en un diagnóstico 360°. Contrata solo la que necesitas o el programa completo.';
 
 export const metadata: Metadata = {
   title: TITLE,
