@@ -19,11 +19,21 @@ export function gtagEvent(action: string, params: Record<string, unknown> = {}) 
   }
 }
 
-export function pageview(url: string) {
+/**
+ * Vista de página para las navegaciones del cliente.
+ *
+ * GA4 no envía `page_view` solo al cambiar de ruta en una SPA: hay que
+ * emitirlo. Se mandan `page_location` y `page_title`, que son los parámetros
+ * que GA4 lee; `page_path` es de Universal Analytics y GA4 lo ignora.
+ */
+export function pageview() {
   if (typeof window === 'undefined') return;
   try {
     if (typeof window.gtag === 'function') {
-      window.gtag('event', 'page_view', { page_path: url });
+      window.gtag('event', 'page_view', {
+        page_location: window.location.href,
+        page_title: document.title,
+      });
     }
   } catch {
     // ignore

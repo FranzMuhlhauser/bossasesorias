@@ -5,6 +5,36 @@ contenedor de Google Tag Manager (`NEXT_PUBLIC_GTM_ID`) o GA4
 (`NEXT_PUBLIC_GA_ID`). Sin ninguna de las dos variables, `gtagEvent()`
 (`src/lib/analytics.ts`) no hace nada: no se inyecta ningún script nuevo.
 
+## Configuración activa
+
+La medición se hace **con GA4 directo**, sin contenedor de GTM:
+
+| Qué | Valor |
+|---|---|
+| Variable en Vercel | `NEXT_PUBLIC_GA_ID` (targets `production` y `preview`, tipo `plain`) |
+| Valor | `G-BGV2NFRYG5` |
+| Propiedad | `boss-asesoras-web` (`properties/499202376`) |
+| Dónde se monta | `layout.tsx`, con `GoogleAnalytics` de `@next/third-parties/google` |
+| Eventos clave | `form_submit_success` (ONCE_PER_EVENT) y `whatsapp_click` (ONCE_PER_SESSION) |
+
+`NEXT_PUBLIC_*` se hornea en build: cambiar el valor exige redesplegar.
+
+### Vistas de página
+
+`GoogleAnalytics` ya envía el `page_view` de la carga inicial. `AnalyticsProvider`
+solo emite los de las **navegaciones del cliente** (GA4 con gtag no los captura
+solo) y usa `page_location` / `page_title`; `page_path` es de Universal Analytics
+y GA4 lo ignora.
+
+### Cómo comprobar que llegan
+
+1. Abrir el sitio en producción y mirar GA4 → Informes → **Tiempo real**
+   (o la API: `runRealtimeReport` sobre `properties/499202376`).
+2. Cargar una página: debe aparecer **un** `page_view`, no dos.
+3. Navegar a otra página desde el menú: debe aparecer un `page_view` nuevo.
+4. Enviar el formulario y pulsar el botón de WhatsApp: `form_submit_success` y
+   `whatsapp_click`.
+
 | Evento | Se dispara cuando | Parámetros |
 |--------|-------------------|------------|
 | `form_submit_success` | La acción de servidor confirma que Formspree aceptó la consulta. | `form: "contacto"` |
