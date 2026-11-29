@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { Calendar, User, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,14 @@ import { ogUrlFields } from '@/lib/site';
  *
  * Mientras siga en borrador: la página existe para que el cliente la revise,
  * pero lleva noindex y queda fuera del sitemap, de /blog, del RSS y de llms.txt.
+ *
+ * Además, en PRODUCCIÓN responde 404 real: Vercel define `VERCEL_ENV` y solo
+ * vale 'production' en el despliegue de producción; en `next dev` (sin la
+ * variable) y en las previews de Vercel ('preview') la página sigue visible con
+ * noindex para que el cliente la revise. La comprobación ocurre al construir,
+ * igual que el resto del sitio estático: al quitar `draft` y desplegar, el 404
+ * desaparece en el mismo build.
+ *
  * Para publicarlo, cambia el indicador en la ficha; aquí no hay que tocar nada.
  *
  * Todo dato normativo de este texto está citado en la sección «Fuentes». No
@@ -33,6 +42,12 @@ function requirePost(slug: string): BlogPost {
 
 const post = requirePost(SLUG);
 const isDraft = post.draft === true;
+/**
+ * Producción = el despliegue de producción de Vercel. `next dev` no define la
+ * variable y las previews la reciben como 'preview', así que en ambos casos el
+ * borrador se puede abrir para revisión.
+ */
+const isProduction = process.env.VERCEL_ENV === 'production';
 
 /**
  * Título del documento, distinto del título del artículo.
@@ -172,6 +187,12 @@ const fuentes = [
 ];
 
 export default function FiscalizacionesDtPage() {
+  // Un borrador no se publica: en producción la URL responde 404 real, no un
+  // 200 con noindex (Google la seguía descubriendo por enlaces internos).
+  if (isDraft && isProduction) {
+    notFound();
+  }
+
   return (
     <>
       <script id="article-fiscalizaciones-json-ld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(articleJsonLd) }} />

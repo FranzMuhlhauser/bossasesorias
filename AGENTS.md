@@ -42,7 +42,23 @@ All `NEXT_PUBLIC_*` remain at build time. `.env` and `.env.local` are gitignored
 - **Borradores**: una ficha con `draft: true` existe como página pero lleva `noindex` y queda
   fuera del sitemap, de `/blog`, del RSS y de `llms.txt` (todos leen `publishedPosts`). La
   tarjeta de la portada usa `getPublishedHref()` y tampoco enlaza mientras siga en borrador.
-  Publicar = quitar `draft` y volver a desplegar.
+  Además, en **producción** la URL responde **404 real**: cada página de artículo comprueba
+  `process.env.VERCEL_ENV === 'production'` y, si la ficha sigue en borrador, llama a
+  `notFound()`. Vercel define `VERCEL_ENV` como `production`, `preview` o `development`;
+  por eso en `next dev` (sin la variable) y en las previews de Vercel el borrador sigue
+  accesible con `noindex` para que el cliente lo revise, y en el dominio público no existe.
+  La comprobación se hace en el build, así que el 404 aparece o desaparece con el despliegue.
+  **Publicar un borrador** (hoy `fiscalizaciones-dt`):
+  1. Confirmar con el cliente la fecha de publicación y ponerla en `date` y `dateLabel`
+     (hoy `dateLabel` dice «Fecha por confirmar»).
+  2. Crear la imagen propia del artículo —hoy reutiliza `news-1`, la de la Ley de 40 Horas—
+     y actualizar `imageId`, el `og:image` y los `alt`.
+  3. Quitar `draft: true` de la ficha en `src/lib/blog-posts.ts` (o ponerlo en `false`).
+     No hay que tocar la página: el sitemap, `/blog`, el RSS, `llms.txt`, la tarjeta de la
+     portada y el 404 se resuelven solos con `publishedPosts` y `draft`.
+  4. Ejecutar `npm run lint`, `npm run typecheck` y `npm run build`, y desplegar.
+  5. Comprobar en producción que la URL responde 200, que aparece en `/sitemap.xml` y que
+     su JSON-LD declara `datePublished`.
 - **Pestañas**: Radix `Tabs` desmonta el contenido inactivo, así que queda FUERA del HTML y ni sus
   enlaces ni su texto son rastreables. Donde el contenido importe para SEO, usar `forceMount`.
 - **Google Analytics**: GA4 via `@next/third-parties/google` + gtag fallback in `src/lib/analytics.ts`. GTM also injected in `layout.tsx`. Both conditional on env vars.
