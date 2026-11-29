@@ -152,7 +152,10 @@ export function WhatsappButton() {
         </button>
       </PopoverTrigger>
       <PopoverContent side="top" align="end" className={cn(
-          "w-80 rounded-lg shadow-xl mr-4 mb-2 border-border bg-card p-0",
+          // `max-w` con el ancho del viewport: los 320 px fijos + el margen no
+          // caben en una pantalla de 320 px y Radix no puede encoger el panel,
+          // así que el menú se salía por la derecha.
+          "w-80 max-w-[calc(100vw-2rem)] rounded-lg shadow-xl mr-4 mb-2 border-border bg-card p-0",
           selectedCategory && 'h-auto'
         )}>
         {renderContent()}

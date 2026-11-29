@@ -26,7 +26,9 @@ const buttonVariants = cva(
       size: {
         default: "min-h-10 px-4 py-2",
         sm: "min-h-9 rounded-md px-3",
-        lg: "min-h-12 px-8",
+        // `py-2` en `lg`: si la etiqueta pasa a dos líneas en móvil, el botón
+        // crece con un respiro arriba y abajo en vez de quedar a 48 px justos.
+        lg: "min-h-12 px-8 py-2",
         icon: "h-10 w-10",
       },
     },
