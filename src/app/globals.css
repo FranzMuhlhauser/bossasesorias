@@ -75,6 +75,19 @@
   }
 }
 
+/* Banner de cookies.
+   La visibilidad la gobierna el atributo que escribe el script de Consent Mode
+   v2 en <html> antes del primer pintado: `pending` mientras no haya decisión y
+   `granted`/`denied` después. Así no aparece ni un instante para quien ya
+   eligió y el componente no necesita estado de React. */
+#consent-banner {
+  display: none;
+}
+
+html[data-cookie-consent="pending"] #consent-banner {
+  display: block;
+}
+
 /* Stats section counter animation */
 @keyframes countUp {
   from {

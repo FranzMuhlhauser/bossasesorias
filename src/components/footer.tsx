@@ -3,6 +3,7 @@ import { Logo } from '@/components/logo';
 import { Facebook, Instagram, Linkedin } from 'lucide-react';
 import { WhatsappIcon } from './icons/whatsapp-icon';
 import { TrackedContactLink } from '@/components/tracked-contact-link';
+import { ConsentSettingsButton } from '@/components/consent-banner';
 
 const navLinks = [
   { href: '/', label: 'Inicio' },
@@ -84,6 +85,11 @@ export default function Footer() {
         </div>
         <div className="mt-12 border-t border-white/20 pt-8 text-center text-sm text-primary-foreground/60">
           <p>&copy; {new Date().getFullYear()} BOSS ASESORÍAS. Todos los derechos reservados.</p>
+          {/* Retirar el consentimiento tiene que ser posible sin buscar en el
+              navegador: este enlace vuelve a abrir el banner de cookies. */}
+          <p className="mt-2">
+            <ConsentSettingsButton />
+          </p>
         </div>
       </div>
     </footer>

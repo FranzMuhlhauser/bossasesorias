@@ -1,3 +1,5 @@
+import { hasAnalyticsConsent } from '@/lib/consent';
+
 declare global {
   interface Window {
     gtag?: (command: string, action: string, params?: Record<string, unknown>) => void;
@@ -7,6 +9,11 @@ declare global {
 
 export function gtagEvent(action: string, params: Record<string, unknown> = {}) {
   if (typeof window === 'undefined') return;
+  // Sin consentimiento no se envía nada, ni por gtag ni por dataLayer. Importa
+  // porque gtag existe desde el <head> (es el stub de Consent Mode): sin este
+  // filtro, los eventos de quien rechazó quedarían encolados y se enviarían en
+  // cuanto aceptara más tarde.
+  if (!hasAnalyticsConsent()) return;
   // Prefer gtag, fallback to dataLayer push for GTM
   try {
     if (typeof window.gtag === 'function') {
@@ -28,6 +35,7 @@ export function gtagEvent(action: string, params: Record<string, unknown> = {}) 
  */
 export function pageview() {
   if (typeof window === 'undefined') return;
+  if (!hasAnalyticsConsent()) return;
   try {
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'page_view', {

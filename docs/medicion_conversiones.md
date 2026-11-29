@@ -14,7 +14,8 @@ La medición se hace **con GA4 directo**, sin contenedor de GTM:
 | Variable en Vercel | `NEXT_PUBLIC_GA_ID` (targets `production` y `preview`, tipo `plain`) |
 | Valor | `G-BGV2NFRYG5` |
 | Propiedad | `boss-asesoras-web` (`properties/499202376`) |
-| Dónde se monta | `layout.tsx`, con `GoogleAnalytics` de `@next/third-parties/google` |
+| Dónde se monta | `layout.tsx`, con `ConsentGoogleAnalytics` (envuelve `GoogleAnalytics` de `@next/third-parties/google`) |
+| Requisito | **El visitante tiene que aceptar las cookies**: hasta entonces no se carga ningún script de Google (ver «Consentimiento de cookies») |
 | Eventos clave | **pendientes**: `form_submit_success` (ONCE_PER_EVENT) y `whatsapp_click` (ONCE_PER_SESSION) |
 
 `NEXT_PUBLIC_*` se hornea en build: cambiar el valor exige redesplegar.
@@ -41,6 +42,9 @@ número de conversiones.
 
 ### Cómo comprobar que llegan
 
+0. Abrir el sitio en una ventana privada y **aceptar el banner de cookies**.
+   Sin ese paso no se envía ni un evento: es el fallo más probable al depurar
+   («GA4 no registra nada») y no significa que la etiqueta esté rota.
 1. Abrir el sitio en producción y mirar GA4 → Informes → **Tiempo real**
    (o la API: `runRealtimeReport` sobre `properties/499202376`).
 2. Cargar una página: debe aparecer **un** `page_view`, no dos.
@@ -54,6 +58,41 @@ número de conversiones.
 | `whatsapp_click` | Clic en un enlace de WhatsApp. | `location`: `boton_flotante`, `footer`, `contacto_exito`, `contacto_error` |
 | `phone_click` | Clic en el teléfono de la ficha de contacto. | `location: "contacto_ficha"` |
 | `email_click` | Clic en el correo de la ficha de contacto o en el enlace de respaldo. | `location`: `contacto_ficha`, `contacto_exito`, `contacto_error` |
+
+## Consentimiento de cookies (Ley 21.719)
+
+**GA4 no mide hasta que el visitante acepta.** Hasta el 29 de noviembre de 2026
+el contenedor se cargaba en todas las visitas y escribía cookies `_ga` sin
+preguntar; con la Ley 21.719 en vigor desde el 1 de diciembre eso ya no es
+válido. La implementación vive en `src/lib/consent.ts`, `src/components/consent-banner.tsx`
+y `src/components/consent-google-analytics.tsx`.
+
+Cómo se comporta:
+
+| Situación | Script de Google | Cookies `_ga` |
+|---|---|---|
+| Sin decidir | No se descarga | Ninguna |
+| Acepta | Se descarga `gtag.js` y se envía `consent: update granted` | Las normales de GA4 |
+| Rechaza | No se descarga | Ninguna; si ya existían, **se borran** |
+| Retira después de aceptar | Se desmonta la etiqueta y se revoca el consentimiento | **Se borran** en el acto |
+
+Detalles que conviene no romper:
+
+- El estado por defecto lo escribe un script en línea en el `<head>`
+  (`CONSENT_DEFAULT_SCRIPT`), **antes** de GTM y de GA4. Si se mueve detrás de
+  las etiquetas, la primera visita se mediría sin consentimiento.
+- `gtagEvent()` y `pageview()` no envían nada sin consentimiento. `gtag` existe
+  desde el `<head>` (es el stub de Consent Mode), así que sin ese filtro los
+  eventos de quien rechazó se encolarían en `dataLayer` y se enviarían al
+  aceptar más tarde.
+- Retirar el consentimiento borra `_ga`, `_ga_<ID>` y `_gid` con `max-age=0`
+  sobre el dominio exacto y sobre sus dominios padre, que es donde Google las
+  escribe.
+- La elección se guarda en `localStorage` (`boss-cookie-consent`), no en una
+  cookie, y se puede cambiar desde «Preferencias de cookies» en el pie.
+- Si algún día se activa `NEXT_PUBLIC_GTM_ID`, el contenedor arranca también con
+  el consentimiento denegado, pero cada etiqueta dentro de GTM tiene que llevar
+  marcado su consentimiento en la propia interfaz de GTM.
 
 ## Cómo activarlos en GTM
 

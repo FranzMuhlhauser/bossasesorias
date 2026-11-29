@@ -5,10 +5,12 @@ import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { DynamicWhatsappButton } from '@/components/dynamic-whatsapp-button';
 import { AnalyticsProvider } from '@/components/analytics-provider';
+import { ConsentBanner } from '@/components/consent-banner';
+import { ConsentGoogleAnalytics } from '@/components/consent-google-analytics';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import Script from 'next/script';
-import { GoogleAnalytics } from '@next/third-parties/google';
+import { CONSENT_DEFAULT_SCRIPT } from '@/lib/consent';
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME } from '@/lib/site';
 import { getSiteGraph, jsonLdHtml, SITE_URL } from '@/lib/schema';
 
@@ -114,6 +116,14 @@ export default function RootLayout({
   return (
     <html lang="es-CL" className={cn(inter.variable, ibmPlexSans.variable)} suppressHydrationWarning>
       <head>
+        {/* Consent Mode v2. Este script tiene que ir antes que CUALQUIER
+            etiqueta de Google (GTM o GA4) para que el estado por defecto sea
+            «denied» cuando arranquen; si se moviera detrás, la primera visita
+            se mediría sin consentimiento. */}
+        <script
+          id="consent-default"
+          dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }}
+        />
         {GTM_ID && (
           <Script
             id="gtm-head"
@@ -158,10 +168,12 @@ export default function RootLayout({
           <DynamicWhatsappButton />
           <Toaster />
         </AnalyticsProvider>
-        {/* Google Analytics GA4 - usar `NEXT_PUBLIC_GA_ID` en entorno de producción */}
+        {/* GA4 solo se monta cuando el visitante ha aceptado la medición (ver
+            src/lib/consent.ts). Sin NEXT_PUBLIC_GA_ID no se carga nada. */}
         {process.env.NEXT_PUBLIC_GA_ID ? (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+          <ConsentGoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         ) : null}
+        <ConsentBanner />
       </body>
     </html>
   );
