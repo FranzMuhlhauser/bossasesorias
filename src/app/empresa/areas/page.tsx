@@ -127,7 +127,11 @@ export default function AreasPage() {
                         <area.icon className="h-10 w-10 text-primary" />
                       </div>
                       <h2 className="mt-4 text-2xl font-semibold text-primary">{area.title}</h2>
-                      <p className="text-muted-foreground mt-2 mb-4 h-12">{area.description}</p>
+                      {/* `min-h-12` en vez de `h-12`: en móvil la descripción
+                          ocupa más de dos líneas y se montaba encima de «Ver
+                          más». La altura mínima mantiene alineadas las tarjetas
+                          cuando el texto es corto, sin recortar cuando es largo. */}
+                      <p className="text-muted-foreground mt-2 mb-4 min-h-12">{area.description}</p>
                       <div className="flex items-center justify-center text-accent font-semibold text-sm mb-6">
                          Ver más <ChevronDown className="h-5 w-5 ml-1 transition-transform group-data-[state=open]:rotate-180" />
                       </div>
