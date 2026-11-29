@@ -12,8 +12,12 @@ import { TeamSection } from '@/components/trust-sections';
 import { pageSocial } from '@/lib/site';
 
 const TITLE = '¿Por qué BOSS Asesorías? Consultoría en Chile';
+// Snippet reescrito: la anterior tenía 165 caracteres y Google la cortaba antes
+// de «los pilares de nuestra consultoría integral». Ahora abre diciendo qué
+// significa BOSS y enumera las tres leyes que la página sí menciona. Todo el
+// contenido sale del texto de la propia página: sin datos nuevos.
 const DESCRIPTION =
-  'Conoce la historia y el propósito de BOSS Asesorías. Bienestar, Organización, Salud y Seguridad — los pilares de nuestra consultoría integral para empresas en Chile.';
+  'BOSS es Bienestar, Organización, Salud y Seguridad. Desde 2017 asesoramos a empresas chilenas en la Ley 40 Horas, la Ley Karin y ciberseguridad.';
 
 export const metadata: Metadata = {
   title: TITLE,

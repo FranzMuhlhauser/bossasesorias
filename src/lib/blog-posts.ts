@@ -101,10 +101,14 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'fiscalizaciones-dt',
     title: 'Fiscalizaciones de la Dirección del Trabajo: qué revisa y cómo prepararse',
+    // 191 → 138 caracteres: el resumen se usa como <meta description>, y con
+    // 191 se habría cortado en los resultados al publicar el borrador. Se cae
+    // «qué revisa y cómo prepararse» del cierre (ya está en el título) y se
+    // conservan los dos datos que sostienen la página: la visita sin aviso y
+    // las materias que se revisan. Sin datos nuevos.
     summary:
-      'La Dirección del Trabajo puede visitar tu empresa sin aviso previo, revisar ' +
-      'contratos, jornada y seguridad, y multar según la gravedad y el tamaño de la ' +
-      'empresa. Qué revisa y cómo prepararse.',
+      'La Dirección del Trabajo puede visitar tu empresa sin aviso previo y revisar ' +
+      'contratos, jornada y seguridad. Qué revisa y cómo prepararse.',
     // TODO(cliente): fecha provisional hasta que el cliente confirme la de
     // publicación. Mientras el artículo sea borrador no se usa en el sitemap
     // ni en el RSS, y su JSON-LD no declara datePublished.

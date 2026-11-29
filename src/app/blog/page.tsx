@@ -23,8 +23,10 @@ import { pageSocial } from '@/lib/site';
 
 const TITLE = 'Blog: normativa laboral para empresas';
 const DESCRIPTION =
+  // 159 → 146 caracteres: «Sin relleno» empujaba la cola de la frase fuera del
+  // corte de Google. El resto del mensaje se mantiene igual.
   'Guías prácticas sobre la Ley Karin, la Ley de 40 Horas, ciberseguridad y ' +
-  'cultura organizacional para empresas en Chile. Sin relleno, con plazos y obligaciones.';
+  'cultura organizacional para empresas de Chile. Con plazos y obligaciones.';
 
 export const metadata: Metadata = {
   title: TITLE,
