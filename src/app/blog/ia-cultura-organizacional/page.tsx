@@ -11,8 +11,12 @@ import { authorNode, getAuthor } from '@/lib/authors';
 import { ogUrlFields } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'IA y Cultura Organizacional en la Empresa',
-  description: 'Cómo integrar inteligencia artificial en la cultura organizacional de tu empresa. Beneficios, desafíos y casos de éxito en Chile.',
+  // Snippet reescrito: «en la Empresa» no aportaba y la descripción prometía
+  // «casos de éxito» que el artículo no incluye (habla de sectores, sin nombrar
+  // empresas). Ahora el título responde a la duda real del lector y la
+  // descripción ofrece lo que la página sí entrega.
+  title: 'IA y Cultura Organizacional: guía para líderes 2026',
+  description: 'Por qué la IA no reemplaza personas y sí cambia roles: pasos para integrarla, cifras de productividad y cómo reducir la resistencia del equipo.',
   alternates: {
     canonical: '/blog/ia-cultura-organizacional',
   },

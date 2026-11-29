@@ -11,8 +11,12 @@ import { authorNode, getAuthor } from '@/lib/authors';
 import { ogUrlFields } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Ley de 40 Horas 2026: Guía para Empresas',
-  description: 'Guía completa sobre la Ley 21.561: reducción a 42 horas semanales en Chile. Requisitos, plazos, impacto en remuneraciones y cómo preparar tu empresa.',
+  // Snippet reescrito: el anterior («Guía para Empresas») describía el
+  // artículo pero no daba motivo para hacer clic. Ahora promete los dos datos
+  // concretos que la página entrega (calendario por tramo y cálculo de
+  // sueldos). Con la plantilla «| BOSS» el <title> queda en 56 caracteres.
+  title: 'Ley de 40 Horas 2026: plazos y cálculo de sueldos',
+  description: 'Desde abril de 2026 las empresas con más de 200 trabajadores operan con 42 horas. Revisa los plazos por tramo, el cálculo de sueldos y cómo documentarlo.',
   alternates: {
     canonical: '/blog/ley-40-horas',
   },
