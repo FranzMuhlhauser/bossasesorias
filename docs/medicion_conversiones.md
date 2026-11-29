@@ -88,6 +88,11 @@ Detalles que conviene no romper:
 - Retirar el consentimiento borra `_ga`, `_ga_<ID>` y `_gid` con `max-age=0`
   sobre el dominio exacto y sobre sus dominios padre, que es donde Google las
   escribe.
+- Aceptar actualiza **solo** `analytics_storage`: las tres señales
+  publicitarias (`ad_storage`, `ad_user_data`, `ad_personalization`) se quedan
+  en «denied» de por vida porque el sitio no hace publicidad. Si algún día se
+  hace remarketing, hay que concederlas en `updateGtagConsent()` y actualizar
+  `/politica-de-privacidad`, que hoy lo promete por escrito.
 - La elección se guarda en `localStorage` (`boss-cookie-consent`), no en una
   cookie, y se puede cambiar desde «Preferencias de cookies» en el pie.
 - Si algún día se activa `NEXT_PUBLIC_GTM_ID`, el contenedor arranca también con

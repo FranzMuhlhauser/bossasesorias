@@ -166,13 +166,19 @@ export function writeConsent(choice: ConsentChoice) {
   window.dispatchEvent(new CustomEvent(CONSENT_CHANGE_EVENT, { detail: choice }));
 }
 
-/** Manda la nueva elección a gtag (Consent Mode v2). */
+/**
+ * Manda la nueva elección a gtag (Consent Mode v2).
+ *
+ * Solo se actualiza `analytics_storage`. Las tres señales publicitarias se
+ * quedan en «denied» para siempre porque el sitio no hace publicidad ni
+ * remarketing: concederlas al aceptar la medición permitiría a Google usar los
+ * datos para personalizar anuncios, algo que la política de privacidad descarta
+ * expresamente. Si algún día se hiciera remarketing hay que concederlas aquí y
+ * actualizar la política.
+ */
 export function updateGtagConsent(choice: ConsentChoice) {
   if (typeof window === 'undefined') return;
   window.gtag?.('consent', 'update', {
-    ad_storage: choice,
-    ad_user_data: choice,
-    ad_personalization: choice,
     analytics_storage: choice,
   });
 }
