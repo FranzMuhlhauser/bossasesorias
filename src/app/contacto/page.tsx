@@ -5,7 +5,7 @@ import { ContactForm } from '@/components/contact-form';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { TrackedContactLink } from '@/components/tracked-contact-link';
-import { jsonLdHtml } from '@/lib/schema';
+import { jsonLdHtml, organizationRef, websiteRef, SITE_URL } from '@/lib/schema';
 import { pageSocial } from '@/lib/site';
 // Snippet reescrito: la página está en posición ~4,5 con 39 impresiones y cero
 // clics. «Contacto |…» gastaba el título en una palabra que Google ya muestra
@@ -60,11 +60,31 @@ export default function ContactPage() {
     })),
   };
 
+  // ContactPage enlazado por @id con la organización y el sitio del @graph
+  // del layout: no se repiten sus datos, solo se referencian.
+  const contactPageJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    '@id': `${SITE_URL}/contacto#webpage`,
+    url: `${SITE_URL}/contacto`,
+    name: TITLE,
+    description: DESCRIPTION,
+    inLanguage: 'es-CL',
+    isPartOf: websiteRef,
+    about: organizationRef,
+    mainEntity: organizationRef,
+  };
+
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
       {/* La empresa ya se declara una sola vez en el @graph del layout; aquí
           solo queda lo propio de esta página. */}
+      <script
+        id="contact-page-json-ld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(contactPageJsonLd) }}
+      />
       <script
         id="contact-faq-json-ld"
         type="application/ld+json"

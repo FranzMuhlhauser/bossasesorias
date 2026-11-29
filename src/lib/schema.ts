@@ -15,6 +15,12 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const organizationRef = { '@id': ORGANIZATION_ID } as const;
 
 /**
+ * Referencia al nodo del sitio del grafo global. Se usa en `isPartOf` de las
+ * páginas para enlazarlas con el WebSite sin volver a declararlo.
+ */
+export const websiteRef = { '@id': WEBSITE_ID } as const;
+
+/**
  * Nodo de la empresa. Todos los datos provienen de la información publicada en
  * /contacto y /empresa/por-que-boss; no añadir campos sin respaldo real.
  */
@@ -27,6 +33,10 @@ export const organizationNode = {
     '@type': 'ImageObject',
     url: `${SITE_URL}/images/logo_boss.webp`,
   },
+  // `image` con URL absoluta del logo que ya se usa en el sitio. Google pide
+  // una imagen de la entidad para las fichas de empresa; es el mismo archivo
+  // que declara `logo`, no una imagen nueva.
+  image: `${SITE_URL}/images/logo_boss.webp`,
   // El eje de la consultora es la salud ocupacional y el bienestar
   // organizacional; la gestión legal y la tecnología son complementos.
   description:
@@ -36,6 +46,17 @@ export const organizationNode = {
   foundingDate: '2017',
   telephone: '+56992895726',
   email: 'contacto@bossasesorias.cl',
+  // Teléfono y correo son los que se publican en /contacto y en llms.txt. No
+  // hay línea de atención distinta por departamento, así que se declara un
+  // único ContactPoint genérico.
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+56992895726',
+    email: 'contacto@bossasesorias.cl',
+    contactType: 'customer service',
+    availableLanguage: 'Spanish',
+    areaServed: 'CL',
+  },
   priceRange: '$$',
   // Solo ciudad, región y país: la dirección exacta se entrega únicamente a
   // clientes con cita previa, así que no se publica en los datos estructurados.

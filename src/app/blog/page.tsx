@@ -7,7 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { blogPostsWithImage } from '@/lib/blog-posts';
-import { jsonLdHtml, organizationRef } from '@/lib/schema';
+import { jsonLdHtml, organizationRef, websiteRef } from '@/lib/schema';
 import { pageSocial } from '@/lib/site';
 
 /**
@@ -40,14 +40,20 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndexPage() {
+  // `CollectionPage` además de `Blog`: el índice es a la vez un blog y una
+  // colección de artículos, y así declara su relación con el sitio y con la
+  // organización por @id (sin volver a declarar esos nodos).
   const blogJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Blog',
+    '@type': ['Blog', 'CollectionPage'],
+    '@id': 'https://www.bossasesorias.cl/blog#webpage',
     name: 'Blog de BOSS Asesorías',
     description:
       'Normativa laboral, prevención de riesgos, tecnología y cultura organizacional para empresas chilenas.',
     url: 'https://www.bossasesorias.cl/blog',
     inLanguage: 'es-CL',
+    isPartOf: websiteRef,
+    about: organizationRef,
     publisher: organizationRef,
     blogPost: blogPostsWithImage.map((post) => ({
       '@type': 'BlogPosting',

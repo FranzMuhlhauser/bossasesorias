@@ -9,6 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { WhatsappCta } from '@/components/ui/whatsapp-cta';
 import { SolucionesTabs } from '@/components/soluciones-tabs';
 import { pageSocial } from '@/lib/site';
+import { jsonLdHtml, organizationRef, websiteRef } from '@/lib/schema';
 import { BIENESTAR, RIOHS_CON_SIGLA } from '@/lib/services-bienestar';
 
 const TITLE = 'Soluciones: Bienestar, Legal y Tecnología';
@@ -135,9 +136,30 @@ function ServiceCards({ services }: { services: ServiceCard[] }) {
 }
 
 export default function SolucionesPage() {
+  // La página reúne las cuatro líneas de servicio: se declara como
+  // CollectionPage, enlazada por @id con el sitio y con la organización que
+  // ya viven en el @graph del layout.
+  const collectionJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': 'https://www.bossasesorias.cl/soluciones#webpage',
+    url: 'https://www.bossasesorias.cl/soluciones',
+    name: 'Soluciones Estratégicas para Organizaciones',
+    description: DESCRIPTION,
+    inLanguage: 'es-CL',
+    isPartOf: websiteRef,
+    about: organizationRef,
+    publisher: organizationRef,
+  };
+
   return (
     <>
       <Breadcrumb items={breadcrumbItems} />
+      <script
+        id="soluciones-collection-json-ld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(collectionJsonLd) }}
+      />
        <section className="relative flex items-center justify-center text-center text-white pt-32 pb-20 md:pt-40 md:pb-28">
         <Image
           src="/images/soluciones.webp"
