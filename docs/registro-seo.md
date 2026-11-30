@@ -2,11 +2,11 @@
 
 ## Resumen ejecutivo
 
-El sitio `www.bossasesorias.cl` (Next.js 16, App Router, Vercel) ha pasado por una tanda de trabajo centrada en tres frentes: **metadatos y datos estructurados**, **contenido nuevo y actualidad**, y **medición/privacidad**. Todo está en producción: `main` y `origin/main` coinciden, sin commits pendientes de push, y el último deploy (merge `bfdfb0c`) está `READY / PROMOTED`.
+El sitio `www.bossasesorias.cl` (Next.js 16, App Router, Vercel) ha pasado por una tanda de trabajo centrada en tres frentes: **metadatos y datos estructurados**, **contenido nuevo y actualidad**, y **medición/privacidad**. El despliegue que sirve producción corresponde a `f163988` (`dpl_CqMarh61md3tZTvbrsohdm9XmCnU`, `READY / PROMOTED`); los commits posteriores de `main` están pendientes de push.
 
 Reglas que se respetaron en todo el trabajo:
 
-- **No inventar datos.** Solo fuentes verificables o información ya publicada por el sitio. Lo que depende del cliente quedó marcado `[VALIDAR]` en el código.
+- **No inventar datos.** Solo fuentes verificables o información ya publicada por el sitio. Lo que depende del cliente no se publica: se omite del texto y queda anotado en este registro.
 - **No cambiar URLs existentes ni el diseño.** Ningún rediseño, ninguna ruta nueva que sustituya a otra.
 - **Sin dependencias nuevas.** Todo se resolvió con lo que ya tenía el proyecto.
 - **Push y deploy solo con autorización explícita.**
@@ -123,7 +123,7 @@ Nota operativa: la integración de Search Console **no tiene endpoint de solicit
 | Cuota de indexación GSC | Bloqueado | Reintentar `/blog/ia-prevencion-accidentes-laborales` pasada la renovación |
 | Relectura del sitemap | Pendiente | Reenviar el sitemap en GSC (misma URL) para forzar la relectura con las 18 URLs |
 | `/soluciones/capacitaciones` | Pendiente | Contenido diferenciado o enlaces internos; es un cambio de página, sin autorizar |
-| Política de privacidad | Bloqueado por el cliente | 7 marcas `[VALIDAR]`: razón social/RUT, delegado de datos, contratos de encargo, plazo de conservación, plazos de respuesta, fecha de la Agencia y mención de menores. Al completarlas se pone `POLITICA_VALIDADA = true` y la página entra al sitemap |
+| Política de privacidad | Bloqueado por el cliente | Faltan razón social/RUT, delegado de datos, contratos de encargo y base de la transferencia, plazo de conservación de las consultas, plazos de respuesta, fecha de la Agencia y mención de menores. Desde `f163988` esos datos ya no se muestran en la página: se omiten del texto para no publicar nada sin confirmar. Al completarlos se escribe el dato, se pone `POLITICA_VALIDADA = true` y la página entra al sitemap |
 | Eventos clave en GA4 | Bloqueado | `ACCESS_TOKEN_SCOPE_INSUFFICIENT` (403): `form_submit_success` y `whatsapp_click` hay que marcarlos a mano en la UI |
 | LinkedIn `sameAs` | Sin confirmar | El perfil devuelve 999 (anti-bot), así que no se pudo verificar |
 | JSON-LD restante | No autorizado | Faltan `ContactPage`, `CollectionPage` y `image` / `contactPoint` en `Organization` |
