@@ -41,7 +41,7 @@ const breadcrumbItems = [
 ];
 
 /** Última revisión del documento. Actualizar a mano con cada cambio real. */
-const ACTUALIZADO = '29 de noviembre de 2026';
+const ACTUALIZADO = '30 de noviembre de 2026';
 
 function Seccion({
   id,
