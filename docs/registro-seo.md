@@ -2,7 +2,7 @@
 
 ## Resumen ejecutivo
 
-El sitio `www.bossasesorias.cl` (Next.js 16, App Router, Vercel) ha pasado por una tanda de trabajo centrada en tres frentes: **metadatos y datos estructurados**, **contenido nuevo y actualidad**, y **medición/privacidad**. El despliegue que sirve producción corresponde a `f163988` (`dpl_CqMarh61md3tZTvbrsohdm9XmCnU`, `READY / PROMOTED`); los commits posteriores de `main` están pendientes de push.
+El sitio `www.bossasesorias.cl` (Next.js 16, App Router, Vercel) ha pasado por una tanda de trabajo centrada en tres frentes: **metadatos y datos estructurados**, **contenido nuevo y actualidad**, y **medición/privacidad**. El despliegue que sirve producción corresponde a `9737089` (`dpl_FxefDz78sjjcrwNr5URRCDQh7zT2`, `READY / PROMOTED`), y `main` está empujado hasta ese mismo commit.
 
 Reglas que se respetaron en todo el trabajo:
 
@@ -40,6 +40,12 @@ Reglas que se respetaron en todo el trabajo:
 | `3ed6fb2` | 29 nov 16:42 | Corrige la miga duplicada y el `BlogPosting` de la portada. |
 | `0063922` | 29 nov 17:35 | Renueva las noticias de portada, publica cuatro artículos nuevos y arregla el dev local. |
 | `bfdfb0c` | 29 nov 17:54 | Alinea el JSON-LD con lo que se ve en la página (puntos 3–8 de la auditoría). |
+| `95934c0` | 29 nov 20:46 | Evita el desbordamiento horizontal a 320 px: el botón común no encogía dentro de las tarjetas y `/empresa/areas` se salía del ancho del móvil. |
+| `bf99d03` | 29 nov 20:56 | Da aire a los botones de dos líneas y encaja el menú de WhatsApp: el popover se salía por la derecha en un teléfono de 320 px. |
+| `f163988` | 29 nov 21:28 | Saca de `/politica-de-privacidad` las marcas `[VALIDAR]` y las notas internas que las acompañaban: lo que falta se omite del texto en vez de anunciarse, y la página sigue con `noindex`. |
+| `027e277` | 29 nov 21:42 | Añade este registro al repositorio, para que el trabajo hecho y los pendientes del cliente queden versionados junto al código. |
+| `f8c8ba2` | 29 nov 21:42 | Actualiza la fecha de revisión de la política a «30 de noviembre de 2026» tras el cambio anterior. |
+| `9737089` | 29 nov 21:43 | Pone al día este registro con el estado real de la política y de los commits ya desplegados. |
 
 ## Qué cambió en el código
 
@@ -93,6 +99,7 @@ Deploys de producción verificados con la API de Vercel:
 |---|---|---|
 | `dpl_EoMdSkYoCgJgxdAAsa1uFuoE3PAi` | `0063922` | READY / PROMOTED |
 | `dpl_GSZY8H2oqMy6WncZKDUjtrJGZHNj` | `bfdfb0c` | READY / PROMOTED |
+| `dpl_FxefDz78sjjcrwNr5URRCDQh7zT2` | `9737089` | READY / PROMOTED |
 
 ## Search Console: estado real
 
