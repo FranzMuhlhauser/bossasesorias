@@ -11,10 +11,10 @@ import { POLITICA_VALIDADA } from '@/lib/politica-privacidad';
 //   - No se inventa ni un dato. Todo lo que aparece aquí se puede comprobar en
 //     el código: el formulario (src/app/actions.ts), la medición
 //     (src/lib/analytics.ts y src/lib/consent.ts) y el hosted (Vercel).
-//   - Lo que depende del cliente y no se puede verificar en el repositorio va
-//     marcado con <Pendiente />, que en pantalla muestra «[VALIDAR] …». Al
-//     confirmarlo hay que borrar la marca y escribir el dato real; la página no
-//     debería publicarse con marcas visibles.
+//   - Los datos que solo puede confirmar el cliente no se publican ni se
+//     inventan: se omiten del texto y quedan anotados en docs/registro-seo.md.
+//     Cuando el cliente los confirme se escriben aquí y se pone
+//     POLITICA_VALIDADA en `true`.
 //   - Nada de promesas genéricas («cumplimos los más altos estándares»): solo
 //     lo que el sitio hace de verdad.
 
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/politica-de-privacidad',
   },
-  // Mientras queden marcas [VALIDAR] el documento no se indexa: una política a
-  // medias en Google es peor que una que no aparece. El vínculo desde el banner
+  // Mientras falten datos por confirmar, el documento no se indexa: una
+  // política a medias en Google es peor que una que no aparece. El vínculo desde el banner
   // y el pie sigue funcionando (`follow: true`), así que la página se puede
   // leer y revisar sin entrar en el índice.
   robots: POLITICA_VALIDADA ? undefined : { index: false, follow: true },
@@ -42,19 +42,6 @@ const breadcrumbItems = [
 
 /** Última revisión del documento. Actualizar a mano con cada cambio real. */
 const ACTUALIZADO = '29 de noviembre de 2026';
-
-/**
- * Marca de dato pendiente de confirmar por el cliente. Se renderiza como
- * «[VALIDAR] …»: si esta página llegara a producción con marcas visibles es
- * porque falta información que no se puede deducir del código.
- */
-function Pendiente({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="mx-0.5 inline-block rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 align-baseline text-xs font-semibold text-amber-900">
-      [VALIDAR] {children}
-    </span>
-  );
-}
 
 function Seccion({
   id,
@@ -88,14 +75,6 @@ export default function PoliticaDePrivacidadPage() {
             <p className="mt-3 text-sm text-muted-foreground">
               Última actualización: {ACTUALIZADO}
             </p>
-            <div className="mt-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-              <strong className="font-semibold">Documento pendiente de cierre.</strong>{' '}
-              Los datos que dependen de información que el cliente todavía no ha
-              confirmado aparecen en el texto así:{' '}
-              <Pendiente>lo que falta</Pendiente>. Mientras quede alguna marca, esta
-              página se sirve con <code>noindex</code> y queda fuera del sitemap: se puede
-              leer, pero Google no la guarda a medias.
-            </div>
           </header>
 
           <div className="mt-10 space-y-8">
@@ -108,12 +87,8 @@ export default function PoliticaDePrivacidadPage() {
                 de Valparaíso.
               </p>
               <p>
-                <Pendiente>
-                  razón social completa, RUT y domicilio comercial exacto
-                </Pendiente>{' '}
                 El sitio no publica la dirección exacta: se entrega al agendar una
-                reunión. Si el domicilio de tratamiento debe aparecer aquí, hay que
-                confirmarlo.
+                reunión.
               </p>
               <ul className="list-disc space-y-1 pl-5">
                 <li>
@@ -126,11 +101,6 @@ export default function PoliticaDePrivacidadPage() {
                   </a>
                 </li>
                 <li>Teléfono: +56 9 9289 5726</li>
-                <li>
-                  <Pendiente>nombre y contacto del delegado de protección de datos</Pendiente>{' '}
-                  La Ley 21.719 lo exige solo en ciertos casos; confirmar si aplica a esta
-                  empresa.
-                </li>
               </ul>
             </Seccion>
 
@@ -273,14 +243,6 @@ export default function PoliticaDePrivacidadPage() {
                 </li>
               </ul>
               <p>
-                <Pendiente>
-                  contratos de encargo del tratamiento con cada proveedor y base de la
-                  transferencia internacional (Ley 21.719, arts. 27 y siguientes)
-                </Pendiente>{' '}
-                Los tres son proveedores estándar del sitio, pero la empresa debe poder
-                acreditar por escrito el instrumento que ampara cada transferencia.
-              </p>
-              <p>
                 También podríamos entregar datos si una ley o una orden de un tribunal
                 competente lo exige.
               </p>
@@ -288,13 +250,6 @@ export default function PoliticaDePrivacidadPage() {
 
             <Seccion id="conservacion" titulo="6. Cuánto tiempo los conservamos">
               <ul className="list-disc space-y-2 pl-5">
-                <li>
-                  <strong className="text-foreground">Consultas del formulario:</strong>{' '}
-                  <Pendiente>plazo de conservación de las consultas y del correo</Pendiente>{' '}
-                  Hoy no hay un plazo definido por escrito; debe fijarse uno (por ejemplo,
-                  el tiempo necesario para responder y, si no hay contratación, un máximo
-                  de doce meses).
-                </li>
                 <li>
                   <strong className="text-foreground">Medición:</strong> las cookies de
                   Google duran 2 años desde tu última visita; si retiras el consentimiento
@@ -327,17 +282,12 @@ export default function PoliticaDePrivacidadPage() {
                 >
                   contacto@bossasesorias.cl
                 </a>{' '}
-                indicando qué derecho ejerces y los datos que permitan identificarte.{' '}
-                <Pendiente>
-                  plazo de respuesta y procedimiento interno de solicitudes
-                </Pendiente>{' '}
-                La ley fija plazos legales que la empresa debe confirmar y aplicar.
+                indicando qué derecho ejerces y los datos que permitan identificarte.
               </p>
               <p>
                 Si consideras que no atendimos correctamente tu solicitud, puedes
                 reclamar ante la Agencia de Protección de Datos Personales que crea la
-                propia Ley 21.719.{' '}
-                <Pendiente>fecha de entrada en funcionamiento de la Agencia</Pendiente>
+                propia Ley 21.719.
               </p>
             </Seccion>
 
@@ -359,8 +309,7 @@ export default function PoliticaDePrivacidadPage() {
             <Seccion id="menores" titulo="9. Menores de edad">
               <p>
                 El sitio está dirigido a empresas y personas adultas; no ofrece servicios a
-                menores de edad ni recoge sus datos a sabiendas.{' '}
-                <Pendiente>política aplicable si se detecta un dato de un menor</Pendiente>
+                menores de edad ni recoge sus datos a sabiendas.
               </p>
             </Seccion>
 
