@@ -2,7 +2,7 @@
 
 ## Resumen ejecutivo
 
-El sitio `www.bossasesorias.cl` (Next.js 16, App Router, Vercel) ha pasado por una tanda de trabajo centrada en tres frentes: **metadatos y datos estructurados**, **contenido nuevo y actualidad**, y **medición/privacidad**. El despliegue que sirve producción corresponde a `b130236` (`dpl_HFmsgx11LB91Lg8YkXsqURV2AfDg`, `READY / PROMOTED`), y `main` está empujado hasta ese mismo commit.
+El sitio `www.bossasesorias.cl` (Next.js 16, App Router, Vercel) ha pasado por una tanda de trabajo centrada en tres frentes: **metadatos y datos estructurados**, **contenido nuevo y actualidad**, y **medición/privacidad**. El documento se lee contra `main`: Vercel despliega en cada push, así que producción sirve siempre el último commit de esa rama y aquí no se apunta un deploy concreto. Los commits que se citan son el trabajo hecho, cada uno con su fecha, no necesariamente lo que está sirviendo producción en este momento.
 
 Reglas que se respetaron en todo el trabajo:
 
@@ -97,7 +97,7 @@ Sobre el HTML compilado y luego sobre producción:
 - Banner de cookies probado en dev: aceptar → `granted`, rechazar → `denied`, «Preferencias de cookies» reabre en `pending`.
 - Fila «Horario» revisada visualmente en producción: icono y texto arrancan en la misma coordenada que Teléfono y Email (icono x=57 px, texto x=97 px, alto 52 px), con el mismo ritmo vertical.
 
-Deploys de producción verificados con la API de Vercel:
+Deploys de producción verificados con la API de Vercel, del más antiguo al más reciente. Es el registro de lo que se comprobó al cerrar cada tanda, no una lista de cuál sirve ahora: eso lo decide el último commit de `main`.
 
 | Deploy | Commit | Estado |
 |---|---|---|
