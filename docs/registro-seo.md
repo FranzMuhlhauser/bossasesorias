@@ -40,6 +40,10 @@ Reglas que se respetaron en todo el trabajo:
 | `3ed6fb2` | 29 nov 16:42 | Corrige la miga duplicada y el `BlogPosting` de la portada. |
 | `0063922` | 29 nov 17:35 | Renueva las noticias de portada, publica cuatro artículos nuevos y arregla el dev local. |
 | `bfdfb0c` | 29 nov 17:54 | Alinea el JSON-LD con lo que se ve en la página (puntos 3–8 de la auditoría). |
+| `bce24a7` | 29 nov 19:17 | Cierra el borrador `fiscalizaciones-dt`: en producción la URL responde 404 real, mientras que en `next dev` y en las previews sigue accesible con `noindex` para que el cliente lo revise. La regla queda escrita en `AGENTS.md`. |
+| `31e7344` | 29 nov 19:18 | Diferencia `/soluciones/capacitaciones` de las otras páginas de solución y la enlaza desde la portada, el sitemap y `llms.txt`: era la única rastreada y sin indexar por solapamiento con sus vecinas. |
+| `550e5cc` | 29 nov 19:18 | Añade `ContactPage` a `/contacto`, `CollectionPage` a `/soluciones` y al índice del blog, y completa `Organization` con `image` y un `contactPoint`. Los nodos nuevos se enlazan por `@id` con el `@graph` del layout en vez de repetir la empresa o el sitio. |
+| `21e27b8` | 29 nov 20:16 | Devuelve a Cultura y Desarrollo su identidad propia y quita la promesa de capacitaciones en la portada, `/soluciones` y `llms.txt`. |
 | `95934c0` | 29 nov 20:46 | Evita el desbordamiento horizontal a 320 px: el botón común no encogía dentro de las tarjetas y `/empresa/areas` se salía del ancho del móvil. |
 | `bf99d03` | 29 nov 20:56 | Da aire a los botones de dos líneas y encaja el menú de WhatsApp: el popover se salía por la derecha en un teléfono de 320 px. |
 | `f163988` | 29 nov 21:28 | Saca de `/politica-de-privacidad` las marcas `[VALIDAR]` y las notas internas que las acompañaban: lo que falta se omite del texto en vez de anunciarse, y la página sigue con `noindex`. |
@@ -99,6 +103,7 @@ Deploys de producción verificados con la API de Vercel:
 |---|---|---|
 | `dpl_EoMdSkYoCgJgxdAAsa1uFuoE3PAi` | `0063922` | READY / PROMOTED |
 | `dpl_GSZY8H2oqMy6WncZKDUjtrJGZHNj` | `bfdfb0c` | READY / PROMOTED |
+| `dpl_CqMarh61md3tZTvbrsohdm9XmCnU` | `f163988` | READY / PROMOTED |
 | `dpl_FxefDz78sjjcrwNr5URRCDQh7zT2` | `9737089` | READY / PROMOTED |
 
 ## Search Console: estado real
