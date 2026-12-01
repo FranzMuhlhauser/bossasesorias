@@ -105,6 +105,7 @@ Deploys de producción verificados con la API de Vercel:
 | `dpl_GSZY8H2oqMy6WncZKDUjtrJGZHNj` | `bfdfb0c` | READY / PROMOTED |
 | `dpl_CqMarh61md3tZTvbrsohdm9XmCnU` | `f163988` | READY / PROMOTED |
 | `dpl_FxefDz78sjjcrwNr5URRCDQh7zT2` | `9737089` | READY / PROMOTED |
+| `dpl_HFmsgx11LB91Lg8YkXsqURV2AfDg` | `b130236` | READY / PROMOTED |
 
 ## Search Console: estado real
 
