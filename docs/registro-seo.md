@@ -2,7 +2,7 @@
 
 ## Resumen ejecutivo
 
-El sitio `www.bossasesorias.cl` (Next.js 16, App Router, Vercel) ha pasado por una tanda de trabajo centrada en tres frentes: **metadatos y datos estructurados**, **contenido nuevo y actualidad**, y **medición/privacidad**. El despliegue que sirve producción corresponde a `9737089` (`dpl_FxefDz78sjjcrwNr5URRCDQh7zT2`, `READY / PROMOTED`), y `main` está empujado hasta ese mismo commit.
+El sitio `www.bossasesorias.cl` (Next.js 16, App Router, Vercel) ha pasado por una tanda de trabajo centrada en tres frentes: **metadatos y datos estructurados**, **contenido nuevo y actualidad**, y **medición/privacidad**. El despliegue que sirve producción corresponde a `b130236` (`dpl_HFmsgx11LB91Lg8YkXsqURV2AfDg`, `READY / PROMOTED`), y `main` está empujado hasta ese mismo commit.
 
 Reglas que se respetaron en todo el trabajo:
 
