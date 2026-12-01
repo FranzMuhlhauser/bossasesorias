@@ -138,7 +138,7 @@ Nota operativa: la integración de Search Console **no tiene endpoint de solicit
 | Política de privacidad | Bloqueado por el cliente | Faltan razón social/RUT, delegado de datos, contratos de encargo y base de la transferencia, plazo de conservación de las consultas, plazos de respuesta, fecha de la Agencia y mención de menores. Desde `f163988` esos datos ya no se muestran en la página: se omiten del texto para no publicar nada sin confirmar. Al completarlos se escribe el dato, se pone `POLITICA_VALIDADA = true` y la página entra al sitemap |
 | Eventos clave en GA4 | Bloqueado | `ACCESS_TOKEN_SCOPE_INSUFFICIENT` (403): `form_submit_success` y `whatsapp_click` hay que marcarlos a mano en la UI |
 | LinkedIn `sameAs` | Sin confirmar | El perfil devuelve 999 (anti-bot), así que no se pudo verificar |
-| JSON-LD restante | No autorizado | Faltan `ContactPage`, `CollectionPage` y `image` / `contactPoint` en `Organization` |
+| JSON-LD de la auditoría | Hecho | `550e5cc` añadió `ContactPage` en `/contacto`, `CollectionPage` en `/soluciones` y en el índice del blog, e `image` y `contactPoint` en `Organization`. No queda ningún punto de la auditoría pendiente de autorizar |
 
 ## Cómo reproducir las comprobaciones
 
